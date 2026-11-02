@@ -114,10 +114,14 @@ Next: Owner answers Q1–Q5 → Planning (Impact Analysis + Implementation Plan)
 ### Resulting name rule (for Planning)
 1. Scope = one customer inside one restaurant (tenant). Only orders with `customer_id` = that customer and `user_id` = that tenant count.
 2. Ignore order names that are placeholder or junk (Unknown, Guest, Customer …, blank, and a trailing " None").
-3. If the customer is a **shared number**, use the **most frequent** name (ties broken by most recent). A shared number is `phone_type == "landline"`, a placeholder phone pattern, or a number with ≥ N distinct names.
+3. If the customer is a **shared number** (their orders carry **more than N distinct real names**), use the **most frequent** name, ties broken by most recent.
 4. Otherwise, use the **most recent** order's name.
 5. Only placeholder names are ever overwritten.
 
-**Open point for Planning:** Q1 and Q3 overlap, because shared numbers are exactly the customers with several names. The rule above follows both rulings literally. Planning must confirm with the owner what "shared number" means, including the threshold N, before writing the implementation plan.
+**Shared-number definition: RULED 2026-11-02 (owner).** A customer counts as a shared number when **their orders carry more than N different real names** (after junk is filtered out). Phone type plays no part: landlines and placeholder phones are not automatically shared.
+- More than N distinct names → **most frequent** name (ties broken by most recent).
+- N or fewer distinct names → **most recent** order's name.
+- Planning will propose the value of **N** to the owner (agent suggestion: N = 2, so 3 or more distinct names = shared) using the name-count distribution. N must be a single config constant in the backfill script.
+- Today's data: among the 2,901 recoverable customers, only 1 has more than one distinct name. N barely affects the current backfill. It matters mostly for shared numbers that are already real-named (the forward fix replaces placeholders only).
 
 ## INTAKE GATE: CLOSED (2026-11-02). Next: Planning (Impact Analysis + Implementation Plan).
