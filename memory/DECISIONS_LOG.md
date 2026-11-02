@@ -2140,3 +2140,9 @@ Executed QA (manual curl, r689). PASS: T2 HTML 200, T3 PDF 302→S3 + S3 200 (re
 ### CR-126 QA (2026-11-02)
 - QA PASS 46/46. No failures. Report: crm/crm_roi_sprint/qa/CR_126_QA_REPORT.md
 - Confirmed on CAFE 103 / Palm House: 0 records modified (no DB correction).
+
+### 2026-11-02 [CR-127] §intake — "Unknown" Customer Name Recovery registered
+**Decision**: Register CR-127 (P2/MEDIUM). Backfill placeholder customer names ("Unknown", blank, "Customer XXXX") from the `cust_name` on linked orders, and fix order sync so it replaces placeholder names going forward.
+**Source**: Owner: "what about customers whose name is registered as unknown, how will those be handled" → "Take intake role and register this suggested CR".
+**Evidence**: 3,776/9,996 placeholders; 2,901 recoverable; 875 no source (read-only probe).
+**Locks**: No data write before CR-116 approval and the CR-117 runner (DQ-1 locks apply). Owner Qs Q1–Q5 open in the intake doc.
