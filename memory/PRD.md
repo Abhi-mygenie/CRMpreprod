@@ -43,3 +43,4 @@ Deploy the existing CRMpreprod React frontend + FastAPI backend repo directly in
 - 2026-11-02: CR-127 owner rulings locked (Q1–Q5). Intake gate closed. The forward fix joins Wave A G2. Next: Planning.
 - 2026-11-02: CR-127 shared number = a customer whose orders carry more than N distinct names (N proposed at Planning, suggestion 2).
 - 2026-11-02: R10 Wave A drift recheck done (planning/WAVE_A_R10_PLAN_DRIFT_RECHECK_2026_11_02.md). G1 mostly delivered by CR-124; G2 BUG-038 already fixed, realtime pid likely done, +CR-127a, +CR-114 metrics; G3 line drift only; G4 BLOCKED (push_and_refresh_tokens.py missing). Owner Qs R10-Q1..Q3 open.
+- 2026-11-02: R8 closed — owner chose to KEEP the 7 CAFE 103 QA test customers (no deletion). Remaining pre-Wave-A blockers: R6 (CR-126 deploy) and R7 (CR-069 smoke).

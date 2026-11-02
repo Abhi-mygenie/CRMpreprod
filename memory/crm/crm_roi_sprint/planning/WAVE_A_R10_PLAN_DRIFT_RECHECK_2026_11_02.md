@@ -89,3 +89,5 @@ G1: MAJOR DRIFT (mostly delivered by CR-124) · G2: scope drift (BUG-038 done, r
 Docs: planning/WAVE_A_R10_PLAN_DRIFT_RECHECK_2026_11_02.md
 Next: owner answers R10-Q1..Q3 → Implementation Plan for Group 2
 ```
+
+> 2026-11-02 update: R8 closed. The owner keeps the 7 CAFE 103 QA test customers. The CR-114 snapshot and CR-116 report must treat them as known QA records.

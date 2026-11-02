@@ -2156,3 +2156,8 @@ Executed QA (manual curl, r689). PASS: T2 HTML 200, T3 PDF 302→S3 + S3 200 (re
 **Decision**: A shared number is a customer whose orders carry **more than N distinct real names**. Such customers get the most frequent name (ties broken by most recent); everyone else gets the most recent order's name. Phone type (landline or placeholder) does not decide this.
 **Source**: Owner: "any customer whose orders carry more than a set number of different names."
 **Locks**: N is a single config constant. Planning proposes the value (suggestion N = 2) from the data distribution and the owner confirms. Restaurant-level scope (Q1 note) still applies.
+
+### 2026-11-02 [R8] §pre-Wave-A — Keep the 7 CAFE 103 QA test customers
+**Decision**: Keep the 7 CR-124 QA test customers on CAFE 103 (`pos_0001_restaurant_644`), e.g. `V2 UK Guest`, `Fir Hills` (`+1 1772654157`), `+44 7911123456`, and the cc `+4479` record. Do not delete them.
+**Source**: Owner: "R8: keep the 7 test customers."
+**Locks**: No agent may delete these records without new owner approval. Wave A/B/C reports and the CR-114 snapshot must account for them (they count in CAFE 103 totals; `Fir Hills` shares the digits `1772654157` with the real landline customer but has a different cc, so it is not a duplicate). CR-116 should label them as known QA records.
