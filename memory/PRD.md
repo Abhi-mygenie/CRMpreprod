@@ -40,3 +40,4 @@ Deploy the existing CRMpreprod React frontend + FastAPI backend repo directly in
 - 2026-11-02: CR-126 QA PASS 46/46 (report qa/CR_126_QA_REPORT.md). Next: owner smoke → deploy → DQ-1 Wave A.
 - 2026-11-02: Session handover written: crm/crm_roi_sprint/handoff/SESSION_2026_11_02_HANDOVER_CR126_AND_PRE_WAVE_A_RECHECK.md (includes the mandatory R1–R10 recheck before Wave A).
 - 2026-11-02: R3 live checks PASS (9/9 + 16/16, fake outlets only, real collection counts unchanged). CR-127 (Unknown customer name recovery) REGISTERED, intake `crm/crm_roi_sprint/discovery/CR_127_UNKNOWN_CUSTOMER_NAME_RECOVERY_INTAKE.md`; owner Qs Q1–Q5 open.
+- 2026-11-02: CR-127 owner rulings locked (Q1–Q5). Intake gate closed. The forward fix joins Wave A G2. Next: Planning.

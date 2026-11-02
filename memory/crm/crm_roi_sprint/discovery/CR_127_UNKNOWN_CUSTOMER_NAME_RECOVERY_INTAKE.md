@@ -99,3 +99,25 @@ Blast radius: MEDIUM
 Docs updated: discovery/CR_127_UNKNOWN_CUSTOMER_NAME_RECOVERY_INTAKE.md · CR_STATUS_DASHBOARD.md · DECISIONS_LOG.md · PRD.md
 Next: Owner answers Q1–Q5 → Planning (Impact Analysis + Implementation Plan)
 ```
+
+---
+
+## 9. Owner Rulings — LOCKED 2026-11-02
+| # | Question | Ruling |
+|---|---|---|
+| **Q1** | Which order name wins? | **Most recent order's name.** Owner note: **"customer is always at restaurant level"**. Names are resolved only from that customer's own orders within the same tenant (`user_id`). They are never taken from other restaurants, even when the phone number is the same. |
+| **Q2** | Forward fix placement | **Inside Wave A Group 2** (with CR-113, same `migration.py` loop) |
+| **Q3** | Shared, landline or placeholder phones with several names | **Apply anyway, using the most frequent name** (no skip and no review list) |
+| **Q4** | Backfill placement | **Wave C, after the CR-087 duplicate merge**, with CR-116 approval per restaurant and CR-117 audit and rollback |
+| **Q5** | 875 with no name source | **Leave as is** (WhatsApp keeps showing "Guest") |
+
+### Resulting name rule (for Planning)
+1. Scope = one customer inside one restaurant (tenant). Only orders with `customer_id` = that customer and `user_id` = that tenant count.
+2. Ignore order names that are placeholder or junk (Unknown, Guest, Customer …, blank, and a trailing " None").
+3. If the customer is a **shared number**, use the **most frequent** name (ties broken by most recent). A shared number is `phone_type == "landline"`, a placeholder phone pattern, or a number with ≥ N distinct names.
+4. Otherwise, use the **most recent** order's name.
+5. Only placeholder names are ever overwritten.
+
+**Open point for Planning:** Q1 and Q3 overlap, because shared numbers are exactly the customers with several names. The rule above follows both rulings literally. Planning must confirm with the owner what "shared number" means, including the threshold N, before writing the implementation plan.
+
+## INTAKE GATE: CLOSED (2026-11-02). Next: Planning (Impact Analysis + Implementation Plan).

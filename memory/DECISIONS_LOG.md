@@ -2146,3 +2146,8 @@ Executed QA (manual curl, r689). PASS: T2 HTML 200, T3 PDF 302→S3 + S3 200 (re
 **Source**: Owner: "what about customers whose name is registered as unknown, how will those be handled" → "Take intake role and register this suggested CR".
 **Evidence**: 3,776/9,996 placeholders; 2,901 recoverable; 875 no source (read-only probe).
 **Locks**: No data write before CR-116 approval and the CR-117 runner (DQ-1 locks apply). Owner Qs Q1–Q5 open in the intake doc.
+
+### 2026-11-02 [CR-127] §owner-rulings — Q1–Q5 locked
+**Decision**: Q1 most recent order name; names are resolved at restaurant (tenant) level only. Q2 forward fix inside Wave A Group 2. Q3 shared/landline/placeholder numbers: apply the most frequent name, no skip. Q4 backfill in Wave C after the CR-087 merge. Q5 the 875 customers with no source stay as is.
+**Source**: Owner ask_human answers: "Most recent order's name; customer is always at restaurant level note this".
+**Locks**: Never use names across tenants. Overwrite placeholder names only. Wave A G2 scope grows by the CR-127(a) forward fix. Open for Planning: the "shared number" definition (Q1 and Q3 overlap).
