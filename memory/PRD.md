@@ -1,0 +1,41 @@
+# MyGenie CRM - Deployment Record
+
+## Problem Statement
+Deploy the existing CRMpreprod React frontend + FastAPI backend repo directly into `/app` and run it as-is, with no code edits.
+
+## Source
+- Repository: https://github.com/Abhi-mygenie/CRMpreprod.git
+- Branch: main
+
+## Architecture
+- **Frontend**: React (CRA + Craco) with Tailwind CSS, Shadcn UI, Radix UI
+- **Backend**: FastAPI with Motor (async MongoDB), APScheduler
+- **Database**: Remote MongoDB (52.66.232.149) — `mygenie` database
+- **External Integrations**: MyGenie API (preprod), Authkey.io (WhatsApp), Meta Graph API, AWS S3
+
+## What's Been Implemented (2026-11-02)
+- Cloned CRMpreprod main branch into /app (frontend + backend + data + memory)
+- Preserved platform files (.emergent, .git, .env configs)
+- Installed all backend Python dependencies (filtered litellm/emergentintegrations conflict)
+- Installed all frontend Node dependencies via yarn
+- Backend running on port 8001, frontend on port 3000
+- Health check passing: `{"status":"healthy"}`
+
+## Pending / Action Items
+- **P0**: Update backend `.env` with real secrets (MONGO_URL password, JWT_SECRET, AWS keys)
+- **P1**: Verify full login flow once real MongoDB credentials are set
+- **P2**: Validate all CRM features (customers, campaigns, WhatsApp, POS, invoices)
+
+## Backend Env Keys Requiring Real Values
+- `MONGO_URL` — MongoDB password (currently REPLACE_ME)
+- `JWT_SECRET` — JWT signing key (currently REPLACE_ME)
+- `AWS_ACCESS_KEY_ID` — AWS S3 access key (currently REPLACE_ME)
+- `AWS_SECRET_ACCESS_KEY` — AWS S3 secret key (currently REPLACE_ME)
+
+## 2026-11-02 — CR-126 Indian Landline Phone Support: CODE COMPLETE (awaiting QA)
+- `core/phone.py` accepts Indian landlines (10 digits starting 1-5); new `classify_phone_type`.
+- `phone_type` is stored on 9 customer write paths (pos/customers/scan). WhatsApp events and campaigns skip customers tagged landline.
+- Code only, no backfill (old records are tagged in DQ-1 Wave C, CR-085-B). Tests: pytest 21/21, live 9/9 on a fake outlet, cleaned up.
+- Next: QA of CR-126, then DQ-1 Wave A (CR-113/114/115/110 amend/BUG-028).
+- 2026-11-02: CR-126 QA PASS 46/46 (report qa/CR_126_QA_REPORT.md). Next: owner smoke → deploy → DQ-1 Wave A.
+- 2026-11-02: Session handover written: crm/crm_roi_sprint/handoff/SESSION_2026_11_02_HANDOVER_CR126_AND_PRE_WAVE_A_RECHECK.md (includes the mandatory R1–R10 recheck before Wave A).
