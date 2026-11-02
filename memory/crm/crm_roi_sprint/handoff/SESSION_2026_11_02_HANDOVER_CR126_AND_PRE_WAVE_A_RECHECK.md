@@ -105,3 +105,11 @@ Do this first and report findings to the owner **before** writing any Wave A cod
 - Decisions: `/app/memory/DECISIONS_LOG.md`
 - CR-126: `discovery/…INTAKE.md`, `planning/…IMPLEMENTATION_PLAN.md`, `planning/CR_126_PLAN_RECHECK_ADDENDUM.md`, `qa/CR_126_QA_HANDOVER.md`, `qa/CR_126_QA_REPORT.md`
 - DQ-1: `investigations/INV_025_DQ1_BATCH_REINVESTIGATION_POST_CR124_CR479.md`
+
+---
+
+## 5. Recheck results (2026-11-02, later session)
+- R1 PASS · R2 PASS 21/21 · R3 PASS 9/9 + 16/16 (fake outlets, real counts unchanged) · R4 PASS 0/0 · R5 PASS · R9 PASS (no new duplicate; the 2nd match is the QA customer 'Fir Hills' +1).
+- R6 OPEN (CR-126 not deployed) · R7 OPEN (CR-069 owner smoke) · R8 OPEN (owner approval needed, nothing deleted).
+- R10 DONE: `planning/WAVE_A_R10_PLAN_DRIFT_RECHECK_2026_11_02.md`. G1 mostly delivered by CR-124, G2 scope drift, G3 line drift only, G4 BLOCKED (script missing).
+- New: CR-127 registered and ruled (Unknown name recovery; forward fix joins G2).
