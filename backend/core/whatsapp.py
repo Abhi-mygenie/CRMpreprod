@@ -569,12 +569,16 @@ def resolve_send_channel(user_doc: Dict[str, Any], event_type: str):  # CR-128
 
 
 
-async def get_event_template_config(db, user_id: str, event_key: str) -> Optional[Dict]:
+async def get_event_template_config(db, user_id: str, event_key: str, channel: str = "own") -> Optional[Dict]:  # CR-128: channel param
     """
     Get template configuration for an event trigger
     
     Returns:
         Dict with template_id, template_name, is_enabled, variable_mappings
+
+    CR-128: when channel="mygenie", looks up platform-default rows
+    (user_id="__platform_default__") instead of the restaurant's own rows.
+    Default channel="own" keeps all existing callers unchanged.
 
     CR-015 T1 (2026-05-29): defensive type-agnostic lookup. Some legacy save
     paths stored `template_id` as int on `whatsapp_event_template_map`, while
@@ -584,9 +588,10 @@ async def get_event_template_config(db, user_id: str, event_key: str) -> Optiona
     to the original type. After T2 normalization runs (one-time str migration),
     the fallback branch becomes dead code and will be removed.
     """
+    lookup_uid = PLATFORM_DEFAULT_USER_ID if channel == "mygenie" else user_id  # CR-128
     # Get event-template mapping
     event_map = await db.whatsapp_event_template_map.find_one(
-        {"user_id": user_id, "event_key": event_key},
+        {"user_id": lookup_uid, "event_key": event_key},  # CR-128: lookup_uid
         {"_id": 0}
     )
     
@@ -600,13 +605,13 @@ async def get_event_template_config(db, user_id: str, event_key: str) -> Optiona
     # CR-015 T1: canonical-str lookup with int fallback for legacy rows.
     template_id_str = str(template_id)
     var_map = await db.whatsapp_template_variable_map.find_one(
-        {"user_id": user_id, "template_id": template_id_str},
+        {"user_id": lookup_uid, "template_id": template_id_str},  # CR-128: lookup_uid
         {"_id": 0}
     )
     if var_map is None and not isinstance(template_id, str):
         # Defensive: legacy row that was somehow saved as int. Pre-T2 sweep.
         var_map = await db.whatsapp_template_variable_map.find_one(
-            {"user_id": user_id, "template_id": template_id},
+            {"user_id": lookup_uid, "template_id": template_id},  # CR-128: lookup_uid
             {"_id": 0}
         )
 
@@ -643,6 +648,7 @@ async def log_message_attempt(
     media_filename: Optional[str] = None,        # G10
     message_body_text: Optional[str] = None,     # G4 (always None in Commit 2; rendering deferred)
     channel: str = "wp",                         # webhook field, default at send
+    send_channel: str = "own",                   # CR-128: "own" | "mygenie"
 ):
     """
     Log a WhatsApp message attempt to whatsapp_message_logs.
@@ -694,6 +700,7 @@ async def log_message_attempt(
         "media_url": media_url,
         "media_filename": media_filename,
         "channel": channel,
+        "send_channel": send_channel,  # CR-128: "own" | "mygenie"
 
         # AuthKey send-time response (G5)
         "message_id": result.message_id,
