@@ -700,3 +700,5 @@ Owner can re-order; this is a recommendation. **CR-016 deferred to next sprint a
 - Next agent — resume here: INTAKE agent syncs CR-128 records onto its branch and re-verifies plan line refs → owner approves → IMPLEMENTATION starts E-0.
 - Warnings: `MYGENIE_AUTHKEY_API_KEY` exists only in this env's secrets; AWS S3 key in this env rejected (InvalidAccessKeyId); download copies sit in `frontend/public/cr128-handoff/` (remove after download).
 - Previous snapshot (2026-07-29, CR-069/INV-012) replaced per §A11; it contained a plaintext test credential → removed (D-17).
+
+> **CR-128 update (2026-12-05) — PLAN APPROVED**: Owner approved implementation plan + schema/API contract change + WRITE transition. Test restaurant: Ruby (672), test phones: 7505242216 / 7602832339. Template WID: 57067 (temporary, mapping stable: `1=customer_name, 2=restaurant_name, 3=einvoice_link`). `MYGENIE_AUTHKEY_API_KEY` saved in secrets. Next: IMPLEMENTATION E-0→E-9. Status `cr128_approved_implementation_pending`.

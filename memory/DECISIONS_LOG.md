@@ -2217,3 +2217,13 @@ Executed QA (manual curl, r689). PASS: T2 HTML 200, T3 PDF 302→S3 + S3 200 (re
 ### 2026-12-05 [CR-128] §planning — second self-audit vs agent prompt v0.2 — status `cr128_planning_impl_plan_pending_approval`
 **Decision**: Gaps fixed (docs only): intake doc status code; dashboard snapshot replaced (old one had plaintext credential → D-17); CRITICAL audit note + live-safe E2E + S1 POS `send_bill` added to plan; schema/API-contract change flagged for explicit owner approval; send_bill_manual/auto coverage verified. Deviation recorded: handover copies placed in `frontend/public/cr128-handoff/` (owner asked for downloads) without a transition block.
 **Source**: Owner: "did planning doc followed memory/control/MYGENIE_CRM_AGENT_SYSTEM_PROMPT_v0_2.md".
+
+### 2026-12-05 [CR-128] §owner-approval — Plan APPROVED, test params locked
+**Decision**: Owner approved the CR-128 implementation plan + schema/API contract change + READ-ONLY→WRITE transition. Owner provided:
+- **Test credentials**: owner@ruby.com (Ruby, restaurant_id 672) — added to `test_credentials.md`
+- **Template WID**: 57067 (temporary; owner: "we will change WID but variables, mapping etc will not change"). Variable mapping: `1=customer_name, 2=restaurant_name, 3=einvoice_link` (per plan E-9).
+- **Test restaurant**: Ruby — restaurant_id 672
+- **Test phone numbers**: 7505242216, 7602832339
+- **Schema/API change approved**: new fields `users.invoice_whatsapp_enabled`, `whatsapp_message_logs.send_channel`; `GET/PUT /api/whatsapp/api-key` gains `invoice_whatsapp_enabled`, `invoice_channel` (additive).
+**Source**: Owner: "approved" (plan + WRITE transition). "for now use WID, we will change WID but variables, mapping etc will not change — 57067". "ruby - 672". "750524216, 7602832339".
+**Locks**: Plan approved. Test params locked. Implementation may proceed E-0→E-9. E-8/E-9 ops scripts still need separate owner approval per run against real data. Live sends restricted to Ruby (672) + listed test numbers only.
