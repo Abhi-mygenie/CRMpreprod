@@ -792,14 +792,18 @@ async def trigger_whatsapp_event(
             {"id": user_id},
             {"_id": 0, "authkey_api_key": 1, "restaurant_name": 1,
              "einvoice_link": 1, "instagram_link": 1,
-             "google_review_link": 1, "feedback_link": 1},
+             "google_review_link": 1, "feedback_link": 1,
+             "invoice_whatsapp_enabled": 1},  # CR-128
         )
         if not user_doc:
             return None
-        api_key = user_doc.get("authkey_api_key")
-        if not api_key:
-            logger.debug(f"No AuthKey API key for user {user_id}, skipping WhatsApp trigger")
+        resolved = resolve_send_channel(user_doc, event_type)  # CR-128
+        if not resolved:
+            logger.debug(f"No send channel for user {user_id} event {event_type}, skipping WhatsApp trigger")
             return None
+        send_channel, api_key = resolved  # CR-128
+        if send_channel == "mygenie":  # CR-128
+            logger.info(f"CR-128 fallback: user={user_id} event={event_type} via MyGenie channel (reason=no_own_key)")
         brand_data = {
             "restaurant_name": user_doc.get("restaurant_name", ""),
             "einvoice_link": user_doc.get("einvoice_link", ""),
@@ -809,7 +813,7 @@ async def trigger_whatsapp_event(
         }
 
         # 2. Get template configuration for this event
-        config = await get_event_template_config(db, user_id, event_type)
+        config = await get_event_template_config(db, user_id, event_type, channel=send_channel)  # CR-128: pass channel
         if not config:
             logger.debug(f"No template configured for event {event_type}, skipping")
             return None
@@ -899,7 +903,7 @@ async def trigger_whatsapp_event(
         _evt_fname = (event_data or {}).get("media_filename")
         if not _evt_media:
             _tpl = await db.custom_templates.find_one(
-                {"user_id": user_id, "authkey_wid": template_id},
+                {"user_id": PLATFORM_DEFAULT_USER_ID if send_channel == "mygenie" else user_id, "authkey_wid": template_id},  # CR-128
                 {"send_media_url": 1, "send_media_filename": 1, "header_type": 1},
             )
             if _tpl and _tpl.get("header_type") in ("image", "video", "document") and _tpl.get("send_media_url"):
@@ -941,6 +945,7 @@ async def trigger_whatsapp_event(
             media_filename=ed.get("media_filename"),
             message_body_text=None,   # G4: deferred (template body not in our DB)
             channel="wp",
+            send_channel=send_channel,  # CR-128
         )
 
         return result
@@ -974,6 +979,7 @@ async def trigger_whatsapp_event(
                 idempotency_key=ed.get("idempotency_key"),
                 is_test=False,
                 channel="wp",
+                send_channel=locals().get("send_channel", "own"),  # CR-128: may not be set if error was early
             )
         except Exception as inner_exc:
             # Last-resort: log to file so a missing row is at least discoverable in supervisor logs

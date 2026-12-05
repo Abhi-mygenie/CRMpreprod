@@ -19,7 +19,7 @@ import httpx
 
 from core.database import db
 from core.auth import get_current_user
-from core.whatsapp import send_single_message, WhatsAppMessage, log_message_attempt
+from core.whatsapp import send_single_message, WhatsAppMessage, log_message_attempt, resolve_send_channel  # CR-128: resolve_send_channel
 from core.whatsapp_status import next_status
 from core.whatsapp_variables import WHATSAPP_VARIABLES
 from core.meta_media import upload_to_meta_uploads
@@ -138,7 +138,8 @@ async def get_automation_events():
 async def get_whatsapp_api_key(user: dict = Depends(get_current_user)):
     user_doc = await db.users.find_one(
         {"id": user["id"]}, 
-        {"_id": 0, "authkey_api_key": 1, "brand_number": 1, "meta_waba_id": 1, "meta_access_token": 1, "meta_app_id": 1}
+        {"_id": 0, "authkey_api_key": 1, "brand_number": 1, "meta_waba_id": 1, "meta_access_token": 1, "meta_app_id": 1,
+         "invoice_whatsapp_enabled": 1}  # CR-128
     )
     # CR-061: expose gating flag so frontend can hide CRM template authoring UI
     crm_templates_enabled = _crm_templates_enabled(user)
@@ -147,7 +148,14 @@ async def get_whatsapp_api_key(user: dict = Depends(get_current_user)):
             "authkey_api_key": "", "brand_number": "", "meta_waba_id": "",
             "meta_access_token": "", "meta_app_id": "",
             "crm_templates_enabled": crm_templates_enabled,   # CR-061
+            "invoice_whatsapp_enabled": False,  # CR-128
+            "invoice_channel": "none",          # CR-128
         }
+    # CR-128: resolve the toggle + channel for display
+    _resolved = resolve_send_channel(user_doc, "send_bill")
+    _iw_stored = user_doc.get("invoice_whatsapp_enabled")
+    _iw_enabled = _iw_stored if _iw_stored is not None else bool(user_doc.get("authkey_api_key"))  # D1
+    _invoice_channel = _resolved[0] if _resolved else "none"  # CR-128
     return {
         "authkey_api_key": user_doc.get("authkey_api_key", ""),
         "brand_number": user_doc.get("brand_number", ""),
@@ -155,6 +163,8 @@ async def get_whatsapp_api_key(user: dict = Depends(get_current_user)):
         "meta_access_token": user_doc.get("meta_access_token", ""),
         "meta_app_id": user_doc.get("meta_app_id", ""),  # CR-036 Q14 (per-tenant)
         "crm_templates_enabled": crm_templates_enabled,   # CR-061
+        "invoice_whatsapp_enabled": _iw_enabled,          # CR-128
+        "invoice_channel": _invoice_channel,              # CR-128: "own" | "mygenie" | "none"
     }
 
 @router.put("/api-key")
@@ -171,6 +181,9 @@ async def save_whatsapp_api_key(payload: dict, user: dict = Depends(get_current_
     # CR-036 Q14 · per-tenant Meta APP_ID for /uploads endpoint (Batch B.1)
     if "meta_app_id" in payload:
         update_fields["meta_app_id"] = payload.get("meta_app_id", "").strip()
+    # CR-128: per-restaurant invoice WhatsApp toggle
+    if "invoice_whatsapp_enabled" in payload:
+        update_fields["invoice_whatsapp_enabled"] = bool(payload.get("invoice_whatsapp_enabled"))
     
     if update_fields:
         await db.users.update_one(
@@ -2362,7 +2375,8 @@ async def resend_messages(
     
     # Get user's AuthKey API key
     authkey_api_key = user.get("authkey_api_key")
-    if not authkey_api_key:
+    mygenie_key = os.environ.get("MYGENIE_AUTHKEY_API_KEY")  # CR-128
+    if not authkey_api_key and not (mygenie_key and any(m.get("send_channel") == "mygenie" for m in messages)):  # CR-128
         raise HTTPException(status_code=400, detail="WhatsApp API key not configured")
     
     results = []
@@ -2446,7 +2460,11 @@ async def resend_messages(
             )
 
             # Send message
-            result = await send_single_message(authkey_api_key, wa_msg)
+            _key = mygenie_key if msg.get("send_channel") == "mygenie" else authkey_api_key  # CR-128
+            if not _key:  # CR-128: no channel available for this message
+                results.append({"id": msg["id"], "success": False, "skipped": True, "error": "no_channel", "message": "No WhatsApp key for this message's channel"})
+                continue
+            result = await send_single_message(_key, wa_msg)
 
             new_status = "pending" if result.success else "rejected"
             new_message_id = result.message_id if result.success else msg.get("message_id")

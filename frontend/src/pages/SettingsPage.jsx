@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";  // CR-128
 import { ResponsiveLayout } from "@/components/ResponsiveLayout";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 
@@ -22,6 +23,8 @@ export default function SettingsPage() {
     const [posApiKey, setPosApiKey] = useState("");
     const [showPosKey, setShowPosKey] = useState(false);
     const [regenerating, setRegenerating] = useState(false);
+    const [invoiceWaEnabled, setInvoiceWaEnabled] = useState(false);  // CR-128
+    const [invoiceChannel, setInvoiceChannel] = useState("none");     // CR-128
 
     useEffect(() => {
         const fetchWhatsAppConfig = async () => {
@@ -32,6 +35,8 @@ export default function SettingsPage() {
                 setMetaWabaId(res.data.meta_waba_id || "");
                 setMetaAccessToken(res.data.meta_access_token || "");
                 setMetaAppId(res.data.meta_app_id || "");
+                setInvoiceWaEnabled(!!res.data.invoice_whatsapp_enabled);  // CR-128
+                setInvoiceChannel(res.data.invoice_channel || "none");     // CR-128
             } catch (_) {}
         };
         fetchWhatsAppConfig();
@@ -52,7 +57,8 @@ export default function SettingsPage() {
                 brand_number: brandNumber,
                 meta_waba_id: metaWabaId,
                 meta_access_token: metaAccessToken,
-                meta_app_id: metaAppId
+                meta_app_id: metaAppId,
+                invoice_whatsapp_enabled: invoiceWaEnabled  // CR-128
             });
             toast.success("WhatsApp settings saved!");
         } catch (_) {
@@ -135,6 +141,27 @@ export default function SettingsPage() {
                                 <Input value={metaAppId} onChange={(e) => setMetaAppId(e.target.value)} placeholder="e.g., 1234567890123456" className="h-12 rounded-xl font-mono" data-testid="meta-app-id-input" />
                                 <p className="text-xs text-gray-400 mt-1">Meta developer App ID that issues your access token (required for template media uploads — CR-036)</p>
                             </div>
+                        </div>
+                        {/* CR-128: Invoice WhatsApp toggle */}
+                        <div className="flex items-center justify-between p-3 rounded-xl bg-gray-50 border border-gray-100" data-testid="invoice-whatsapp-row">
+                            <div className="flex-1">
+                                <Label className="font-medium text-sm text-[#2B2B2B]">Send invoices on WhatsApp</Label>
+                                <p className="text-xs text-[#52525B] mt-0.5" data-testid="invoice-channel-label">
+                                    {invoiceWaEnabled
+                                        ? invoiceChannel === "own"
+                                            ? "Sending via: your number"
+                                            : invoiceChannel === "mygenie"
+                                                ? "Sending via: MyGenie number"
+                                                : "Not sending"
+                                        : "Not sending"
+                                    }
+                                </p>
+                            </div>
+                            <Switch
+                                checked={invoiceWaEnabled}
+                                onCheckedChange={setInvoiceWaEnabled}
+                                data-testid="invoice-whatsapp-toggle"
+                            />
                         </div>
                         <Button onClick={handleSaveApiKey} disabled={savingApiKey} className="w-full h-12 rounded-xl bg-[#25D366] hover:bg-[#1da851] text-white" data-testid="save-whatsapp-settings-btn">
                             {savingApiKey ? "Saving..." : "Save WhatsApp Settings"}
