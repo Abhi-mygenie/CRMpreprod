@@ -190,3 +190,6 @@ Next: Owner sign-off on §9 P0 order → Phase 2 agent prompt v0.2 (in progress)
 
 | D-16 | `00_register/ROI_MEASUREMENT_CR_REGISTER.md` | Register ended at CR-123 (row 77) | Dashboard had CR-124…127 with no register rows (found 2026-12-05 during CR-128 planning) | RESOLVED 2026-12-05: Register rows 78-81 added for CR-124…127 during CR-128 intake |
 | D-17 | `CR_STATUS_DASHBOARD.md` (old snapshot + 2 other rows) | Credentials only in `test_credentials.md` (§A2) | Plaintext test password in dashboard | RESOLVED 2026-12-05: 4 occurrences masked to `***` during CR-128 intake v2 sync |
+
+
+- **D-18 (2026-12-05)**: Part B1/B9 says preview = shared live DB; this pod MONGO_URL is platform-local with 0 users. Verify per session.

@@ -704,3 +704,14 @@ Owner can re-order; this is a recommendation. **CR-016 deferred to next sprint a
 > **CR-128 update (2026-12-05) — PLAN APPROVED**: Owner approved implementation plan + schema/API contract change + WRITE transition. Test restaurant: Ruby (672), test phones: 7505242216 / 7602832339. Template WID: 57067 (temporary, mapping stable: `1=customer_name, 2=restaurant_name, 3=einvoice_link`). `MYGENIE_AUTHKEY_API_KEY` saved in secrets. Next: IMPLEMENTATION E-0→E-9. Status `cr128_approved_implementation_pending`.
 
 > **CR-128 update (2026-12-05) — QA PASS 21/21 + 1 SKIP**: Implementation E-0..E-9 complete. QA: 10/10 pytest, 4/4 API, 2/2 frontend, 3/3 live E2E. Live order 858 delivered via MyGenie channel with correct 6-variable mapping (Rs.50, 000858, Cash, 05 Dec 2026). Status `read`. **BLOCKERS for production: (H-1) set `MYGENIE_AUTHKEY_API_KEY` in prod env, (H-2) run E-9 seed on prod DB.** Notes: Ruby's own AuthKey empty (not CR-128), WID 57067 is temporary, webhook routing TBD. Handover: `HANDOVER_2026-12-05_CR128_IMPL_QA_SESSION.md`. Status `cr128_qa_pass_2026_12_05_deploy_pending`.
+
+
+### 2026-12-05 — CR-118 amended + CR-129 registered (INTAKE, from INV-015/016)
+
+| **CR-118** | Zero-touch restaurant provisioning — AMENDED: POS calls `POST /api/pos/restaurants/provision` on create → CRM tenant + `api_key`; login fallback (A); one-time fill; `pos_id` from request | `cr118_planning_plan_owner_approval_pending` | P1 | CRITICAL (↑ from HIGH) | YES (auth/POS) | `discovery/CR_118_AMENDMENT_2026_12_05_INTAKE.md` |
+| **CR-129** | POS = only source of profile, bill settings, links, logo; read-only CRM copy; defaults DD MMM YYYY / ₹ / all ON; export→import→validate→switch date→`/profile` view-only | `cr129_intake_closed_planning_pending` | P1 | CRITICAL | YES (invoices/campaigns/auth) | `discovery/CR_129_POS_AS_SOURCE_OF_PROFILE_AND_BILL_SETTINGS_INTAKE.md` |
+
+> Combined POS brief: `handoff/CRM_TO_POS_BRIEF_CR118_CR129_2026_12_05.md`. Draft "CR-129 provisioning / CR-130" from earlier in session WITHDRAWN (duplicate of CR-118; renumbered). CR-118 Q2 RULED all OFF; both intakes CLOSED 2026-12-05. Code edits: NONE.
+
+> **CR-118 update (2026-12-05) — IMPACT ANALYSIS (PLANNING, read-only)**: `crm/crm_roi_sprint/planning/CR_118_IMPACT_ANALYSIS.md`. Status `cr118_planning_plan_owner_approval_pending`. Owner Qs Q1–Q14 open. Suites for auth.py/pos.py ABSENT → E-0 proposed. D-18: preview DB is local & empty (0 users), not shared live DB. Code edits: NONE.
+> **CR-118 (2026-12-05)** Implementation Plan written: `crm/crm_roi_sprint/planning/CR_118_IMPLEMENTATION_PLAN.md` (E-0…E-8, V-1…V-13). Awaiting owner approval + UAT DB switch + test ids + PQ-1…PQ-3. Code edits: NONE.

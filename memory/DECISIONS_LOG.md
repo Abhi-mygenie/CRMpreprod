@@ -2234,3 +2234,25 @@ Executed QA (manual curl, r689). PASS: T2 HTML 200, T3 PDF 302→S3 + S3 200 (re
 **Testing agent**: 6/6 checks PASS (health, login, GET/PUT toggle, 10/10 pytest, no MyGenie key leak).
 **Source**: Owner: "Continue E-8 + E-9 … Seed Template … Live Test: Send a test invoice to 7505242216"
 **Locks**: Code complete. Ruby's own AuthKey was found empty in DB (not caused by CR-128). E-8/E-9 ops scripts available. Status advancing to `cr128_implemented_qa_pending`.
+
+
+### 2026-12-05 [CR-118][CR-129] §intake — provisioning merged into CR-118; CR-129 registered
+**Decision**: Duplicate check found CR-118 (2026-10-10) = same provisioning intent → amended (login fallback **A**, one-time data fill, `pos_id`/`pos_name` from request, risk HIGH→CRITICAL per Part C). Profile/bill-settings ownership move registered as **CR-129** (P1/CRITICAL). Earlier draft ids CR-129(provision)/CR-130 withdrawn. Two CRs, one combined POS brief.
+**Rulings**: `/profile` view-only · POS sends all data incl. state, links, S3 logo · defaults DD MMM YYYY, ₹ (not Rs.), all show_* ON · switch on fixed date after POS import + CRM API validation, then remove CRM edit paths.
+**Source**: Owner: "Option A , also one possibility is we can do one time data fill" · "club two CRs and write a final brief" · "view only unless there a gap highlight" · "read … choose intake role to register these 2 crs".
+**Locks**: Code edits made: NONE. Mongo writes: NONE. Open: CR-118 Q2 default tenant settings.
+
+### 2026-12-05 [CR-118][CR-129] §intake — Q2 ruled, INTAKE CLOSED
+**Decision**: Default settings for auto-provisioned restaurants = **ALL OFF** (loyalty off, WhatsApp events/auto-sends off, no template maps); restaurant enables later. Intake gate CLOSED for CR-118 (`cr118_intake_closed_planning_pending`) and CR-129 (`cr129_intake_closed_planning_pending`). POS brief (md + html + zip) updated.
+**Source**: Owner: "Decide whether new auto-created restaurants start with loyalty and WhatsApp on or off all off update docs and decsions and close intake".
+**Locks**: Code edits made: NONE. Mongo writes: NONE. Next: PLANNING CR-118 (incl. E-0 auth regression suite).
+
+### 2026-12-05 [CR-118] §planning — Impact Analysis closed (16 owner rulings)
+**Decisions**: separate router file · shared secret header (one value, CRM-generated) · pos_id default `0001` · franchise = 3 separate tenants · required restaurant_id/restaurant_name/email · api_key returned in response, no push · unique index `(pos_id, restaurant_id)` · keep today's loyalty defaults · no activation state · past-data import DROPPED (future CR) · existing restaurants via POS list + CRM script · login-fallback logged + `provisioned_by` · E-0 tests first · test on UAT DB with owner-given restaurant ids (create allowed) · login matches by restaurant id only (email fallback removed) · outlet picker later.
+**Source**: Owner replies 2026-12-05 rounds 1–3 (verbatim in `planning/CR_118_IMPACT_ANALYSIS.md` §9–11).
+**Locks**: Status `cr118_planning_ia_complete_plan_pending`. Code edits: NONE. Open (non-blocking): production URL POS will call; test restaurant ids from owner.
+
+### 2026-12-05 [CR-118] §planning — PQ-2 / PQ-3 ruled
+**Decision**: PQ-2 = **A**: if POS login returns no restaurant, block login with "No restaurant linked to this login. Please contact support." — no "Unknown" tenant created (plan E-6b, V-14). PQ-3: test tenants kept in UAT DB. PQ-1 deferred until read-only UAT checks after owner switches MONGO_URL.
+**Source**: Owner: "A update docs and descions" · "keep its in UAT database" · "check when i swiych to uat data base and let me know".
+**Locks**: Status `cr118_planning_plan_owner_approval_pending`. Code edits: NONE.
