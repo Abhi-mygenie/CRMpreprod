@@ -2227,3 +2227,10 @@ Executed QA (manual curl, r689). PASS: T2 HTML 200, T3 PDF 302→S3 + S3 200 (re
 - **Schema/API change approved**: new fields `users.invoice_whatsapp_enabled`, `whatsapp_message_logs.send_channel`; `GET/PUT /api/whatsapp/api-key` gains `invoice_whatsapp_enabled`, `invoice_channel` (additive).
 **Source**: Owner: "approved" (plan + WRITE transition). "for now use WID, we will change WID but variables, mapping etc will not change — 57067". "ruby - 672". "750524216, 7602832339".
 **Locks**: Plan approved. Test params locked. Implementation may proceed E-0→E-9. E-8/E-9 ops scripts still need separate owner approval per run against real data. Live sends restricted to Ruby (672) + listed test numbers only.
+
+### 2026-12-05 [CR-128] §implementation — E-0 through E-9 COMPLETE + live send verified
+**Decision**: All 10 implementation steps delivered. E-0: 10/10 pytest tests pass (V-1..V-9, V-12). E-1: resolve_send_channel(). E-2: get_event_template_config channel param. E-3: send_channel on log rows. E-4: wired into trigger_whatsapp_event. E-5: resend uses row channel. E-6: GET/PUT api-key returns toggle+channel. E-7: Settings page toggle. E-8+E-9: ops scripts created + E-9 run to seed WID 57067.
+**Live test**: send_bill to 7505242216 via MyGenie channel — AuthKey success, LogID=86b7d37315ddbd9ac465674fafffa7f5, send_channel=mygenie on log row.
+**Testing agent**: 6/6 checks PASS (health, login, GET/PUT toggle, 10/10 pytest, no MyGenie key leak).
+**Source**: Owner: "Continue E-8 + E-9 … Seed Template … Live Test: Send a test invoice to 7505242216"
+**Locks**: Code complete. Ruby's own AuthKey was found empty in DB (not caused by CR-128). E-8/E-9 ops scripts available. Status advancing to `cr128_implemented_qa_pending`.

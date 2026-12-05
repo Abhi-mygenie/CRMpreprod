@@ -154,25 +154,94 @@ frontend:
           agent: "main"
           comment: "Frontend compiles and loads login page correctly with MyGenie branding."
 
+  - task: "CR-128 resolve_send_channel function"
+    implemented: true
+    working: true
+    file: "core/whatsapp.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "E-1: resolve_send_channel() added. 7/7 unit tests pass. Correctly resolves own/mygenie/none based on key+toggle+event."
+
+  - task: "CR-128 trigger_whatsapp_event MyGenie fallback"
+    implemented: true
+    working: true
+    file: "core/whatsapp.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "E-4: Wired resolver into send path. 10/10 V-tests pass. Dry-run + live send both successful via MyGenie channel."
+
+  - task: "CR-128 GET/PUT /api/whatsapp/api-key toggle"
+    implemented: true
+    working: true
+    file: "routers/whatsapp.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "E-6: GET returns invoice_whatsapp_enabled + invoice_channel. PUT accepts toggle. Toggle flip ON/OFF verified via curl."
+
+  - task: "CR-128 Settings page invoice toggle"
+    implemented: true
+    working: true
+    file: "src/pages/SettingsPage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "E-7: Toggle switch on Settings page with Sending via label. Compiles, renders, saves correctly."
+
+  - task: "CR-128 live send via MyGenie channel"
+    implemented: true
+    working: true
+    file: "core/whatsapp.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Live send to 7505242216 via MyGenie channel. AuthKey returned success, LogID=86b7d37315ddbd9ac465674fafffa7f5. Log row has send_channel=mygenie."
+
 metadata:
   created_by: "main_agent"
-  version: "1.0"
-  test_sequence: 1
+  version: "2.0"
+  test_sequence: 2
   run_ui: false
 
 test_plan:
   current_focus:
-    - "Backend health check endpoint"
-    - "Auth login endpoint"
-    - "Database connection (remote MongoDB)"
+    - "CR-128 resolve_send_channel function"
+    - "CR-128 trigger_whatsapp_event MyGenie fallback"
+    - "CR-128 GET/PUT /api/whatsapp/api-key toggle"
+    - "CR-128 Settings page invoice toggle"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
 
 agent_communication:
     - agent: "main"
-      message: "Backend .env populated with real credentials. Backend is running and healthy. Please validate health endpoint, auth endpoints, and DB connectivity. Test via curl against http://localhost:8001/api/"
+      message: "CR-128 E-0 through E-9 implemented. All 10 pytest tests pass. Live send verified. Please test: (1) health check, (2) login with owner@ruby.com/Qplazm@10, (3) GET /api/whatsapp/api-key returns invoice_whatsapp_enabled + invoice_channel, (4) PUT toggle flip, (5) pytest tests/test_cr128_send_channel_resolution.py -n 0. Test credentials in /app/memory/test_credentials.md."
 ## Testing agent (backend smoke test, via localhost:8001 per review request)
 # - GET /api/health 200 healthy; GET /api/ 200 DinePoints message; GET /api/openapi.json 200 (187 paths)
 # - POST /api/auth/login bad creds -> 401 "Invalid credentials" (upstream preprod.mygenie.online returned 403); empty body -> 422. No 500s. Backend log clean.
 # - /app/memory/test_credentials.md missing (no valid creds to test positive login).
+
+## Testing agent — CR-128 backend verification (via public REACT_APP_BACKEND_URL /api)
+# - GET /api/health 200 healthy; POST /api/auth/login owner@ruby.com OK -> access_token
+# - GET /api/whatsapp/api-key -> invoice_whatsapp_enabled (bool) + invoice_channel ("mygenie" for Ruby w/ no own key)
+# - PUT {"invoice_whatsapp_enabled": false} -> saved; GET -> false / "none"; PUT true -> GET true / "mygenie" (restored to original state)
+# - pytest tests/test_cr128_send_channel_resolution.py -n 0 -> 10 passed
+# - MyGenie AuthKey env value (16 chars) not present in GET /api/whatsapp/api-key response (0 matches)
+# - Tasks verified working: CR-128 resolve_send_channel, GET/PUT api-key toggle (needs_retesting -> false). Frontend not tested.
