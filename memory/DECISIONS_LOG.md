@@ -2256,3 +2256,8 @@ Executed QA (manual curl, r689). PASS: T2 HTML 200, T3 PDF 302→S3 + S3 200 (re
 **Decision**: PQ-2 = **A**: if POS login returns no restaurant, block login with "No restaurant linked to this login. Please contact support." — no "Unknown" tenant created (plan E-6b, V-14). PQ-3: test tenants kept in UAT DB. PQ-1 deferred until read-only UAT checks after owner switches MONGO_URL.
 **Source**: Owner: "A update docs and descions" · "keep its in UAT database" · "check when i swiych to uat data base and let me know".
 **Locks**: Status `cr118_planning_plan_owner_approval_pending`. Code edits: NONE.
+
+### 2026-12-05 [CR-118][CR-129] §intake-sync — Owner clarifications on open items
+**Decision**: (1) UAT DB already connected — this env's MONGO_URL points to UAT, read-only checks can proceed. (2) Test credentials confirmed: owner@ruby.com (Ruby, r672). (3) `POS_PROVISION_SECRET` = CRM-generated shared secret; owner asked "where i get from?" — clarified: CRM generates it and shares with POS team. Will create via secrets card when ready. (4) Stay at PLANNING role — no implementation yet. (5) Production URL = the CRM endpoint POS will call (e.g. `https://crm.mygenie.online/api/pos/restaurants/provision`); POS team needs this after deploy. (6) POS profile-by-restaurant_id endpoint (CR-129 dep) not decided in backend brief — not blocking CR-118.
+**Source**: Owner replies 2026-12-05.
+**Locks**: CR-118 status unchanged `cr118_planning_plan_owner_approval_pending`. CR-129 status unchanged `cr129_intake_closed_planning_pending`. Code edits: NONE.

@@ -715,3 +715,5 @@ Owner can re-order; this is a recommendation. **CR-016 deferred to next sprint a
 
 > **CR-118 update (2026-12-05) — IMPACT ANALYSIS (PLANNING, read-only)**: `crm/crm_roi_sprint/planning/CR_118_IMPACT_ANALYSIS.md`. Status `cr118_planning_plan_owner_approval_pending`. Owner Qs Q1–Q14 open. Suites for auth.py/pos.py ABSENT → E-0 proposed. D-18: preview DB is local & empty (0 users), not shared live DB. Code edits: NONE.
 > **CR-118 (2026-12-05)** Implementation Plan written: `crm/crm_roi_sprint/planning/CR_118_IMPLEMENTATION_PLAN.md` (E-0…E-8, V-1…V-13). Awaiting owner approval + UAT DB switch + test ids + PQ-1…PQ-3. Code edits: NONE.
+
+> **CR-118/CR-129 update (2026-12-05) — Owner clarifications**: UAT DB already connected ✅. Test creds: owner@ruby.com ✅. `POS_PROVISION_SECRET` = CRM-generated (owner confirmed, will create when ready). Production URL = CRM provision endpoint shared with POS after deploy. POS profile endpoint (CR-129 dep) not decided yet — not blocking CR-118. Owner: stay at PLANNING, no implementation yet.
