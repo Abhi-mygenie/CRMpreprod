@@ -101,3 +101,78 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Deploy MyGenie CRM (CRMpreprod repo) - set up environment with real credentials, validate backend health and API endpoints"
+
+backend:
+  - task: "Backend health check endpoint"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Backend .env populated with real credentials from frontend .env. Backend starts cleanly, MongoDB connected, health endpoint returns healthy, scheduler running."
+
+  - task: "Auth login endpoint"
+    implemented: true
+    working: true
+    file: "routers/auth.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Login endpoint responds with proper validation errors. Needs real credentials to test full flow."
+
+  - task: "Database connection (remote MongoDB)"
+    implemented: true
+    working: true
+    file: "core/database.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Connected to remote MongoDB at 52.66.232.149. Index creation completed during startup."
+
+frontend:
+  - task: "Frontend loads login page"
+    implemented: true
+    working: true
+    file: "src/pages/LoginPage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Frontend compiles and loads login page correctly with MyGenie branding."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Backend health check endpoint"
+    - "Auth login endpoint"
+    - "Database connection (remote MongoDB)"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+      message: "Backend .env populated with real credentials. Backend is running and healthy. Please validate health endpoint, auth endpoints, and DB connectivity. Test via curl against http://localhost:8001/api/"
+## Testing agent (backend smoke test, via localhost:8001 per review request)
+# - GET /api/health 200 healthy; GET /api/ 200 DinePoints message; GET /api/openapi.json 200 (187 paths)
+# - POST /api/auth/login bad creds -> 401 "Invalid credentials" (upstream preprod.mygenie.online returned 403); empty body -> 422. No 500s. Backend log clean.
+# - /app/memory/test_credentials.md missing (no valid creds to test positive login).
