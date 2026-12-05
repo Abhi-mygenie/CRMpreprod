@@ -2266,3 +2266,8 @@ Executed QA (manual curl, r689). PASS: T2 HTML 200, T3 PDF 302→S3 + S3 200 (re
 **Decision**: PQ-1 read-only UAT check results: 47 tenants, **ALL have restaurant_id** (0 without). All have pos_id="0001" (hardcoded), all have api_key. 17/47 have WhatsApp. PQ-1 concern (old accounts without restaurant_id) is moot — no action needed. Provision endpoint's idempotent logic handles existing restaurants correctly. `POS_PROVISION_SECRET` generated (secure random 64-char hex) and saved via secrets card. Owner shares this value with POS team for the `X-POS-Provision-Secret` header.
 **Source**: Owner: "this env is already pointed to UAT" + confirmed secret save.
 **Locks**: Status unchanged `cr118_planning_plan_owner_approval_pending`. Code edits: NONE. All prereqs for CR-118 implementation now met except owner plan approval.
+
+### 2026-12-05 [CR-118] §implementation — E-0 through E-7 COMPLETE (E-8 ops script pending)
+**Decision**: CR-118 implementation delivered. E-0: 10/10 tests pass (V-1..V-5, V-8, V-13 + auth/validation). E-1: POS_PROVISION_SECRET saved. E-2: ProvisionRequest/Response in pos_provision.py (not schemas.py — kept self-contained). E-3: `core/provisioning.py` with `provision_tenant()`. E-4: `routers/pos_provision.py` with `POST /api/pos/restaurants/provision`. E-5: wired into server.py + unique index `(pos_id, restaurant_id)`. E-6/E-6b: auth.py email fallback removed + no-restaurant 403 block. E-7: login fallback logs `provisioned_by=login_fallback`. E-8 one-time-fill script created but not run (needs POS restaurant list + owner approval per run).
+**Source**: Owner: "choose implementation role for CR-118" (approval).
+**Locks**: Status `cr128_qa_pass_2026_12_05_deploy_pending` for CR-128; `cr118_implemented_qa_pending` for CR-118.

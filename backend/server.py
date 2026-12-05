@@ -14,6 +14,7 @@ from core.pos_request_logger import (
 )
 from core.coupon import ensure_coupon_indexes  # CR-001C-C V1
 from routers import auth, customers, points, wallet, coupons, pos_coupons, pos_loyalty, feedback, whatsapp, pos, pos_reports, migration, analytics, scan, menu, suggestions, invoices, campaigns
+from routers import pos_provision  # CR-118
 
 # Load CR-002 POS request logging config once at module load (env-driven).
 POS_LOG_CONFIG = _load_pos_log_config()
@@ -161,6 +162,17 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logging.getLogger(__name__).warning(f"backfill_next_run_at failed: {e}")
 
+    # CR-118: unique index on (pos_id, restaurant_id) for idempotent provisioning
+    try:
+        await db.users.create_index(
+            [("pos_id", 1), ("restaurant_id", 1)],
+            name="uniq_users_pos_restaurant",
+            unique=True,
+            partialFilterExpression={"restaurant_id": {"$type": "string"}},
+        )
+    except Exception as e:
+        logging.getLogger(__name__).warning(f"CR-118 unique index skipped: {e}")
+
     yield
     # Shutdown
     stop_scheduler()
@@ -196,6 +208,7 @@ api_router.include_router(menu.router)
 api_router.include_router(suggestions.router)
 api_router.include_router(invoices.router)
 api_router.include_router(campaigns.router)
+api_router.include_router(pos_provision.router)  # CR-118
 
 # Root routes
 @api_router.get("/")

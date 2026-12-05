@@ -289,7 +289,7 @@ async def mygenie_login(credentials: UserLogin):
     import httpx
     
     # Check if local user exists (for later)
-    local_user = await db.users.find_one({"email": credentials.email}, {"_id": 0})
+    # CR-118: removed email-only fallback (local_user). Match by (pos_id, restaurant_id) only.
     
     # Always authenticate via MyGenie to get fresh token
     mygenie_api_url = os.environ['MYGENIE_API_URL']
@@ -349,16 +349,21 @@ async def mygenie_login(credentials: UserLogin):
                 restaurant_name = restaurant.get("name", "Unknown")
                 phone = restaurant.get("phone", "")
                 restaurant_id = str(restaurant.get("id", ""))
+            else:
+                # CR-118 E-6b (PQ-2=A): POS profile has no restaurant → block login
+                raise HTTPException(
+                    status_code=403,
+                    detail="No restaurant linked to this login. Please contact support."
+                )
             
             # pos_id and pos_name hardcoded for now, will be dynamic later
             pos_id = "0001"
             pos_name = "MyGenie"
             user_id = f"pos_{pos_id}_restaurant_{restaurant_id}"
             
-            # Check if user already exists - by pos_id/restaurant_id OR by email
+            # Check if user already exists - by pos_id/restaurant_id only
+            # CR-118: removed email fallback (was: `if not existing_user and local_user: existing_user = local_user`)
             existing_user = await db.users.find_one({"pos_id": pos_id, "restaurant_id": restaurant_id}, {"_id": 0})
-            if not existing_user and local_user:
-                existing_user = local_user
             
             if existing_user:
                 # Update password_hash and mygenie_token for existing user
@@ -419,6 +424,8 @@ async def mygenie_login(credentials: UserLogin):
                 )
             
             # Create new user with password_hash
+            # CR-118 E-7: login fallback — tenant created because no provision call happened first
+            logger.warning(f"CR-118 login_fallback: creating tenant user_id={user_id} restaurant_id={restaurant_id} restaurant_name={restaurant_name}")
             api_key = generate_api_key()
             now = datetime.now(timezone.utc).isoformat()
             user_doc = {
@@ -436,7 +443,9 @@ async def mygenie_login(credentials: UserLogin):
                 "mygenie_token": mygenie_token,
                 "mygenie_synced": True,
                 "created_at": now,
-                "last_login": now
+                "last_login": now,
+                "provisioned_by": "login_fallback",  # CR-118
+                "provisioned_at": now,  # CR-118
             }
             await db.users.insert_one(user_doc)
             
