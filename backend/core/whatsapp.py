@@ -525,6 +525,50 @@ async def get_user_authkey(db, user_id: str) -> Optional[str]:
     return user.get("authkey_api_key") if user else None
 
 
+# CR-128: platform-default user_id for MyGenie-channel template lookups
+PLATFORM_DEFAULT_USER_ID = "__platform_default__"  # CR-128
+# CR-128: only these events may use the shared MyGenie channel
+MYGENIE_CHANNEL_EVENTS = {"send_bill"}  # CR-128: only invoices for now
+
+
+def resolve_send_channel(user_doc: Dict[str, Any], event_type: str):  # CR-128
+    """Determine whether to send via restaurant's own channel, MyGenie's shared
+    channel, or not at all.
+
+    Returns ``(channel, api_key)`` where *channel* is ``'own'`` or ``'mygenie'``,
+    or ``None`` when no channel is available.
+
+    Rules (locked by owner — see DECISIONS_LOG CR-128):
+    1. For ``send_bill`` events the per-restaurant ``invoice_whatsapp_enabled``
+       toggle must be ON (or D1-defaulted ON) to send on *any* channel.
+    2. If the restaurant has its own AuthKey key → always ``'own'``.
+    3. If no own key AND the event is in ``MYGENIE_CHANNEL_EVENTS`` AND the
+       ``MYGENIE_AUTHKEY_API_KEY`` env var is set → ``'mygenie'``.
+    4. Otherwise → ``None`` (do not send).
+    """
+    own_key = user_doc.get("authkey_api_key")
+
+    # --- invoice toggle gate (applies only to send_bill) ---
+    if event_type in MYGENIE_CHANNEL_EVENTS:
+        enabled = user_doc.get("invoice_whatsapp_enabled")
+        if enabled is None:                       # CR-128 D1: missing ⇒ ON if own key, OFF if not
+            enabled = bool(own_key)
+        if not enabled:
+            return None
+
+    # --- channel resolution ---
+    if own_key:
+        return ("own", own_key)
+
+    if event_type in MYGENIE_CHANNEL_EVENTS:
+        mg_key = os.environ.get("MYGENIE_AUTHKEY_API_KEY")
+        if mg_key:
+            return ("mygenie", mg_key)
+
+    return None
+
+
+
 async def get_event_template_config(db, user_id: str, event_key: str) -> Optional[Dict]:
     """
     Get template configuration for an event trigger
