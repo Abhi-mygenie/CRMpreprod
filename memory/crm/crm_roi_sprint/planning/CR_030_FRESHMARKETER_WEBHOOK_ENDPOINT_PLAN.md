@@ -130,7 +130,7 @@ Regression checklist:
 
 **1. Valid webhook (expect success or AUTHKEY_WID_MISSING)**
 ```bash
-curl -X POST https://crm-preprod-6.preview.emergentagent.com/api/pos/webhook \
+curl -X POST https://build-preview-388--1qgsu7o9.preview.emergentagent.com/api/pos/webhook \
   -H "X-API-Key: dp_live_8ZfL5L5earF4lX8fMWZ_THMDRHxNHzERaHb7Q_zfGks" \
   -H "Content-Type: application/json" \
   -d '{

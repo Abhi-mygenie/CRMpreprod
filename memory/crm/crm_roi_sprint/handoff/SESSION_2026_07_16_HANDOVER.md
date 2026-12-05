@@ -1,6 +1,6 @@
 # Session Handover — 2026-07-16
 
-**Pod URL**: `https://crm-mongo-stack-1.preview.emergentagent.com`  
+**Pod URL**: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`  
 **Branch**: `main` (pulled from `Abhi-mygenie/CRMpreprod.git`)  
 **DB**: Remote MongoDB `52.66.232.149:27017/mygenie`  
 **Test credentials**: `owner@jehsnest.com / Qplazm@10` (Jeh's Nest, restaurant_id 635)

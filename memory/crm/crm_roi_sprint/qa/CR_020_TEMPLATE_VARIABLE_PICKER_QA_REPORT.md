@@ -6,7 +6,7 @@
 **Status**: `cr020_closed_all_gates_passed`
 **QA Date**: 2026-06-05
 **QA Agent**: Session 3 (re-bootstrap from `5-june` branch)
-**Pod URL**: `https://e1a54da9-e0df-4b9d-94f7-f3453246e76c.preview.emergentagent.com`
+**Pod URL**: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
 **Test Tenant**: R689 Kunafa Mahal (`pos_0001_restaurant_689`, `owner@kunafamahal.com`)
 
 ---
@@ -24,7 +24,7 @@ CR-020 replaced the flat 37-variable dropdown in the WhatsApp template mapping m
 | Branch | `5-june` |
 | Backend | FastAPI on port 8001, remote MongoDB `52.66.232.149:27017/mygenie` |
 | Frontend | React 19 + CRA/craco on port 3000 |
-| Preview URL | `https://e1a54da9-e0df-4b9d-94f7-f3453246e76c.preview.emergentagent.com` |
+| Preview URL | `https://build-preview-388--1qgsu7o9.preview.emergentagent.com` |
 | Auth | `owner@kunafamahal.com` / (password in test_credentials.md) |
 
 ---

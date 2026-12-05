@@ -106,7 +106,7 @@ print('PASS: backward compat, pos_id =', m2.pos_id)
 ### Self-test Edit 2
 
 ```bash
-API_URL="https://vendor-crm-preview-1.preview.emergentagent.com"
+API_URL="https://build-preview-388--1qgsu7o9.preview.emergentagent.com"
 KEY="dp_live_HdEvMSha7Y67iSBMtN5nskuYzFc4HGe7zQgpWGBvxEY"
 CUST_ID="1779d4fc-7161-4407-ac8c-cce30beb3e53"
 
@@ -131,7 +131,7 @@ print('PASS: full customer returned, tier=', data['tier'], 'points=', data['tota
 ## Full Verification Matrix (6 checks)
 
 ```bash
-API_URL="https://vendor-crm-preview-1.preview.emergentagent.com"
+API_URL="https://build-preview-388--1qgsu7o9.preview.emergentagent.com"
 KEY="dp_live_HdEvMSha7Y67iSBMtN5nskuYzFc4HGe7zQgpWGBvxEY"
 CUST_ID="1779d4fc-7161-4407-ac8c-cce30beb3e53"
 

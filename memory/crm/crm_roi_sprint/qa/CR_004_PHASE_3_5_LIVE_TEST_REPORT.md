@@ -6,7 +6,7 @@
 **Closure date**: 2026-05-28 (evening)
 **Test path**: Option A — synthetic POS order routed through preview environment
 **Tenant**: R689 Kunafa Mahal (`pos_0001_restaurant_689`)
-**Preview URL used**: `https://crm-variable-mapping.preview.emergentagent.com`
+**Preview URL used**: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
 **Linked artifacts**:
 - `../planning/CR_004_PHASE_3_5_MESSAGE_STATUS_PIPELINE_REFACTOR_PLAN.md`
 - `../implementation/CR_004_P3_5_IMPLEMENTATION_CLOSEOUT.md`

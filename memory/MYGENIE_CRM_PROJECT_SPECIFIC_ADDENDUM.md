@@ -151,7 +151,7 @@ cd /app/frontend && npx eslint src/
 
 | Environment | URL |
 |---|---|
-| **Preview (current pod)** | `https://crm-mongo-deploy.preview.emergentagent.com` |
+| **Preview (current pod)** | `https://build-preview-388--1qgsu7o9.preview.emergentagent.com` |
 | **MyGenie API (preprod)** | `https://preprod.mygenie.online` |
 | **WhatsApp Provider** | `https://console.authkey.io` |
 
@@ -341,7 +341,7 @@ cd /app/frontend && npx eslint src/
 | Context | URL |
 |---|---|
 | Internal (pod) | `http://0.0.0.0:8001/api` |
-| External (preview) | `https://crm-mongo-deploy.preview.emergentagent.com/api` |
+| External (preview) | `https://build-preview-388--1qgsu7o9.preview.emergentagent.com/api` |
 | MyGenie POS API | `https://preprod.mygenie.online/api/v1` |
 | AuthKey WhatsApp API | `https://console.authkey.io/restapi` |
 

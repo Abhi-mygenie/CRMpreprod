@@ -926,7 +926,7 @@ All 7 risks from discovery §9 remain. New risks from plan:
 
 | Resource | Value |
 |---|---|
-| Pod URL | `https://624af823-7129-4097-96fa-856cfd1bfa5e.preview.emergentagent.com` |
+| Pod URL | `https://build-preview-388--1qgsu7o9.preview.emergentagent.com` |
 | Mongo | `mongodb://mygenie_admin:***@52.66.232.149:27017/mygenie` |
 | Test tenant for QA fixture | `pos_cr021_test` (synthetic, created + destroyed in fixture) |
 | Reference tenant (real coupons) | Mayur's Kitchen `pos_0001_restaurant_523` — read-only, expired coupons left untouched per owner |

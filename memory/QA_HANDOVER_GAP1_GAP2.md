@@ -2,7 +2,7 @@
 
 **Date**: 2026-06-17  
 **Build**: Latest (post-fix)  
-**Environment**: https://mygenie-crm-7.preview.emergentagent.com  
+**Environment**: https://build-preview-388--1qgsu7o9.preview.emergentagent.com  
 **Test Account**: owner@mygeniedev.com / Qplazm@10  
 
 ---
@@ -246,8 +246,8 @@ The Message Status page previously showed only: Name, Phone, Status, Time, Actio
 
 | Component | URL/Config |
 |---|---|
-| Frontend | https://mygenie-crm-7.preview.emergentagent.com |
-| Backend API | https://mygenie-crm-7.preview.emergentagent.com/api |
+| Frontend | https://build-preview-388--1qgsu7o9.preview.emergentagent.com |
+| Backend API | https://build-preview-388--1qgsu7o9.preview.emergentagent.com/api |
 | MongoDB | mongodb://mygenie_admin:QplazmMzalpq@52.66.232.149:27017/mygenie |
 | Test Account 1 | owner@mygeniedev.com / Qplazm@10 (4 templates: 3 approved, 1 rejected) |
 | Test Account 2 | owner@kunafamahal.com (43 templates: 27 approved, 2 rejected, 14 pending) |

@@ -3,7 +3,7 @@ import os
 import pytest
 import requests
 
-BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://preprod-crm-app-1.preview.emergentagent.com").rstrip("/")
+BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://build-preview-388--1qgsu7o9.preview.emergentagent.com").rstrip("/")
 OWNER_EMAIL = os.environ.get("CRM_TEST_OWNER_EMAIL", "owner@thegoankitchen.com")
 OWNER_PASSWORD = os.environ["CRM_TEST_OWNER_PASSWORD"]  # SEC-P2-08: never hardcode; see /app/memory/test_credentials.md
 

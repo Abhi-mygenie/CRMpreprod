@@ -35,7 +35,7 @@
 | Surface | Status |
 |---|---|
 | AuthKey | ✅ wid=43586, status=approved, body="TEST BUTTON" |
-| Meta | ✅ APPROVED — BILL button, url=`https://crm-stack-preview.preview.emergentagent.com/api/invoices/{{1}}`, example=`['sampleurl']` |
+| Meta | ✅ APPROVED — BILL button, url=`https://build-preview-388--1qgsu7o9.preview.emergentagent.com/api/invoices/{{1}}`, example=`['sampleurl']` |
 | `custom_templates` | ❌ NOT FOUND |
 | CRM Templates page | ❌ Template visible (from AuthKey list) but NO buttons shown |
 | Variable mapping dialog | ❌ No `btn_url_{{1}}` slot — button can't be mapped |

@@ -12,8 +12,8 @@
 
 | Property | Value |
 |---|---|
-| Frontend URL | `https://crm-variable-mapping.preview.emergentagent.com` |
-| Backend API | `https://crm-variable-mapping.preview.emergentagent.com/api` |
+| Frontend URL | `https://build-preview-388--1qgsu7o9.preview.emergentagent.com` |
+| Backend API | `https://build-preview-388--1qgsu7o9.preview.emergentagent.com/api` |
 | Restaurant | R689 (Kunafa Mahal) — `pos_0001_restaurant_689` |
 | Database | External MongoDB `52.66.232.149:27017/mygenie` |
 | Backend V3-B static QA baseline | 49/49 PASS (unchanged — backend untouched) |

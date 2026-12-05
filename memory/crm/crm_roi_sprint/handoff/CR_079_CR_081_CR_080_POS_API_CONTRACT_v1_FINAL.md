@@ -8,7 +8,7 @@
 **Status**: ✅ LIVE — CRM implemented + QA passed (26/26). POS may integrate.
 **Auth**: Same `X-API-Key` as all existing `/api/pos/*` endpoints. Zero new keys needed.
 **CRM Base URL**: `https://crm.mygenie.online`
-**Preview URL**: `https://vendor-crm-preview-1.preview.emergentagent.com`
+**Preview URL**: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
 
 ---
 

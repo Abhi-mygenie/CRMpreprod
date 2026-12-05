@@ -37,7 +37,7 @@ Owner confirmed the correct URL format is `https://crm-mygenie.mygenie.online/ap
 | Template | Tenant | wid | Current button URL | Correct button URL |
 |---|---|---|---|---|
 | `bill_4` | Kunafa Mahal (restaurant_689) | 43533 | `https://crm-mygenie.mygenie.online/{{1}}` | `https://crm-mygenie.mygenie.online/api/invoices/{{1}}` |
-| `testbill1` | Kunafa Mahal (restaurant_689) | 43534 | `https://crm-stack-preview.preview.emergentagent.com/{{1}}` | `https://crm-mygenie.mygenie.online/api/invoices/{{1}}` |
+| `testbill1` | Kunafa Mahal (restaurant_689) | 43534 | `https://build-preview-388--1qgsu7o9.preview.emergentagent.com/{{1}}` | `https://crm-mygenie.mygenie.online/api/invoices/{{1}}` |
 | `final_bill` | Hungry Keya (restaurant_634) | 41354 | `https://crm.mygenie.online/{{1}}` | `https://crm.mygenie.online/api/invoices/{{1}}` |
 
 ### URL mismatch for `bill_4` with real token

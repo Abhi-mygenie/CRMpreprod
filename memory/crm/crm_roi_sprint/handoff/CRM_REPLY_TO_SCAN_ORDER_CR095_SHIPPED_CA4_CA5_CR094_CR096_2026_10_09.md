@@ -59,7 +59,7 @@ Your step-2 note says "loyalty-rules still 404 on preview as of today." This tel
 
 **New preview base URL (current pod):**
 ```
-https://crm-preprod-7.preview.emergentagent.com
+https://build-preview-388--1qgsu7o9.preview.emergentagent.com
 ```
 
 `GET /api/scan/loyalty-rules/689` on that URL returns **200** with 33 keys. QA PASS (13/13, `iteration_9.json`). Evidence in our note sent earlier today.
@@ -82,7 +82,7 @@ We sent you a validation note earlier today for **both CR-094 and CR-096**. Quic
 
 Try it now on the new URL:
 ```bash
-BASE=https://crm-preprod-7.preview.emergentagent.com
+BASE=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
 
 # Anonymous feedback (no token, no phone) → 200 linked:false
 curl -s -X POST $BASE/api/scan/feedback \

@@ -65,7 +65,7 @@ Owner asked: *"Is the POS CRM token push URL in env?"* — answer was **no**, it
 
 | # | Env Variable | Hardcoded Default | Files | Lines |
 |---|---|---|---|---|
-| 10 | `FRONTEND_URL` | `https://crm-variable-mapping.preview.emergentagent.com` | `routers/customers.py` | 1164 |
+| 10 | `FRONTEND_URL` | `https://build-preview-388--1qgsu7o9.preview.emergentagent.com` | `routers/customers.py` | 1164 |
 | 11 | `CRM_EXTERNAL_URL` | `""` (empty) | `routers/auth.py`:38, `routers/pos.py`:1519 | Used for `pos_config.api_base_url` and invoice links |
 
 **Impact**: QR code registration links and POS config URLs will point to wrong domain in production.
@@ -110,8 +110,8 @@ META_GRAPH_API_URL=https://graph.facebook.com/v21.0
 JWT_SECRET=<generate-strong-secret>
 
 # External URLs
-FRONTEND_URL=https://crm-variable-mapping.preview.emergentagent.com
-CRM_EXTERNAL_URL=https://crm-variable-mapping.preview.emergentagent.com
+FRONTEND_URL=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+CRM_EXTERNAL_URL=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
 ```
 
 ### Phase 2: Remove hardcoded fallbacks from code

@@ -261,7 +261,7 @@ echo "T6 authenticated: $R"
 **Pytest regression (run after T1–T6 pass):**
 ```bash
 cd /app/backend && \
-  REACT_APP_BACKEND_URL=https://mygenie-crm-preprod.preview.emergentagent.com \
+  REACT_APP_BACKEND_URL=https://build-preview-388--1qgsu7o9.preview.emergentagent.com \
   CRM_TEST_OWNER_PASSWORD=Qplazm@10 \
   python -m pytest tests/test_cr089_skip_otp.py tests/test_cr093_lookup.py \
   tests/test_cr084_cr097.py -v --override-ini="addopts=" 2>&1 | tail -15

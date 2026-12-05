@@ -8,8 +8,8 @@
 - **Frontend**: React 19 (CRA/craco) + Tailwind + Radix UI on port 3000
 - **Database**: Remote MongoDB at 52.66.232.149:27017/mygenie
 - **Branch**: `5-june`
-- **Preview URL**: https://react-python-crm-2.preview.emergentagent.com
-- **Preview URL**: https://crm-preprod-4.preview.emergentagent.com
+- **Preview URL**: https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+- **Preview URL**: https://build-preview-388--1qgsu7o9.preview.emergentagent.com
 
 ## Session Summary
 

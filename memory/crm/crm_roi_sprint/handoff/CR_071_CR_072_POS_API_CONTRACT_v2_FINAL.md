@@ -6,7 +6,7 @@
 **To**: POS Team (Frontend + Backend)  
 **Status**: ✅ LIVE — CRM implemented + QA passed (13/13). POS may integrate.  
 **Auth**: Same `X-API-Key` as all existing `/api/pos/*` endpoints. Zero new keys needed.  
-**Preview URL**: `https://preprod-crm-deploy.preview.emergentagent.com`
+**Preview URL**: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
 
 ---
 

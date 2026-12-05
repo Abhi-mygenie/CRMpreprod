@@ -2,7 +2,7 @@
 **Owner sends; agents never send.**
 
 ## What changed
-`POST https://preprod-crm-app-1.preview.emergentagent.com/api/scan/auth/skip-otp` now has a speed limit. **Request, response and behaviour on success are unchanged** (find-or-create, 24 h token). One new outcome:
+`POST https://build-preview-388--1qgsu7o9.preview.emergentagent.com/api/scan/auth/skip-otp` now has a speed limit. **Request, response and behaviour on success are unchanged** (find-or-create, 24 h token). One new outcome:
 
 | Response | When |
 |---|---|
@@ -20,6 +20,6 @@ Limits are **separate** from `lookup`'s — your normal `lookup → skip-otp` se
 4. Reply with evidence so we can close CR-089. Also still pending from you: evidence for CR-098 (register/login → 404) and CR-093 (`lookup` live).
 
 ```bash
-BASE=https://preprod-crm-app-1.preview.emergentagent.com
+BASE=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
 for i in 1 2 3 4 5 6; do curl -s -o /dev/null -w '%{http_code}\n' -X POST $BASE/api/scan/auth/skip-otp -H 'Content-Type: application/json' -d '{"phone":"<an existing phone>","restaurant_id":"689"}'; done   # 200 ×5 then 429
 ```

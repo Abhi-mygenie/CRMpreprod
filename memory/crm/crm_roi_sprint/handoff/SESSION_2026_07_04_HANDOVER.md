@@ -140,7 +140,7 @@ V1-V25 all PASS in `/app/test_reports/iteration_4.json`. Highlights:
 
 ## 7 · Environment snapshot
 
-- **Pod URL**: `https://crm-preprod-deploy.preview.emergentagent.com`
+- **Pod URL**: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
 - **Branch**: `3-july`
 - **DB**: Remote MongoDB `52.66.232.149:27017/mygenie`
 - **Test credentials**: `/app/memory/test_credentials.md` (recreated this session)

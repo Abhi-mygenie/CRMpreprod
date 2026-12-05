@@ -1,7 +1,7 @@
 # Session Handover — 2026-07-01 (Branch: 1-july)
 
 > **For**: Next Agent
-> **Pod URL**: `https://react-python-crm-4.preview.emergentagent.com`
+> **Pod URL**: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
 > **Branch**: `1-july` (from `Abhi-mygenie/CRMpreprod.git`)
 > **DB**: Remote MongoDB `52.66.232.149:27017/mygenie` (live preprod data)
 > **Written by**: E1 — Emergent
@@ -18,7 +18,7 @@ Before touching any code, do ALL of the following in order:
 3. READ /app/memory/CR_STATUS_DASHBOARD.md
 4. READ /app/memory/DECISIONS_LOG.md (last 20 rows)
 5. Verify services: sudo supervisorctl status → all RUNNING
-6. Verify health: curl https://react-python-crm-4.preview.emergentagent.com/api/health
+6. Verify health: curl https://build-preview-388--1qgsu7o9.preview.emergentagent.com/api/health
 7. PRESENT OWNER WITH THE WORK QUEUE TABLE BELOW — ask what to pick up first
 ```
 

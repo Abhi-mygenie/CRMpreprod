@@ -6,7 +6,7 @@
 **Date**: 2026-05-28
 **Tenant**: R689 Kunafa Mahal (`pos_0001_restaurant_689`)
 **Test customer**: abhishek jain / `7505242126` / `country_code=+91`
-**Preview URL used**: `https://crm-variable-mapping.preview.emergentagent.com`
+**Preview URL used**: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
 **Production CRM URL**: `https://crm.mygenie.online`
 
 ---
@@ -180,7 +180,7 @@ else:
 
 ### Option A (recommended — fast feedback, no prod touch)
 1. Owner routes POS terminal's order endpoint to preview URL for one test order, OR
-2. Agent (with permission) fires synthetic POST to `https://crm-variable-mapping.preview.emergentagent.com/api/pos/orders` with:
+2. Agent (with permission) fires synthetic POST to `https://build-preview-388--1qgsu7o9.preview.emergentagent.com/api/pos/orders` with:
    - Header: `X-API-Key: dp_live_-sF0sATfNhf72UbrG9BPaKM4icqWnAb7Q4tB6DN3ktE`
    - Body: real POS order shape, customer phone `7505242126`, unique `pos_order_id` (e.g. `E2E_<timestamp>`)
 3. Preview runs new code → row written WITH `message_id=<logid>` → real WhatsApp sent → real callback → dashboard reflects full lifecycle within ~60s

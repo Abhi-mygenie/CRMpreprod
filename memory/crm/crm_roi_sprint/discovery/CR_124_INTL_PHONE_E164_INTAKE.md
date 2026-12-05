@@ -4,7 +4,7 @@
 **Reporter**: Owner (via `BACKEND_BRIEF_INTL_PHONE_2026_10_24.md`)
 **Brief ID**: BACKEND_BRIEF_INTL_PHONE_2026_10_24
 **Related External CR**: CR-473 (POS frontend — international phone inputs)
-**Environment**: https://mygenie-crm-app-1--1mjjz4pi.preview.emergentagent.com
+**Environment**: https://build-preview-388--1qgsu7o9.preview.emergentagent.com
 **Classification**: CONTRACT_MISMATCH + FEATURE_REQUEST
 **Severity**: P1
 **Risk**: HIGH
