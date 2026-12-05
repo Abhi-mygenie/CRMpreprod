@@ -40,7 +40,7 @@ Let a restaurant send **invoice** WhatsApp messages even if it has not set up it
 | `extracts/DECISIONS_LOG_CR128_entries.md` | append to your `memory/DECISIONS_LOG.md` |
 | `extracts/CR_STATUS_DASHBOARD_CR128_section.md` | add to your `memory/CR_STATUS_DASHBOARD.md` |
 | `extracts/REGISTER_CR128_row.md` | add to `00_register/ROI_MEASUREMENT_CR_REGISTER.md` (renumber row) |
-| `extracts/PROJECT_BASELINE_D16.md` | D-16 (register missing CR-124…127) — verify on your branch first |
+| `extracts/PROJECT_BASELINE_D16_D17.md` | D-16 (register missing CR-124…127) + D-17 (plaintext password masked in dashboard) — verify on your branch first |
 | `extracts/PRD_CR128_lines.md` | append to `memory/PRD.md` |
 | `HANDOVER_2026-12-05_CR128_PLANNING.md` | this file |
 
@@ -92,6 +92,12 @@ Code markers `# CR-128:` / `// CR-128:` on every edit. WILL NOT touch: `models/s
 - Templates are channel-coupled: never use a restaurant's own template id on MyGenie's channel or vice versa.
 - Preview DB (planning env) had 1 user, 0 mappings — no real data to verify against; mapping key format was verified from code (`build_body_values` strips braces).
 - Earlier session note: the initial summary-style implementation plan was replaced by the line-by-line plan — use only the plan in this package.
+
+## 7b. Self-audit vs agent prompt v0.2 (owner asked twice)
+- Fixed: register row, status code on all CR docs, v0.1 output block + ★ lines, §B7 suites by path, conflicts, CRITICAL audit note, live-safe E2E, S1 POS `send_bill`, dashboard snapshot replaced.
+- **Owner must explicitly approve the schema/API change** with the plan: new fields `users.invoice_whatsapp_enabled`, `whatsapp_message_logs.send_channel`; `/api/whatsapp/api-key` gains `invoice_whatsapp_enabled`, `invoice_channel` (additive).
+- Deviation: handover copies placed in `frontend/public/cr128-handoff/` for download (owner request) — do **not** carry that folder to your branch; delete it.
+- Roles this session: INTAKE → PLANNING (auto-approved READ-ONLY→READ-ONLY). Regression Result: N/A (no WRITE role).
 
 ## 8. Next agent — resume here
 1. Intake agent: §4 steps 1–8.

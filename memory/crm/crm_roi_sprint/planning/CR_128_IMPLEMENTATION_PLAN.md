@@ -230,7 +230,8 @@ Mapping key format: verified in code (`core/whatsapp.py:484` strips braces) — 
 | V-11 | GET /api-key response | contains toggle + channel; no MyGenie key anywhere |
 | V-12 | MyGenie send body | restaurant_name from restaurant's own record |
 
-**Regression**: S0 smoke (health, login, settings page renders) + S1 WhatsApp flow scoped to `send_bill` + full existing `backend/tests` collect/run (no new failures).
+**Regression**: S0 smoke (health, login, settings page renders) + S1 WhatsApp flow scoped to `send_bill` (variables + button values resolve, send ok on mocked AuthKey, status webhook updates row via `(message_id, customer_phone)`) + **S1 POS order flow — `send_bill` fires if mapped** (behaviour of `POST /api/pos/orders` changes for keyless restaurants even though `routers/pos.py` is not edited) + full existing `backend/tests` collect/run (no new failures).
+**Live-safe E2E (§A7 CRITICAL)**: one `send_bill` on the owner-named test restaurant to owner-named test numbers only, via (a) own channel and (b) MyGenie channel; confirm delivery tick + `send_channel` on the log row. Never part of the automated gate (§A9 rule 4).
 **Live send** (separate owner approval): only owner-named test restaurant + test numbers, after E-9 run with the approved wid.
 
 ## Effort
@@ -281,3 +282,21 @@ Regression suites available for files in scope: NO (§B7 suites absent) → E-0 
 Hotspot touch approval needed (§A7): core/whatsapp.py, routers/whatsapp.py
 I will not edit code until the owner replies "approved" (or equivalent).
 ```
+
+## Self-audit vs `control/MYGENIE_CRM_AGENT_SYSTEM_PROMPT_v0_2.md` (2026-12-05, second pass)
+| Rule | Status | Note |
+|---|---|---|
+| A3 Mode Lock (no edits to `/app/backend/**`, `/app/frontend/**`) | ⚠ **1 deviation** | Copied 2 handover files (docs, no app logic) into `frontend/public/cr128-handoff/` for download because the owner asked for downloadable files ("give me dowlaoble fiel for both also … approved go ahead"). No transition block printed. Remove the folder after download. |
+| A7 CRITICAL minimum: "full gate + owner approval + **audit note**" | ✅ added | This table is the audit note. |
+| A7 CRITICAL regression: "full suites of hotspot + **live-safe E2E**" | ✅ added | Hotspot suites absent → E-0 (B2-a); live-safe E2E added above. |
+| A7 approvals: **schema / API contract change** | ⚠ flagged | New fields `users.invoice_whatsapp_enabled`, `whatsapp_message_logs.send_channel`; `GET/PUT /api/whatsapp/api-key` gains `invoice_whatsapp_enabled`, `invoice_channel` (additive). Part C: schema changes = CRITICAL → owner must approve this explicitly with the plan. |
+| A7 approvals: hotspot touch, DB script writes, live sends | ✅ | MODE TRANSITION REQUEST lists hotspots; E-8/E-9 runs + live send each need separate owner OK. |
+| A9 rule 4 (no live sends in automated gate) | ✅ | E-0 mocks AuthKey. |
+| B6 S1 content | ✅ fixed | Added POS order flow (`send_bill`) and webhook check to S1 scope. |
+| Event-key coverage | ✅ verified | `send_bill_manual` / `send_bill_auto` normalise to `send_bill` before trigger (`routers/pos.py:2513–2516`), so `MYGENIE_CHANNEL_EVENTS={"send_bill"}` covers all invoice paths. |
+| R2 Forbidden "writing test code" | ✅ | E-0 described as cases only; no test code in plan. |
+| R2 Forbidden "answering owner questions on owner's behalf" | ✅ | All rulings quoted from owner. |
+| A10 Doc-Sync: same status code register / dashboard / intake / IA / plan | ✅ fixed | Intake doc header was missing it → added. |
+| A11 Session-End: dashboard snapshot **replaced** | ✅ fixed | Old 2026-07-29 snapshot replaced (it held a plaintext credential → D-17). |
+| A2 Security | ✅ | No keys/numbers in docs; MyGenie key only in secrets. |
+| A5 assumed contract | ⚠ open | MyGenie-channel delivery webhook routing not verified (no MyGenie WABA yet) — owner prerequisite, not coded against. |

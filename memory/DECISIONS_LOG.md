@@ -2208,3 +2208,12 @@ Executed QA (manual curl, r689). PASS: T2 HTML 200, T3 PDF 302→S3 + S3 200 (re
 ### 2026-12-05 [CR-128] §planning — self-audit against agent prompt §A8-R2
 **Decision**: Gaps found and fixed (docs only): register row missing after intake → added row 78; non-standard status text → snake_case `cr128_planning_impl_plan_pending_approval` in register/dashboard/IA/plan; v0.1 Planning output block + ★ lines added; §B7 suites listed by path; conflicts + tenant-isolation + mapping-format checks recorded; formal MODE TRANSITION REQUEST added; D-16 logged (register missing CR-124…127). Pre-flight block was not printed at session start — printed now.
 **Source**: Owner: "did u follow this file planning".
+
+
+### 2026-12-05 [CR-128] §handoff — package + handover written (SESSION END)
+**Decision**: Owner: "Implementation will be done by a different agent … first intake agent will be called" + "approved go ahead". Wrote `crm/crm_roi_sprint/handoff/HANDOVER_2026-12-05_CR128_PLANNING.md` + `CR_128_HANDOFF_PACKAGE.zip` (3 docs + 5 extracts). Copies served for download from `frontend/public/cr128-handoff/` (owner asked for downloadable files; S3 upload failed: InvalidAccessKeyId — AWS key in this env is invalid). Remove that folder after download.
+**Locks**: Code edits made: NONE (app logic). Mongo writes: NONE.
+
+### 2026-12-05 [CR-128] §planning — second self-audit vs agent prompt v0.2 — status `cr128_planning_impl_plan_pending_approval`
+**Decision**: Gaps fixed (docs only): intake doc status code; dashboard snapshot replaced (old one had plaintext credential → D-17); CRITICAL audit note + live-safe E2E + S1 POS `send_bill` added to plan; schema/API-contract change flagged for explicit owner approval; send_bill_manual/auto coverage verified. Deviation recorded: handover copies placed in `frontend/public/cr128-handoff/` (owner asked for downloads) without a transition block.
+**Source**: Owner: "did planning doc followed memory/control/MYGENIE_CRM_AGENT_SYSTEM_PROMPT_v0_2.md".

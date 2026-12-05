@@ -1,12 +1,15 @@
 # CR-128 — Zero-Config Invoice WhatsApp via a Shared MyGenie Channel
 
+**Status**: `cr128_planning_impl_plan_pending_approval`
 **Date Registered**: 2026-12-05
 **Reporter**: Owner ("what is the possibility i can use Mygenie channel to send invoice whats app without using any change in setting… how branding, mapping everything can be automated or defaulted so no configuration is required")
 **Classification**: CR (architecture / platform-default sending path — code + config, business decision gated)
 **Severity**: P2 (enhancement; onboarding friction removal, not a breaking defect)
-**Risk**: **CRITICAL** (customer-impacting live WhatsApp sends under a shared MyGenie sender identity; touches hotspot files `core/whatsapp.py`, `routers/whatsapp.py`, `models/schemas.py`; depends on a MyGenie-owned WABA + BSP registration — business decision)
+**Risk**: **CRITICAL** (customer-impacting live WhatsApp sends under a shared MyGenie sender identity; touches hotspot files `core/whatsapp.py`, `routers/whatsapp.py` (`models/schemas.py` later found NOT needed — IA §14); depends on a MyGenie-owned WABA + BSP registration — business decision)
 **Duplicate check**: NOT a duplicate. CR-004 built the tenant-credential send path; CR-014 built the e-invoice link; CR-069 added button mapping; CR-019 fixed `send_bill` event-key routing. **No existing CR provides a platform-level credential fallback or a platform-default event→template mapping.** CR-016 (dynamic event registry, deferred) is adjacent but tenant-scoped, not a zero-config platform default.
 **No application code changed. No data written. All findings below are read-only.**
+
+> **Superseded at planning (2026-12-05)**: Q4 "restaurant owner does not control the toggle" → owner B1: MyGenie team **and** restaurant owner (Settings) can change it. D1: missing toggle ⇒ ON if own key, OFF if not. See IA §11–§14.
 
 ---
 
