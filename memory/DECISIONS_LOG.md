@@ -2161,3 +2161,50 @@ Executed QA (manual curl, r689). PASS: T2 HTML 200, T3 PDF 302→S3 + S3 200 (re
 **Decision**: Keep the 7 CR-124 QA test customers on CAFE 103 (`pos_0001_restaurant_644`), e.g. `V2 UK Guest`, `Fir Hills` (`+1 1772654157`), `+44 7911123456`, and the cc `+4479` record. Do not delete them.
 **Source**: Owner: "R8: keep the 7 test customers."
 **Locks**: No agent may delete these records without new owner approval. Wave A/B/C reports and the CR-114 snapshot must account for them (they count in CAFE 103 totals; `Fir Hills` shares the digits `1772654157` with the real landline customer but has a different cc, so it is not a duplicate). CR-116 should label them as known QA records.
+# DECISIONS_LOG.md — CR-128 entries (append to the end of your branch's DECISIONS_LOG.md, in order)
+
+### 2026-12-05 [CR-128] §intake — Zero-Config MyGenie-Channel Invoice WhatsApp registered
+**Decision**: Register CR-128 (P2 / CRITICAL risk). Add a platform env credential fallback (`MYGENIE_*`) used only when a tenant has no `authkey_api_key`, plus a platform-default `send_bill`→template mapping inherited when the tenant has none, with branding auto-derived at send time and per-tenant override preserved. Goal: a new restaurant sends invoice WhatsApp with zero WhatsApp setup.
+**Source**: Owner (investigation → "choose intake role and register this CR"): "use Mygenie channel to send invoice whatsapp without any change in setting… how branding, mapping everything can be automated or defaulted so no configuration is required." Design proposal: creds in env; template auto-populated; mapping automatic or in env; event=invoice; "these values are in mongo right?".
+**Evidence (read-only)**: tenant creds/mappings/branding are in Mongo (`users`, `whatsapp_event_template_map`, `custom_templates`); infra URLs already in env. Send path silent-skips with no fallback at `core/whatsapp.py:748–751`; resend path hard-errors at `routers/whatsapp.py:2364–2366`.
+**Architecture recommendation (for Planning)**: shared credentials → env; default mapping → one platform-default Mongo document (NOT env), inherited with tenant override; branding → derived at send time; opt-in allowlist (mirror `CRM_TEMPLATES_ALLOWED_RESTAURANT_IDS`).
+**Locks**: No code, no data written at intake. **WRITE role blocked** until (1) owner rules Q1 — MyGenie owns/registers a shared WABA + sender number + BSP relationship — and Q2–Q6, and (2) that account actually exists. Live shared-identity sends are CRITICAL (Part C) and require the owner-named-recipient live-send gate. Owner Qs Q1–Q6 open in the intake doc.
+
+### 2026-12-05 [CR-128] §owner-rulings — Q1–Q6 locked
+**Decision**: Q1=(a) MyGenie shared WABA/number/BSP will exist → business gate OPEN. Q2=(a) shared creds in env (`MYGENIE_*`). Q3=(a) default mapping = platform-default Mongo doc + tenant override, scope-based (`platform_default` vs `<user_id>`), documented for future events. Q4= per-restaurant **3-state mode, admin-controlled**: `off` / `mygenie` (shared env channel) / `own` (restaurant's own creds); a restaurant with its own channel uses `own`. Q5=(a) `send_bill` only for now; future events add one shared template + one platform_default row (no code/schema change). Q6=(a) restaurant brand in message content; sender display name stays "MyGenie" (Meta limitation, owner noted).
+**Source**: Owner ask (chat): "1 there are 3 things — no invoices, invoices by MyGenie channel, invoices by their own channel; 2 admin; 3 own channel"; "3 will go with your suggestion keep this documented for future"; "5 ok"; "6 noted".
+**Locks**: Mapping resolution order = tenant override → platform_default → skip. Control = admin-only per-restaurant mode (supersedes the earlier opt-in-allowlist idea). Still READ-ONLY; no code/data written. **WRITE role remains blocked until the shared WABA is actually live.** Next role: Planning (Impact Analysis + Implementation Plan) on owner go-ahead.
+
+### 2026-12-05 [CR-128] §owner-rulings — Q4 REVISED + fallback logging, intake CLOSED
+**Decision**: Q4 changed from a 3-state mode to a **per-restaurant admin-controlled on/off toggle**. When ON: use the restaurant's own channel if its creds are configured, else the shared MyGenie channel (auto-resolution). When OFF: send nothing. MyGenie admin owns the toggle; the restaurant owner does not. **Fallback to the MyGenie number (when own creds absent/broken) MUST be logged** (restaurant id, event, reason). Supersedes the 3-state mode and the earlier opt-in-allowlist idea. CR-128 INTAKE GATE CLOSED.
+**Source**: Owner (chat): "mode off nothing; mode on if custom channel configured use that else mygenie — that better right"; "One honest note: yes log shd be there"; "approved".
+**Locks**: Design frozen for Planning. Still READ-ONLY; no code/data written. **WRITE role remains blocked until the shared MyGenie WABA is actually live.** Next role on owner go-ahead: Planning (Impact Analysis + Implementation Plan).
+
+### 2026-12-05 [CR-128] §planning — Impact Analysis complete, 2 blockers raised
+**Decision**: Impact Analysis done in PLANNING (read-only). Key findings: (1) WhatsApp sending is 100% AuthKey-driven — the `api_key` alone sets the sender, so `MYGENIE_AUTHKEY_API_KEY` + a MyGenie-approved invoice template `wid` are the essentials; Meta waba/token are template-CRUD only. (2) The platform-default mapping is therefore channel-coupled (valid for the MyGenie channel only; own-channel restaurants need their own template). (3) Branding already auto-derives from the restaurant `users` doc, so Q6 needs no new plumbing. (4) The edit lands in the single shared `trigger_whatsapp_event` (18 callsites) → must be scoped to `send_bill`+toggle-on inside the function. **Two BLOCKERS: B1 — no platform-admin surface exists anywhere (auth is tenant-scoped by user_id); the Q4 admin toggle has no home (rec B1-a: set a DB field via ops script, no new admin UI). B2 — no WhatsApp regression suites exist (all §B7 suites absent) → Regression Gate BLOCKED (rec B2-a: build `test_cr128_send_channel_resolution.py` as E-0 before any send-path edit).**
+**Source**: Owner: "boot planning role from agent prompt file and do impact analysis for above CR."
+**Locks**: Still READ-ONLY; no code/data written. Implementation Plan not started — awaits owner rulings P-Q1 (B1), P-Q2 (B2), P-Q3 (confirm MyGenie invoice `wid`), P-Q4 (`MYGENIE_AUTHKEY_API_KEY` sufficiency). WRITE remains blocked until the shared MyGenie WABA is live. Effort revised ~7.5h→~9.5h (adds the missing regression net). Doc: `planning/CR_128_IMPACT_ANALYSIS.md`.
+
+### 2026-12-05 [CR-128] §planning — Owner rulings P-Q1..P-Q4 (partial)
+**Decision**: (B1) Toggle kept by MyGenie team AND restaurant owner can also flip it from their own Settings screen — one shared on/off field (supersedes "owner does not" from intake). (B2) Option A — build regression suite E-0 first. Rule to test: toggle OFF ⇒ zero invoice WhatsApp sent. Testing must never message real customers: automated tests mock AuthKey (no real send); any live send uses only a designated test restaurant + allow-listed test phone numbers. (P-Q4) `MYGENIE_AUTHKEY_API_KEY` alone is sufficient; held in env/secrets, never Mongo/API. (P-Q3) Owner asked whether template id lives in env — explained: recommend Mongo platform-default record (per intake) with env-seed option; awaiting final ruling + actual `wid`.
+**Source**: Owner chat: "yes" (owner Settings flip); "Option A"; "no message should in customer data so we need to test on specific numbers and specific restaurant"; "key shd be fine and this will be in env right".
+**Locks**: Still READ-ONLY. Pending: P-Q3 storage ruling, test restaurant id + test numbers.
+
+**Update (P-Q3)**: Owner: "ok for now keep in db". Template id lives in Mongo platform-default record; a template id change = update that one record, no republish. Owner will enter `MYGENIE_AUTHKEY_API_KEY` via the secrets card.
+
+### 2026-12-05 [CR-128] §planning — Implementation Plan drafted
+**Decision**: `MYGENIE_AUTHKEY_API_KEY` saved via secrets card. Plan E-0..E-10 + V1..V10 written (`planning/CR_128_IMPLEMENTATION_PLAN.md`). Open: D1 default for existing restaurants (rec: missing toggle = ON if own key, OFF if not). Awaiting owner approval to enter WRITE.
+
+**Owner confirm**: MyGenie number only when restaurant has no own channel; own channel ⇒ everything via own channel. Template-id change = data update (wid + variable mapping record), no code change.
+
+### 2026-12-05 [CR-128] §planning — D1 ruled, IA GATE CLOSED
+**Decision**: D1 = missing `invoice_whatsapp_enabled` ⇒ ON if restaurant has own `authkey_api_key`, else OFF. IA closed. Earlier `CR_128_IMPLEMENTATION_PLAN.md` was a premature summary draft → replaced by line-by-line plan.
+**Source**: Owner: "1 agree"; "we cant jump gate, close IA and then start line by line implementation planning follow agent prompt".
+**Locks**: PLANNING, READ-ONLY.
+
+### 2026-12-05 [CR-128] §planning — Line-by-line Implementation Plan ready
+**Decision**: `planning/CR_128_IMPLEMENTATION_PLAN.md` rewritten line-by-line (E-0..E-9, V-1..V-12), line refs verified against code. Awaiting owner approval of plan + READ-ONLY→WRITE transition.
+
+### 2026-12-05 [CR-128] §planning — self-audit against agent prompt §A8-R2
+**Decision**: Gaps found and fixed (docs only): register row missing after intake → added row 78; non-standard status text → snake_case `cr128_planning_impl_plan_pending_approval` in register/dashboard/IA/plan; v0.1 Planning output block + ★ lines added; §B7 suites listed by path; conflicts + tenant-isolation + mapping-format checks recorded; formal MODE TRANSITION REQUEST added; D-16 logged (register missing CR-124…127). Pre-flight block was not printed at session start — printed now.
+**Source**: Owner: "did u follow this file planning".

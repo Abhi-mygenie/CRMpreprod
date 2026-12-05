@@ -187,3 +187,5 @@ Reconciliation needed: INC-01…05, D-01…15
 Report: /app/memory/PROJECT_BASELINE_2026-09-08.md
 Next: Owner sign-off on §9 P0 order → Phase 2 agent prompt v0.2 (in progress)
 ```
+
+| D-16 | `00_register/ROI_MEASUREMENT_CR_REGISTER.md` | Register ended at CR-123 (row 77) | Dashboard had CR-124…127 with no register rows (found 2026-12-05 during CR-128 planning) | RESOLVED 2026-12-05: Register rows 78-81 added for CR-124…127 during CR-128 intake |
