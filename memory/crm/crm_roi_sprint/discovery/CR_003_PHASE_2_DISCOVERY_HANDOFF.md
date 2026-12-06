@@ -5,7 +5,7 @@
 **Date:** 2026-05-27
 **Status:** `cr003_phase_2_discovery_complete_ready_for_planning`
 **Depends on:** Phase 1 QA passed (`cr003_phase_1_qa_passed`)
-**Test credentials:** `owner@kunafamahal.com` / `Qplazm@10` (R689 Kunafa Mahal)
+**Test credentials:** `owner@kunafamahal.com` / `***` (R689 Kunafa Mahal)
 
 ---
 

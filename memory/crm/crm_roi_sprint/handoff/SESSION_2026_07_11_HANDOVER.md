@@ -62,7 +62,7 @@ Implemented all 11 steps per the plan:
 | Event send Q19 fallback | ✅ Implemented |
 
 ### Test tenant
-- `owner@jehsnest.com` / `Qplazm@10` (Jeh's Nest)
+- `owner@jehsnest.com` / `***` (Jeh's Nest)
 - Has template `sampletestlogo` (approved, image header, needs media re-upload)
 - Owner was testing at session end — re-upload flow pending verification
 

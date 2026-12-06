@@ -65,8 +65,8 @@ Calls MYGENIE_LOGIN_ENDPOINT → extracts crm_token → stores in users.mygenie_
 
 Usage:
   python3 /tmp/refresh_mygenie_tokens.py --dry-run              # preview only
-  python3 /tmp/refresh_mygenie_tokens.py --password Qplazm@10   # write
-  python3 /tmp/refresh_mygenie_tokens.py --password Qplazm@10 --restaurant 541  # single
+  python3 /tmp/refresh_mygenie_tokens.py --password ***   # write
+  python3 /tmp/refresh_mygenie_tokens.py --password *** --restaurant 541  # single
 """
 import sys, time, requests
 from pymongo import MongoClient
@@ -79,7 +79,7 @@ MYGENIE   = env["MYGENIE_API_URL"]
 LOGIN_EP  = env["MYGENIE_LOGIN_ENDPOINT"]
 
 DRY_RUN    = "--dry-run" in sys.argv
-PASSWORD   = sys.argv[sys.argv.index("--password") + 1] if "--password" in sys.argv else "Qplazm@10"
+PASSWORD   = sys.argv[sys.argv.index("--password") + 1] if "--password" in sys.argv else "***"
 SINGLE_RID = sys.argv[sys.argv.index("--restaurant") + 1] if "--restaurant" in sys.argv else None
 
 db    = MongoClient(MONGO_URL)[DB_NAME]
@@ -134,11 +134,11 @@ Step 1 — Create script
   cat > /tmp/refresh_mygenie_tokens.py  (or agent creates it)
 
 Step 2 — Dry run (confirm crm_token present for all tenants)
-  python3 /tmp/refresh_mygenie_tokens.py --dry-run --password Qplazm@10
+  python3 /tmp/refresh_mygenie_tokens.py --dry-run --password ***
   Expected: ~41 DRY lines, 0 FAIL
 
 Step 3 — Write run
-  python3 /tmp/refresh_mygenie_tokens.py --password Qplazm@10
+  python3 /tmp/refresh_mygenie_tokens.py --password ***
   Expected: ~41 OK lines, 0 FAIL
 
 Step 4 — Spot-verify the 3 CR-086 tenants have fresh tokens

@@ -45,7 +45,7 @@ A script that:
 
 | # | Assumption | What to check |
 |---|---|---|
-| A1 | All preprod restaurant owners share password `Qplazm@10` | Dry-run: count `OK` vs `FAIL login` |
+| A1 | All preprod restaurant owners share password `***` | Dry-run: count `OK` vs `FAIL login` |
 | A2 | `MYGENIE_LOGIN_ENDPOINT` response shape: `data.token` | Dry-run: print raw response for first restaurant |
 | A3 | `MYGENIE_CRM_TOKEN_ENDPOINT` response shape: `data.token` or `token` | Same |
 | A4 | MyGenie preprod doesn't rate-limit bulk login calls | Dry-run: add `sleep(0.3)` between calls if needed |
@@ -62,7 +62,7 @@ A script that:
 CR-110: Bulk refresh mygenie_token for all restaurants (preprod token fix).
 Usage:
   python3 /tmp/refresh_mygenie_tokens.py --dry-run          # safe preview
-  python3 /tmp/refresh_mygenie_tokens.py --password Qplazm@10  # write
+  python3 /tmp/refresh_mygenie_tokens.py --password ***  # write
 """
 import sys, time, requests
 from pymongo import MongoClient
@@ -76,7 +76,7 @@ LOGIN_EP  = env["MYGENIE_LOGIN_ENDPOINT"]
 TOKEN_EP  = env["MYGENIE_CRM_TOKEN_ENDPOINT"]
 
 DRY_RUN  = "--dry-run" in sys.argv
-PASSWORD = sys.argv[sys.argv.index("--password") + 1] if "--password" in sys.argv else "Qplazm@10"
+PASSWORD = sys.argv[sys.argv.index("--password") + 1] if "--password" in sys.argv else "***"
 
 db    = MongoClient(MONGO_URL)[DB_NAME]
 users = list(db.users.find({}, {"_id":0,"id":1,"email":1}))
@@ -128,12 +128,12 @@ db.client.close()
 
 ```
 Step 1 — Dry run (confirm shape):
-  python3 /tmp/refresh_mygenie_tokens.py --dry-run --password Qplazm@10
+  python3 /tmp/refresh_mygenie_tokens.py --dry-run --password ***
 
 Step 2 — Review output: ok > 0, no unexpected failures
 
 Step 3 — Write run:
-  python3 /tmp/refresh_mygenie_tokens.py --password Qplazm@10
+  python3 /tmp/refresh_mygenie_tokens.py --password ***
 
 Step 4 — Verify 3 affected tenants have fresh tokens:
   python3 -c "..."  (spot-check r541/665/474 mygenie_token changed)

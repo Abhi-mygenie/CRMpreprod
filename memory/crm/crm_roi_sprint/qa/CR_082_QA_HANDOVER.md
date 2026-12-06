@@ -1,7 +1,7 @@
 # QA Handover — CR-082: Per-Coupon `requires_customer` Flag
 **Date**: 2026-10-09 · **From**: Implementation Agent · **To**: QA Agent
 **IA**: `planning/CR_082_IMPACT_ANALYSIS.md` · **Plan**: `planning/CR_082_IMPLEMENTATION_PLAN.md` · **Risk**: HIGH (core/coupon.py CRITICAL hotspot) · **Backend + Frontend**
-**Creds**: `owner@kunafamahal.com / Qplazm@10` · r689 api_key in DB (`users.find_one({id:"pos_0001_restaurant_689"}).api_key`) · URL from `/app/frontend/.env`
+**Creds**: `owner@kunafamahal.com / ***` · r689 api_key in DB (`users.find_one({id:"pos_0001_restaurant_689"}).api_key`) · URL from `/app/frontend/.env`
 
 ---
 

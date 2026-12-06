@@ -56,10 +56,10 @@ completes. Smaller hotel tenants (palmhouse, jehsnest) less likely to time out.
 
 | Account | Password | Tenant |
 |---|---|---|
-| owner@kunafamahal.com | Qplazm@10 | Kunafa Mahal (food, 689) — regression |
-| owner@palmhouse.com | Qplazm@10 | Palm House (hotel, 558) — primary QA target |
-| owner@jehsnest.com | Qplazm@10 | Jeh's Nest (hotel, 635) — secondary QA |
-| owner@hungry.com | Qplazm@10 | Hungry Keya (634) — WhatsApp templates |
+| owner@kunafamahal.com | *** | Kunafa Mahal (food, 689) — regression |
+| owner@palmhouse.com | *** | Palm House (hotel, 558) — primary QA target |
+| owner@jehsnest.com | *** | Jeh's Nest (hotel, 635) — secondary QA |
+| owner@hungry.com | *** | Hungry Keya (634) — WhatsApp templates |
 
 ---
 

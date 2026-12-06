@@ -179,7 +179,7 @@ MODIFY: POST /api/auth/login  — remove _sync_mygenie_profile_fields call
 | `/api/health` | healthy |
 | backend/.env keys | 30 (all required vars set) |
 | Platform secrets | JWT_SECRET ✅ MYGENIE_AUTHKEY_API_KEY ✅ AWS keys ✅ POS_PROVISION_SECRET ✅ |
-| Test credentials | `memory/test_credentials.md` — owner@ruby.com / Qplazm@10 (Ruby, r672) |
+| Test credentials | `memory/test_credentials.md` — owner@ruby.com / *** (Ruby, r672) |
 | `preprod.mygenie.online` | ⚠️ HTTP timeout (TLS OK — investigate before any login test) |
 | CR-118 status | `cr118_qa_partial_login_blocked_infra` — provision 9/9 PASS, login blocked by upstream |
 | CR-129 status | `cr129_intake_closed_planning_pending` |
@@ -211,7 +211,7 @@ curl -s http://localhost:8001/api/health
 # 2. Check preprod.mygenie.online (MUST do before any login test)
 curl -s --max-time 8 https://preprod.mygenie.online/api/v1/auth/vendoremployee/login \
   -X POST -H "Content-Type: application/json" \
-  -d '{"email":"owner@ruby.com","password":"Qplazm@10"}' \
+  -d '{"email":"owner@ruby.com","password":"***"}' \
   -w "\nHTTP:%{http_code}"
 
 # 3. Read these in order

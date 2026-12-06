@@ -231,7 +231,7 @@ Every new function and the server.py lines must carry the `# CR-078` comment mar
 
 ## 6. QA Handover Notes (for QA agent)
 
-- Auth: use `owner@kunafamahal.com / Qplazm@10` to get JWT, then extract `api_key` from `GET /api/auth/me` or `GET /api/settings`
+- Auth: use `owner@kunafamahal.com / ***` to get JWT, then extract `api_key` from `GET /api/auth/me` or `GET /api/settings`
 - Alternatively use direct DB lookup: `db.users.find_one({"email": "owner@kunafamahal.com"}, {"api_key": 1})`
 - All 3 endpoints are GET with no request body
 - E3 band values are lowercase: `high` / `medium`

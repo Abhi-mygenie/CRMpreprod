@@ -111,7 +111,7 @@ Nothing — no demo user, no persisted `is_demo` field.
 
 ### Tests
 - `tests/test_segments_crm.py`: replace demo-login auth with real login
-  (`owner@kunafamahal.com` / `Qplazm@10`) so those tests run.
+  (`owner@kunafamahal.com` / `***`) so those tests run.
 
 ### Database
 - No action.

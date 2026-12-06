@@ -29,7 +29,7 @@ grep -n '"reset_password"' src/components/shared/WhatsAppAutomationContent.jsx  
 # Baseline: POS login works BEFORE touching anything
 API=$(grep REACT_APP_BACKEND_URL .env | cut -d= -f2)
 curl -s -X POST "$API/api/auth/login" -H "Content-Type: application/json" \
-  -d '{"email":"owner@thegoankitchen.com","password":"Qplazm@10"}' | python3 -c "import sys,json;d=json.load(sys.stdin);print('BASELINE LOGIN', 'PASS' if d.get('access_token') else 'FAIL')"
+  -d '{"email":"owner@thegoankitchen.com","password":"***"}' | python3 -c "import sys,json;d=json.load(sys.stdin);print('BASELINE LOGIN', 'PASS' if d.get('access_token') else 'FAIL')"
 ```
 If any anchor is off by more than a few lines → stop, re-verify against the Impact Analysis, do not improvise.
 **Planning-time baseline (2026-10-08, Impact Analysis §2.4)**: all 7 target routes LIVE (422/400/403), `skip-otp` LIVE, login 200, `reset_password` present in WA events. Implementation Agent re-runs the same set pre- and post-edit; the post-edit expectation is 404 for the 7 routes and unchanged for the rest.

@@ -128,7 +128,7 @@ POST /api/pos/customers/{id}/wallet/credit
 
 | Account | Password | API Key |
 |---|---|---|
-| owner@kunafamahal.com | Qplazm@10 | `dp_live_HdEvMSha7Y67iSBMtN5nskuYzFc4HGe7zQgpWGBvxEY` |
+| owner@kunafamahal.com | *** | `dp_live_HdEvMSha7Y67iSBMtN5nskuYzFc4HGe7zQgpWGBvxEY` |
 
 Customer for testing: `1779d4fc-7161-4407-ac8c-cce30beb3e53` (Abhishek Jain, Kunafa Mahal)
 

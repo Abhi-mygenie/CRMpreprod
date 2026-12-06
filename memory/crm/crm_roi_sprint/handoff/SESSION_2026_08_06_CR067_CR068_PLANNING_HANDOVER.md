@@ -149,10 +149,10 @@ I will not proceed until owner approves.
 
 | Account | Password | Tenant | Use for |
 |---|---|---|---|
-| owner@kunafamahal.com | Qplazm@10 | Kunafa Mahal (689) | Primary test — has custom templates |
-| owner@hungry.com | Qplazm@10 | Hungry Keya (634) | WhatsApp templates, `final_bill` template |
-| owner@jehsnest.com | Qplazm@10 | Jeh's Nest (635) | Non-allowlisted tenant — gate test |
-| owner@18march.com | Qplazm@10 | 18march (478) | Has real booking_documents (CR-075) |
+| owner@kunafamahal.com | *** | Kunafa Mahal (689) | Primary test — has custom templates |
+| owner@hungry.com | *** | Hungry Keya (634) | WhatsApp templates, `final_bill` template |
+| owner@jehsnest.com | *** | Jeh's Nest (635) | Non-allowlisted tenant — gate test |
+| owner@18march.com | *** | 18march (478) | Has real booking_documents (CR-075) |
 
 ---
 

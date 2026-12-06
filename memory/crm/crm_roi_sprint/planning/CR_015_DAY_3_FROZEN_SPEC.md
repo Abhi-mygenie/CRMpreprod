@@ -513,7 +513,7 @@ API_URL=$(grep REACT_APP_BACKEND_URL /app/frontend/.env | cut -d '=' -f2)
 # Login to get token
 TOKEN=$(curl -s -X POST "$API_URL/api/auth/login" \
   -H "Content-Type: application/json" \
-  -d '{"email":"owner@kunafamahal.com","password":"Qplazm@10"}' | python3 -c "import sys,json; print(json.load(sys.stdin)['token'])")
+  -d '{"email":"owner@kunafamahal.com","password":"***"}' | python3 -c "import sys,json; print(json.load(sys.stdin)['token'])")
 
 # Test 1: Invalid var_key → expect 422
 curl -s -X PUT "$API_URL/api/whatsapp/template-variable-map/99999" \

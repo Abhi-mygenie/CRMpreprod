@@ -82,7 +82,7 @@ import jwt  # CR-096
 - No POS file edits this batch (CR-103 parked)
 - No scheduler enablement this batch
 - Data cleanup strictly last (CR-085-B/087/101/PROC-001)
-- Test fixture: r689 / Kunafa Mahal (`owner@kunafamahal.com / Qplazm@10`)
+- Test fixture: r689 / Kunafa Mahal (`owner@kunafamahal.com / ***`)
 - Staff login returns `access_token` (top-level), not `data.token`
 
 ---

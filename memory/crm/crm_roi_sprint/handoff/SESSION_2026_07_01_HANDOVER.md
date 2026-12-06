@@ -30,9 +30,9 @@ Before touching any code, do ALL of the following in order:
 
 | Account | Password | Restaurant |
 |---|---|---|
-| `owner@cafe103.com` | `Qplazm@10` | CAFE 103 (primary smoke test) |
-| `owner@kunafamahal.com` | `Qplazm@10` | Kunafa Mahal |
-| `owner@palmhouse.com` | `Qplazm@10` | Palm House (hotel folio testing) |
+| `owner@cafe103.com` | `***` | CAFE 103 (primary smoke test) |
+| `owner@kunafamahal.com` | `***` | Kunafa Mahal |
+| `owner@palmhouse.com` | `***` | Palm House (hotel folio testing) |
 
 ---
 

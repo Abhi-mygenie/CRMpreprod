@@ -1,7 +1,7 @@
 # QA Handover — CR-100: tolerant `phone_match` for legacy `country_code: null / ""`
 **Date**: 2026-10-09 · **From**: Implementation Agent · **To**: QA Agent
 **Plan**: `planning/CR_100_IMPLEMENTATION_PLAN.md` · **IA**: `planning/CR_100_IMPACT_ANALYSIS.md` · **Risk**: MEDIUM (§14 identity rule; 2 files, ~4 lines total; 63 dormant docs)
-**Creds**: `owner@kunafamahal.com / Qplazm@10` · **URL**: `REACT_APP_BACKEND_URL` in `/app/frontend/.env` · **Fixture**: r689 Kunafa Mahal (4 real null-cc docs) · test phone `8700000001` (synthetic, verified absent)
+**Creds**: `owner@kunafamahal.com / ***` · **URL**: `REACT_APP_BACKEND_URL` in `/app/frontend/.env` · **Fixture**: r689 Kunafa Mahal (4 real null-cc docs) · test phone `8700000001` (synthetic, verified absent)
 
 ---
 
@@ -41,6 +41,6 @@ Regression note: `test_S4b_phone_key_normalisation` in `test_cr089_skip_otp.py` 
 
 ## QA asks
 1. Re-run `tests/test_cr100_tolerant_match.py -n 0` independently. Command:
-   `cd /app/backend && REACT_APP_BACKEND_URL=... CRM_TEST_OWNER_PASSWORD=Qplazm@10 pytest tests/test_cr100_tolerant_match.py -v -n 0`
+   `cd /app/backend && REACT_APP_BACKEND_URL=... CRM_TEST_OWNER_PASSWORD=*** pytest tests/test_cr100_tolerant_match.py -v -n 0`
 2. Ad-hoc: (a) run `test_cr085a_normalization.py` — confirm it still passes (all call sites fixed) · (b) `GET /scan/auth/lookup` with `phone=8700000001 country_code=+91` on r689 before the test inserts the doc → `exists:false`; after insert → `exists:true`; after VZZ cleanup → `exists:false` again · (c) confirm r689 `country_code:null` count is still 4 after the run (no accidental data writes).
 3. Severity scale per prompt §8 Role 4. Report → `qa/CR_100_QA_REPORT.md` + `test_reports/iteration_10.json`.

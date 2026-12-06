@@ -4,8 +4,8 @@
 **Date**: 2026-08-05  
 **Role**: Implementation Agent → QA Agent handover  
 **Risk**: MEDIUM  
-**Test credentials**: `owner@kunafamahal.com / Qplazm@10` (Kunafa Mahal, 2021 churned customers)  
-**Secondary tenant**: `owner@hungry.com / Qplazm@10` (Hungry Keya, restaurant_634)
+**Test credentials**: `owner@kunafamahal.com / ***` (Kunafa Mahal, 2021 churned customers)  
+**Secondary tenant**: `owner@hungry.com / ***` (Hungry Keya, restaurant_634)
 
 ---
 

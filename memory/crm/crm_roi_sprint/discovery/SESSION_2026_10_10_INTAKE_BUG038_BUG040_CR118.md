@@ -24,7 +24,7 @@ Owner instruction: *"choose intake role for register CRs and bugs found during s
 
 ### BUG-040 — `push_and_refresh_tokens.py` hard-codes the shared POS password and prints token material
 - **Classification**: BUG (security hygiene) · **Severity**: **P2** · **Risk**: LOW (fix) / MEDIUM (exposure) · **Duplicate check**: RELATED to BUG-035 (same script, different defect) · **Blast radius**: SMALL (script only; repo is public on GitHub → the default password is in a public repo)
-- **Where**: `scripts/push_and_refresh_tokens.py:20` `PASSWORD = ... else "Qplazm@10"` (default when `--password` absent) · `:82` prints `crm_token[:20]` to stdout.
+- **Where**: `scripts/push_and_refresh_tokens.py:20` `PASSWORD = ... else "***"` (default when `--password` absent) · `:82` prints `crm_token[:20]` to stdout.
 - **Evidence**: file content (Planning 2026-10-10). Violates generic rule R11 / §2 Security.
 - **Fix**: → **CR-110 amendment** (with BUG-035): read password via `getpass` prompt (owner ruling 2026-10-10 110-Q2), no default, no token characters in output, run record with masked values. **Owner action outside CRM**: rotate the shared POS password if it is still the one in the file.
 - **Owner Q**: confirm rotation (not a CRM task).

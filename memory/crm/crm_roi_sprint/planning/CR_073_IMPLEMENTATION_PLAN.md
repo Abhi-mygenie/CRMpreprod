@@ -179,7 +179,7 @@ API_URL=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 
 TOKEN=$(curl -s -X POST "$API_URL/api/auth/login" \
   -H "Content-Type: application/json" \
-  -d '{"email":"owner@kunafamahal.com","password":"Qplazm@10"}' \
+  -d '{"email":"owner@kunafamahal.com","password":"***"}' \
   | python3 -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
 
 curl -s -X POST "$API_URL/api/whatsapp/authkey/sync-templates" \

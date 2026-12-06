@@ -262,7 +262,7 @@ echo "T6 authenticated: $R"
 ```bash
 cd /app/backend && \
   REACT_APP_BACKEND_URL=https://crm-preprod-9--7uswadfd.preview.emergentagent.com \
-  CRM_TEST_OWNER_PASSWORD=Qplazm@10 \
+  CRM_TEST_OWNER_PASSWORD=*** \
   python -m pytest tests/test_cr089_skip_otp.py tests/test_cr093_lookup.py \
   tests/test_cr084_cr097.py -v --override-ini="addopts=" 2>&1 | tail -15
 ```

@@ -70,10 +70,10 @@ I will not proceed until owner approves.
 
 | Account | Password | Tenant | Use for |
 |---|---|---|---|
-| owner@kunafamahal.com | Qplazm@10 | Kunafa Mahal (689) | Primary test — largest dataset |
-| owner@hungry.com | Qplazm@10 | Hungry Keya (634) | WhatsApp templates |
-| owner@jehsnest.com | Qplazm@10 | Jeh's Nest (635) | Hotel / B2B |
-| owner@18march.com | Qplazm@10 | 18march (478) | Has booking_documents (CR-075) |
+| owner@kunafamahal.com | *** | Kunafa Mahal (689) | Primary test — largest dataset |
+| owner@hungry.com | *** | Hungry Keya (634) | WhatsApp templates |
+| owner@jehsnest.com | *** | Jeh's Nest (635) | Hotel / B2B |
+| owner@18march.com | *** | 18march (478) | Has booking_documents (CR-075) |
 
 ---
 

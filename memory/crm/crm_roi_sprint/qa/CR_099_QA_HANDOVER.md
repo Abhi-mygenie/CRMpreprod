@@ -1,7 +1,7 @@
 # QA Handover — CR-099: relax phone sanitiser in CRM Add/Edit Customer
 **Date**: 2026-10-09 · **From**: Implementation Agent · **To**: QA Agent
 **Plan**: `planning/CR_099_IMPLEMENTATION_PLAN.md` · **Risk**: LOW (frontend input only) · **Frontend + backend API test.**
-**Creds**: `owner@kunafamahal.com / Qplazm@10` · URL from `/app/frontend/.env`
+**Creds**: `owner@kunafamahal.com / ***` · URL from `/app/frontend/.env`
 
 ## What changed (1 file, markers `# CR-099` not added — 4-line removal)
 

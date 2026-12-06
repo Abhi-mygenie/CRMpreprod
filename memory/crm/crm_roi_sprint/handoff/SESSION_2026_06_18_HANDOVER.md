@@ -70,8 +70,8 @@
 ---
 
 ## Test Credentials
-- `owner@kunafamahal.com` / `Qplazm@10`
-- `owner@palmhouse.com` / `Qplazm@10`
+- `owner@kunafamahal.com` / `***`
+- `owner@palmhouse.com` / `***`
 
 ## Test Reports
 - `/app/test_reports/iteration_1.json` — CR-027 + CR-024 (28/28)

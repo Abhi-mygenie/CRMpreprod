@@ -61,9 +61,9 @@ Test file: `tests/test_cr075_doc_migration.py`
 
 | Tenant | Email | Password | Why use |
 |---|---|---|---|
-| Kunafa Mahal (food, 689) | owner@kunafamahal.com | Qplazm@10 | Regression: existing sync unaffected |
-| Palm House (hotel, 558) | owner@palmhouse.com | Qplazm@10 | AC-1: real booking_documents expected |
-| Jeh's Nest (hotel, 635) | owner@jehsnest.com | Qplazm@10 | AC-1 alternate hotel tenant |
+| Kunafa Mahal (food, 689) | owner@kunafamahal.com | *** | Regression: existing sync unaffected |
+| Palm House (hotel, 558) | owner@palmhouse.com | *** | AC-1: real booking_documents expected |
+| Jeh's Nest (hotel, 635) | owner@jehsnest.com | *** | AC-1 alternate hotel tenant |
 
 ---
 
@@ -93,7 +93,7 @@ Test file: `tests/test_cr075_doc_migration.py`
 # 1. Login to get tokens
 curl -s -X POST https://{pod_url}/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"owner@palmhouse.com","password":"Qplazm@10"}' \
+  -d '{"email":"owner@palmhouse.com","password":"***"}' \
   -o /tmp/login.json
 
 python3 -c "

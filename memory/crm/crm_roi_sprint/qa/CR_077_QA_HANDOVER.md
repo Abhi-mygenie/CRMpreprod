@@ -43,9 +43,9 @@ All 9 edits executed per plan. All defaults = previous hardcoded values — zero
 
 | Account | Password | Tenant |
 |---|---|---|
-| owner@kunafamahal.com | Qplazm@10 | Kunafa Mahal (primary test) |
-| owner@hungry.com | Qplazm@10 | Hungry Keya |
-| owner@palmhouse.com | Qplazm@10 | Palm House (hotel) |
+| owner@kunafamahal.com | *** | Kunafa Mahal (primary test) |
+| owner@hungry.com | *** | Hungry Keya |
+| owner@palmhouse.com | *** | Palm House (hotel) |
 
 ---
 

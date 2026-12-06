@@ -57,9 +57,9 @@
 
 | Account | Password | Tenant | Use for |
 |---|---|---|---|
-| owner@kunafamahal.com | Qplazm@10 | Kunafa Mahal (689) | Primary — has custom templates |
-| owner@hungry.com | Qplazm@10 | Hungry Keya (634) | has `final_bill` template with WABA |
-| owner@jehsnest.com | Qplazm@10 | Jeh's Nest (635) | no WABA credentials — V3 test |
+| owner@kunafamahal.com | *** | Kunafa Mahal (689) | Primary — has custom templates |
+| owner@hungry.com | *** | Hungry Keya (634) | has `final_bill` template with WABA |
+| owner@jehsnest.com | *** | Jeh's Nest (635) | no WABA credentials — V3 test |
 
 ---
 

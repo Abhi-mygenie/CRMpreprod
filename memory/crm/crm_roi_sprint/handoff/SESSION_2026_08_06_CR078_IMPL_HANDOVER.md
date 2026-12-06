@@ -82,8 +82,8 @@
 
 | Account | Password | Tenant | API key source |
 |---|---|---|---|
-| owner@kunafamahal.com | Qplazm@10 | Kunafa Mahal (689) | `db.users.find_one({"email": "..."}, {"api_key": 1})` |
-| owner@hungry.com | Qplazm@10 | Hungry Keya (634) | same |
+| owner@kunafamahal.com | *** | Kunafa Mahal (689) | `db.users.find_one({"email": "..."}, {"api_key": 1})` |
+| owner@hungry.com | *** | Hungry Keya (634) | same |
 
 ---
 

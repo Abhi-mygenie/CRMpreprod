@@ -72,7 +72,7 @@ Default emails in tests are `owner@thegoankitchen.com` or `owner@kunafamahal.com
 Or redirect to Ruby's creds by injecting:
 ```
 CRM_TEST_OWNER_EMAIL=owner@ruby.com
-CRM_TEST_OWNER_PASSWORD=Qplazm@10
+CRM_TEST_OWNER_PASSWORD=***
 ```
 (Note: some tests assert email matches; would need a quick grep-check before injecting Ruby creds)
 
@@ -109,7 +109,7 @@ to the remote DB in the preview environment.
 ## 4. Owner decisions locked this session (verbatim)
 
 - *"approved"* — REGRESSION role approved to write/update test files
-- *"check preprod API and use (Ruby, restaurant r672) as test"* — Ruby ZAP (`owner@ruby.com / Qplazm@10`) is the designated test account for synthetic QA
+- *"check preprod API and use (Ruby, restaurant r672) as test"* — Ruby ZAP (`owner@ruby.com / ***`) is the designated test account for synthetic QA
 - *"push to main branch"* — regression test files merged to main @ 931f98f
 
 ---
@@ -137,7 +137,7 @@ Owner has NOT answered this yet. It must be locked before E-1 is coded.
 | `backend/.env` keys | 29 set |
 | Platform secrets | JWT_SECRET ✅ AWS keys ✅ AUTHKEY_WEBHOOK_SECRET ✅ GITHUB_PAT ✅ |
 | `preprod.mygenie.online` | ⚠️ INTERMITTENT — was down twice this session, up at close |
-| Test credentials | `memory/test_credentials.md` — owner@ruby.com / Qplazm@10 (Ruby ZAP, r672) |
+| Test credentials | `memory/test_credentials.md` — owner@ruby.com / *** (Ruby ZAP, r672) |
 | CR-118 status | `cr118_qa_partial_login_blocked_infra` — provision 9/9 PASS, login test blocked by preprod infra |
 | CR-128 status | QA PASS — deployed to main, not yet in production |
 | CR-129 status | `cr129_intake_closed_planning_pending` |

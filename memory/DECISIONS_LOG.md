@@ -912,7 +912,7 @@
 - Resolver spec for Batch B.1 `core/meta_media.py`: `app_id = user.meta_app_id or os.environ.get('META_APP_ID')`; if both empty/None → raise 503 "Meta App ID not configured (contact admin or set in Settings)".
 - Frontend Settings "Meta App ID" input (Batch B.0.1) label to change to **"Meta App ID (optional override)"** and helper text: *"Leave empty to use the system default. Fill only if this tenant uses its own Meta Business app."*
 - `GET/PUT /api/whatsapp/api-key` endpoints (Batch B.0.1) remain unchanged — persistence layer already tolerates empty string / null.
-- Test tenant added to `memory/test_credentials.md`: `owner@jehsnes.com / Qplazm@10` (Jeh's Nest) — used for Batch B.1 end-to-end verification.
+- Test tenant added to `memory/test_credentials.md`: `owner@jehsnes.com / ***` (Jeh's Nest) — used for Batch B.1 end-to-end verification.
 **Follow-up needed**: If AuthKey later confirms `AuthkeyP System User` runs on a different Meta app than `AuthkeyK`, that single tenant fills the per-tenant override on the Settings page. No code change needed.
 **Source**: Owner: "I will put common env in env file please create placeholder" (2026-07-11, INVESTIGATION → PLANNING pivot).
 **Rationale**: All 6 current tenants use AuthKey. AuthKey is the only party calling Meta directly. The APP_ID Meta `/uploads` requires belongs to AuthKey's Meta app, not the tenant's Meta app. One env var covers 5-of-6 (AuthkeyK System User) with zero per-tenant onboarding friction. Per-tenant override safety-net preserves flexibility for AuthkeyP + future direct-Meta clients without any code un-ship.
@@ -922,7 +922,7 @@
 - Frontend Settings "Meta App ID" input (Batch B.0.1) label to change to **"Meta App ID (optional override)"** and helper text: *"Leave empty to use the system default. Fill only if this tenant uses its own Meta Business app."*
 - `GET/PUT /api/whatsapp/api-key` endpoints (Batch B.0.1) remain unchanged — persistence layer already tolerates empty string / null.
 - Owner action pending: obtain AuthKey's Meta APP_ID from AuthKey support (single value); paste into `META_APP_ID=` in `/app/backend/.env` and restart backend.
-- Test tenant added to `memory/test_credentials.md`: `owner@jehsnes.com / Qplazm@10` (Jeh's Nest) — used for Batch B.1 end-to-end verification.
+- Test tenant added to `memory/test_credentials.md`: `owner@jehsnes.com / ***` (Jeh's Nest) — used for Batch B.1 end-to-end verification.
 **Follow-up needed**: If AuthKey later confirms `AuthkeyP System User` runs on a different Meta app than `AuthkeyK`, that single tenant fills the per-tenant override on the Settings page. No code change needed.
 
 **PROBE OUTCOME (2026-07-11, same day)**: Live-probed 3/6 tenants against Meta's `/v21.0/{META_APP_ID}/uploads`:
@@ -2296,7 +2296,7 @@ WeasyPrint renders `₹` correctly in PDF output. Tested locally: `HTML(string="
 **Locks**: AC-7 closed as pre-verified. No E-0 font work needed.
 
 **Decision 5 — Test credentials for Category A suites**
-`CRM_TEST_OWNER_EMAIL=owner@ruby.com` and `CRM_TEST_OWNER_PASSWORD=Qplazm@10` (Ruby, restaurant_id 672). To be added to `backend/.env` to unblock 9 test suites (CR-084, 085, 089, 093, 094, 096, 098, 100, 106) blocked on `os.environ["CRM_TEST_OWNER_PASSWORD"]`.
+`CRM_TEST_OWNER_EMAIL=owner@ruby.com` and `CRM_TEST_OWNER_PASSWORD=***` (Ruby, restaurant_id 672). To be added to `backend/.env` to unblock 9 test suites (CR-084, 085, 089, 093, 094, 096, 098, 100, 106) blocked on `os.environ["CRM_TEST_OWNER_PASSWORD"]`.
 **Source**: Owner: "we can use ruby for test".
 **Locks**: Add to backend/.env before next test run.
 
@@ -2344,3 +2344,15 @@ Implementation: `if value is None or value == "": skip`. Use `if value is not No
 **Source (verbatim)**: "ok as recommdated update docs and decsions"
 **Decision**: Q3/G-5 = HOLD. View-only `/profile` (ProfilePage.jsx) is built + tested in Phase 1 but RELEASED only on switch date (separate release, after POS edit screen + pushes live). Receiver (`PUT /api/pos/restaurants/{id}`) + export (single + bulk) endpoints ship in Phase 1. CRM `/profile` editing stays live until switch date.
 **Locks**: All 6 IA-gap questions ruled. Status `cr129_ia_gaps_ruled_ia_v2_pending`. Next: IA v2 + Implementation Plan on owner go-ahead. Code edits: NONE. Mongo writes: NONE.
+
+### 2026-12-06 [CR-129] §planning-validation — IA CLOSED
+**Source (verbatim)**: "ok with recommdeded update docs and decsion and close IA , so we can move to planning do not start planning"
+**Decisions** (owner accepted recommendations):
+- G-1: memory-wide credential redaction executed — test password masked in 69 docs (153 hits); 2 Mongo URI passwords masked. Only `test_credentials.md` retains it.
+- G-8: typed Pydantic model; bool `show_*`; gstin/pan strip+upper before regex; unknown keys dropped → `ignored_fields`; empty body → 200 `updated:false`.
+- G-10: warn-log rejected field names (no values); `$set` `profile_updated_by="pos"`, `profile_updated_at`. Mask `x-pos-provision-secret` in `POS_REQUEST_LOGGING_MASK_HEADERS` — approved as separate DEPLOYMENT config change (not CR-129; not yet applied).
+- G-11: logo URL as-is, https only; legacy logo GET kept.
+- G-12: payload merged first, defaults fill only still-empty keys; `invoice_prefix` not persisted; `footer_contact` = post-merge phone.
+- G-13…G-18: resolved in IA v2 / Implementation Plan.
+**New finding F-1**: test password hard-coded in 10 `backend/tests/*.py` (code) — not touched (READ-ONLY); to register + fix via REGRESSION role (`os.environ["CRM_TEST_OWNER_PASSWORD"]`).
+**Locks**: IA GATE CLOSED. Status `cr129_ia_closed_planning_pending`. PLANNING not started per owner. Code edits: NONE. Mongo writes: NONE.

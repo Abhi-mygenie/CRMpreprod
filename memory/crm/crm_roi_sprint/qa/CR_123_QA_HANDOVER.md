@@ -68,7 +68,7 @@ Pre-test snapshot: `qa/cr123_pretest_snapshot.json` → `total_points 0 · total
 Upstream MyGenie SSO was unreachable (504/Cloudflare HTML); every owner-JWT suite errored at fixture time. Loyalty-math surfaces (POS key / scan token) ran clean. Details retained in git history; superseded by 5.2.
 
 ### 5.2 QA re-run — 2026-06 (SSO restored; forked pod) · **RESULT: CR-123 PASS**
-**Env:** SSO reachable (direct `POST .../vendoremployee/login` → 403 JSON, not timeout). Suites run against the **preview backend** (`REACT_APP_BACKEND_URL=https://crm-preprod-9--7uswadfd.preview.emergentagent.com`, no trailing `/api`) with `CRM_TEST_OWNER_PASSWORD=Qplazm@10`, `MONGO_URL` exported. Owner `owner@thegoankitchen.com` (r69, `pos_owner_69_bdd4513c`).
+**Env:** SSO reachable (direct `POST .../vendoremployee/login` → 403 JSON, not timeout). Suites run against the **preview backend** (`REACT_APP_BACKEND_URL=https://crm-preprod-9--7uswadfd.preview.emergentagent.com`, no trailing `/api`) with `CRM_TEST_OWNER_PASSWORD=***`, `MONGO_URL` exported. Owner `owner@thegoankitchen.com` (r69, `pos_owner_69_bdd4513c`).
 
 > ⚠ **Harness-invocation note (not a code change):** the suites read `REACT_APP_BACKEND_URL` from the shell; if unset, `iter6` `load_dotenv("/app/backend/.env")` falls back to the **production** value `https://crm.mygenie.online/api` (already ends in `/api`) → tests then append a 2nd `/api` → `/api/api/...` → 404s. Always export the **preview** URL + `CRM_TEST_OWNER_PASSWORD` before `pytest`.
 

@@ -1,7 +1,7 @@
 # QA Handover — CR-096 `POST /scan/feedback` hybrid intake
 **Date**: 2026-10-09 · **From**: Implementation Agent · **To**: QA Agent
 **Plan**: `planning/CR_096_IMPLEMENTATION_PLAN.md` · **IA**: `planning/CR_096_IMPACT_ANALYSIS.md` · **Decisions**: `DECISIONS_LOG.md` 2026-10-09 (Q1 401 · Q2 400 on invalid phone · Q3 order_id null · Q4 no · Q5 fold schema fix · Q6 keep `linked`) · **Risk**: MEDIUM (public write; never-create + rate limits)
-**Creds**: `memory/test_credentials.md` → `owner@kunafamahal.com / Qplazm@10` · **URL**: `REACT_APP_BACKEND_URL` in `/app/frontend/.env` · **Fixture**: r689 Kunafa Mahal · known phone `7505242126` (Abhishek Jain)
+**Creds**: `memory/test_credentials.md` → `owner@kunafamahal.com / ***` · **URL**: `REACT_APP_BACKEND_URL` in `/app/frontend/.env` · **Fixture**: r689 Kunafa Mahal · known phone `7505242126` (Abhishek Jain)
 
 ## What changed (4 files, markers `# CR-096`)
 | File | Change |
@@ -54,7 +54,7 @@ Regression (shared limiter): `test_cr093_lookup.py` + `test_cr089_skip_otp.py` �
 Fail `test_S10_backend_running_and_log_clean` — transient: check finds intermediate `NameError` traceback from the E3→E2 implementation ordering gap; final backend clean (`Application startup complete`). Pre-existing pattern (same fail during CR-094).
 
 ## QA asks
-1. Re-run `tests/test_cr096_feedback.py -n 0` independently (backend only). Run command: `cd /app/backend && REACT_APP_BACKEND_URL=... CRM_TEST_OWNER_PASSWORD=Qplazm@10 pytest tests/test_cr096_feedback.py -v -n 0`
+1. Re-run `tests/test_cr096_feedback.py -n 0` independently (backend only). Run command: `cd /app/backend && REACT_APP_BACKEND_URL=... CRM_TEST_OWNER_PASSWORD=*** pytest tests/test_cr096_feedback.py -v -n 0`
 2. Ad-hoc: (a) `message` > 500 chars → stored as first 500 · (b) staff `GET /api/feedback` for a tenant that previously had scan feedback (`r478` or `r672`) → no 500 · (c) `identity_source` field present on every doc type.
 3. Verify `customers` count and `loyalty_settings` unchanged after the full run.
 4. Severity scale per prompt §8 Role 4. Report → `qa/CR_096_QA_REPORT.md` + `test_reports/iteration_9.json` (or next available).

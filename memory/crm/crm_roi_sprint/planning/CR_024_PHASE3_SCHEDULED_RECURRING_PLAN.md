@@ -580,7 +580,7 @@ API=$(grep REACT_APP_BACKEND_URL /app/frontend/.env | cut -d= -f2)
 
 # 1. Login
 TOKEN=$(curl -s -X POST "$API/api/auth/login" -H "Content-Type: application/json" \
-  -d '{"email":"owner@kunafamahal.com","password":"Qplazm@10"}' | jq -r .access_token)
+  -d '{"email":"owner@kunafamahal.com","password":"***"}' | jq -r .access_token)
 
 # 2. Cron status — confirm new job
 curl -s "$API/api/cron/status" -H "Authorization: Bearer $TOKEN" | jq

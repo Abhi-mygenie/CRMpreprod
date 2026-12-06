@@ -48,8 +48,8 @@
 
 | Account | Password | Use for |
 |---|---|---|
-| owner@kunafamahal.com | Qplazm@10 | Primary — largest dataset for all 3 endpoints |
-| owner@hungry.com | Qplazm@10 | Secondary verification |
+| owner@kunafamahal.com | *** | Primary — largest dataset for all 3 endpoints |
+| owner@hungry.com | *** | Secondary verification |
 
 Auth: `X-API-Key: {api_key}` from `db.users.find_one({"email": "..."}, {"api_key": 1})`
 

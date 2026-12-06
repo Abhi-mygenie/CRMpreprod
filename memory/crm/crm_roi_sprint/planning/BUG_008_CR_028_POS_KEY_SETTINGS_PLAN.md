@@ -214,7 +214,7 @@ Step 6: Validate (login, regenerate, Settings UI)
 
 | # | Test | Command / Method | Pass Criteria |
 |---|---|---|---|
-| R1 | Login works | `curl -X POST $API/auth/login -d '{"email":"owner@kunafamahal.com","password":"Qplazm@10"}'` | 200 + access_token + mygenie_token |
+| R1 | Login works | `curl -X POST $API/auth/login -d '{"email":"owner@kunafamahal.com","password":"***"}'` | 200 + access_token + mygenie_token |
 | R2 | /me returns profile | `curl -H "Authorization: Bearer $TOKEN" $API/auth/me` | 200 + user fields including gstin, bill_settings |
 | R3 | Profile update works | `curl -X PUT -H "Authorization: Bearer $TOKEN" $API/auth/profile -d '{"phone":"test"}'` | 200 |
 | R4 | POS order webhook (existing real data) | Check latest backend logs for any POS order errors | No new errors |

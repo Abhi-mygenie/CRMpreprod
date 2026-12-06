@@ -32,7 +32,7 @@
 
 ### TC-A1: Approved Templates — Map Button Visible
 **Page**: /templates (filter: Approved)  
-**Account**: owner@mygeniedev.com / Qplazm@10  
+**Account**: owner@mygeniedev.com / ***  
 **Expected**:
 - "Map" button visible on each approved template card
 - Green "Mapped" or amber "Not Mapped" badge shown
@@ -49,13 +49,13 @@
 
 ### TC-A3: Pending Templates — Map Button Hidden
 **Page**: /templates (filter: Pending)  
-**Account**: owner@kunafamahal.com / Qplazm@10 (14 pending templates)  
+**Account**: owner@kunafamahal.com / *** (14 pending templates)  
 **Expected**:
 - Same behavior as rejected — no Map, "Not Usable" badge, only Preview
 
 ### TC-A4: Rejected Custom Template — Edit & Resubmit Button
 **Page**: /templates (filter: Draft)  
-**Account**: owner@kunafamahal.com / Qplazm@10  
+**Account**: owner@kunafamahal.com / ***  
 **Expected**:
 - `order_bill_test` shows red "Rejected" badge (not gray "Draft")
 - "Edit & Resubmit" button visible (red outline)
@@ -64,7 +64,7 @@
 
 ### TC-A5: Pending Custom Template — Awaiting Approval + Delete
 **Page**: /templates (filter: Draft)  
-**Account**: owner@mayur.com / Qplazm@10  
+**Account**: owner@mayur.com / ***  
 **Expected**:
 - Pending templates show "Awaiting approval" text
 - Delete (trash) icon visible if template is NOT in use
@@ -142,9 +142,9 @@ curl "{API_URL}/api/whatsapp/templates-in-use" -H "Authorization: Bearer {token}
 
 | Account | Password | Templates | Custom Templates | Notes |
 |---|---|---|---|---|
-| owner@mygeniedev.com | Qplazm@10 | 4 (3 approved, 1 rejected) | 0 | Main test account |
-| owner@kunafamahal.com | Qplazm@10 | 43 (27 approved, 2 rejected, 14 pending) | 1 rejected | Best for testing all states |
-| owner@mayur.com | Qplazm@10 | 43 | 2 pending | Test pending custom templates |
+| owner@mygeniedev.com | *** | 4 (3 approved, 1 rejected) | 0 | Main test account |
+| owner@kunafamahal.com | *** | 43 (27 approved, 2 rejected, 14 pending) | 1 rejected | Best for testing all states |
+| owner@mayur.com | *** | 43 | 2 pending | Test pending custom templates |
 
 ---
 

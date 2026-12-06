@@ -181,7 +181,7 @@ Once owner says **"start B.1"**, Planning hands off to Implementation with:
 - This impact analysis (§5 file-lock, §7 V-matrix, §4 resolver contract)
 - Original 800-line impl plan (`CR_036_MEDIA_TEMPLATE_APPROVAL_AND_DELIVERY_IMPL_PLAN.md`) — 95% valid, resolver section supersedes original per §4
 - DECISIONS_LOG entries: §q14-revert + §q15-through-q19
-- Test tenant `owner@jehsnest.com / Qplazm@10` for E2E
+- Test tenant `owner@jehsnest.com / ***` for E2E
 
 No further planning artifacts needed.
 

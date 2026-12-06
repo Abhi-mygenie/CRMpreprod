@@ -119,7 +119,7 @@ Verdict: CONDITIONAL PASS — provision fully verified; login regression pending
 
 - Approved `POS_PROVISION_SECRET` reset to `3e270e0ace3b730e00f98a1ffb0c1ab7b63d584f311390e45cf34cf33273c0c5` (share this with POS team for `X-POS-Provision-Secret` header)
 - Approved Option A: `POS_PROVISION_SECRET` added to `backend/.env` so pytest can read it
-- Approved Ruby (`owner@ruby.com` / `Qplazm@10`) as V-10 proxy (exists in both POS and CRM)
+- Approved Ruby (`owner@ruby.com` / `***`) as V-10 proxy (exists in both POS and CRM)
 - Three open owner questions from QA report (preprod status / exception for missing suite / F-2 BUG registration) — **not yet answered**
 
 ---
@@ -138,7 +138,7 @@ curl -s http://localhost:8001/api/health
 # 2. ⚠️ CRITICAL — check preprod.mygenie.online FIRST
 curl -s --max-time 8 https://preprod.mygenie.online/api/v1/auth/vendoremployee/login \
   -X POST -H "Content-Type: application/json" \
-  -d '{"email":"owner@ruby.com","password":"Qplazm@10"}' \
+  -d '{"email":"owner@ruby.com","password":"***"}' \
   -w "\nHTTP:%{http_code} TIME:%{time_total}s"
 
 # Expected: HTTP:200 with access_token in body
@@ -165,7 +165,7 @@ Expected: 10/10 PASS (including V-13 login regression)
 ```bash
 curl -s http://localhost:8001/api/auth/login \
   -X POST -H "Content-Type: application/json" \
-  -d '{"email":"owner@ruby.com","password":"Qplazm@10"}'
+  -d '{"email":"owner@ruby.com","password":"***"}'
 # Expect: 200 + access_token
 # Then:
 curl -s http://localhost:8001/api/customers \

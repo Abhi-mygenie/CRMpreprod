@@ -3,7 +3,7 @@
 **Pod URL**: (see `/app/frontend/.env` → `REACT_APP_BACKEND_URL`)  
 **Branch**: `main` (pulled from `Abhi-mygenie/CRMpreprod.git`)  
 **DB**: Remote MongoDB `52.66.232.149:27017/mygenie` (no local DB)  
-**Test credentials**: `owner@jehsnest.com / Qplazm@10` (Jeh's Nest, restaurant_id 635)
+**Test credentials**: `owner@jehsnest.com / ***` (Jeh's Nest, restaurant_id 635)
 
 ---
 
@@ -98,7 +98,7 @@ All 4 QA-discovered bugs fixed:
 
 ## Recommended pickup order for next agent
 
-1. **Owner smoke test**: CR-066 + BUG-015 — open Template Builder, try orphan `_` body (should hard-block), try long body >550 chars (should yellow warn only, not block). [Requires Jeh's Nest login: `owner@jehsnest.com / Qplazm@10`]
+1. **Owner smoke test**: CR-066 + BUG-015 — open Template Builder, try orphan `_` body (should hard-block), try long body >550 chars (should yellow warn only, not block). [Requires Jeh's Nest login: `owner@jehsnest.com / ***`]
 2. **CR-068**: After owner answers Q1-Q3 → Planning → Implementation (~2 hrs, LOW-MEDIUM risk)
 3. **CR-067**: After owner answers Q1-Q4 → Planning → Implementation Phase 1 (~35 min, MEDIUM risk)
 4. **INV-010 verification**: Owner tests new marketing template with `en` language on AuthKey — confirm or escalate

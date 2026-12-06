@@ -78,9 +78,9 @@ Key checks:
 
 | Account | Password | Tenant | Use for |
 |---|---|---|---|
-| owner@kunafamahal.com | Qplazm@10 | Kunafa Mahal (689) | Primary — V1–V8 |
-| owner@jehsnest.com | Qplazm@10 | Jeh's Nest (635) | V5 — no WABA check |
-| owner@hungry.com | Qplazm@10 | Hungry Keya (634) | V9 — has `final_bill` template |
+| owner@kunafamahal.com | *** | Kunafa Mahal (689) | Primary — V1–V8 |
+| owner@jehsnest.com | *** | Jeh's Nest (635) | V5 — no WABA check |
+| owner@hungry.com | *** | Hungry Keya (634) | V9 — has `final_bill` template |
 
 ---
 

@@ -671,7 +671,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, "/app/backend")
 os.environ.setdefault("MONGO_URL",
-    "mongodb://mygenie_admin:QplazmMzalpq@52.66.232.149:27017/mygenie?authSource=mygenie")
+    "mongodb://mygenie_admin:***@52.66.232.149:27017/mygenie?authSource=mygenie")
 os.environ.setdefault("DB_NAME", "mygenie")
 
 from core.database import db

@@ -1,7 +1,7 @@
 # QA Handover — BUG-030: `_resolve_restaurant_id` async fallback
 **Date**: 2026-10-09 · **From**: Implementation Agent · **To**: QA Agent
 **Plan**: `planning/BUG_030_IMPLEMENTATION_PLAN.md` · **Risk**: MEDIUM (identity routing) · **Backend only.**
-**Creds**: `owner@thegoankitchen.com / Qplazm@10` (r69) · `owner@kunafamahal.com / Qplazm@10` (r689) · URL from `/app/frontend/.env`
+**Creds**: `owner@thegoankitchen.com / ***` (r69) · `owner@kunafamahal.com / ***` (r689) · URL from `/app/frontend/.env`
 
 ## What changed (1 file, markers `# BUG-030`)
 

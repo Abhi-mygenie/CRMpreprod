@@ -64,11 +64,11 @@ process `booking_documents` field (currently ignored). MigrationPage.jsx unchang
 
 | Account | Password | Tenant |
 |---|---|---|
-| owner@kunafamahal.com | Qplazm@10 | Kunafa Mahal (restaurant_689) — primary |
-| owner@hungry.com | Qplazm@10 | Hungry Keya (restaurant_634) — WhatsApp templates |
-| owner@palmhouse.com | Qplazm@10 | Palm House hotel (restaurant_558) — B2B/documents |
-| owner@welcomeresort.com | Qplazm@10 | Welcome Resort (restaurant_474) |
-| owner@jehsnest.com | Qplazm@10 | Jeh's Nest hotel (restaurant_635) |
+| owner@kunafamahal.com | *** | Kunafa Mahal (restaurant_689) — primary |
+| owner@hungry.com | *** | Hungry Keya (restaurant_634) — WhatsApp templates |
+| owner@palmhouse.com | *** | Palm House hotel (restaurant_558) — B2B/documents |
+| owner@welcomeresort.com | *** | Welcome Resort (restaurant_474) |
+| owner@jehsnest.com | *** | Jeh's Nest hotel (restaurant_635) |
 
 ---
 

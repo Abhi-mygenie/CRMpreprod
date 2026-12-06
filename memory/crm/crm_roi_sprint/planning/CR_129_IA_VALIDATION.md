@@ -4,7 +4,7 @@
 **Reviewed doc:** `planning/CR_129_IMPACT_ANALYSIS.md` (owner-uploaded, written by another planning agent)
 **Checked against:** intake doc, `HANDOVER_2026-12-06_CR129_IMPACT_PLANNING.md`, DECISIONS_LOG, live code, UAT DB (read-only)
 **Code edits:** NONE · **Mongo writes:** NONE
-**Status:** `cr129_ia_gaps_ruled_ia_v2_pending`
+**Status:** `cr129_ia_closed_planning_pending`
 
 ---
 
@@ -110,3 +110,24 @@ Prereqs for IMPLEMENTATION: owner answers Q1–Q6 · IA v2 + Implementation Plan
 - Alternative (ship now): acceptable only if owner accepts the edit gap or support edits on request.
 
 Q3 ruled HOLD 2026-12-06. All 6 questions ruled — IA v2 + Implementation Plan can start on owner go-ahead (owner: "do not start planning yet").
+
+
+## 8. IA CLOSED — 2026-12-06 (owner: "ok with recommdeded update docs and decsion and close IA … do not start planning")
+
+| Gap | Final ruling (owner accepted recommendation) |
+|---|---|
+| G-1 | Project-wide redaction DONE: test password masked in 69 memory docs (153 occurrences); 2 Mongo connection-string passwords also masked (CR_021 plan, QA_HANDOVER_GAP1_GAP2). Only `test_credentials.md` holds it. **New finding F-1:** password still hard-coded in 10 `backend/tests/*.py` files (code — out of PLANNING scope; register as separate item, move to `os.environ["CRM_TEST_OWNER_PASSWORD"]` via REGRESSION role). |
+| G-8 | Pydantic model with typed Optional fields; `show_*` must be bool; gstin/pan `.strip().upper()` before regex; unknown keys dropped + returned as `ignored_fields`; empty/all-blank body → 200 `updated:false`. |
+| G-10 | `logger.warning` on 400 (field name only, never value); `$set` adds `profile_updated_by="pos"` + `profile_updated_at`. Add `x-pos-provision-secret` to `POS_REQUEST_LOGGING_MASK_HEADERS` — **approved as separate config change (DEPLOYMENT role), not part of CR-129, not yet applied**. |
+| G-11 | Logo URL used as-is; only `https://` accepted; legacy `GET /auth/profile/logo/{id}` kept. |
+| G-12 | Merge payload first, then fill defaults only for keys still empty; do NOT persist `invoice_prefix` (invoice_generator derives it); `footer_contact` = post-merge phone. |
+| G-13…G-18 | Fixed in IA v2 / Implementation Plan (V-rows for AC-5, 500-unset-secret, empty body; `detail={"message","field"}`; correct ProfilePage line refs + missed elements; server.py import at top; Phase 3 split E-6 switch date / E-7 after validation; Impl Plan doc). |
+
+**All 18 gaps + 6 owner questions closed. IA gate: CLOSED.** Next: PLANNING (IA v2 + Implementation Plan) on owner go-ahead. Not started.
+
+```text
+IA GATE: CLOSED 2026-12-06
+Status: cr129_ia_closed_planning_pending
+Code edits: NONE · Mongo writes: NONE · Mode: READ-ONLY held: YES
+Open external deps (not IA blockers): CR-118 prod deploy · POS B1 (Phase 2) · switch date (Phase 3 + view-only release)
+```

@@ -3,7 +3,7 @@
 > **Pod**: `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`
 > **Branch source**: `main` (`Abhi-mygenie/CRMpreprod`)
 > **DB**: Remote LIVE preprod MongoDB `52.66.232.149:27017/mygenie`
-> **Test tenant**: `owner@jehsnest.com / Qplazm@10` (Jeh's Nest, `user_id=pos_0001_restaurant_635`) — see `/app/memory/test_credentials.md`
+> **Test tenant**: `owner@jehsnest.com / ***` (Jeh's Nest, `user_id=pos_0001_restaurant_635`) — see `/app/memory/test_credentials.md`
 
 ---
 
@@ -34,7 +34,7 @@
 | `CR_STATUS_DASHBOARD.md` | Header "Last updated" + 2 transition rows (B.3 shipped, BUG-010 fixed) |
 | `DECISIONS_LOG.md` | Appended: §BUG-010 fix · §q20 · §q21 · §b3-impl |
 | `PRD.md` | Session 4 entry + backlog checkboxes (B.3 done) |
-| `test_credentials.md` | `owner@jehsnest.com / Qplazm@10` |
+| `test_credentials.md` | `owner@jehsnest.com / ***` |
 | This handover | `crm/crm_roi_sprint/handoff/SESSION_2026_07_11_B3_CLOSURE_HANDOVER.md` |
 
 ---

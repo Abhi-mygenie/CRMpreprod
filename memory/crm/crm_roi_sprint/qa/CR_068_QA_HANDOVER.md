@@ -35,9 +35,9 @@ Zero backend changes. Zero API calls made by the feature.
 
 | Account | Password | Tenant |
 |---|---|---|
-| owner@kunafamahal.com | Qplazm@10 | Kunafa Mahal (689) — primary |
-| owner@hungry.com | Qplazm@10 | Hungry Keya (634) — has `final_bill` template |
-| owner@jehsnest.com | Qplazm@10 | Jeh's Nest (635) — no WABA credentials |
+| owner@kunafamahal.com | *** | Kunafa Mahal (689) — primary |
+| owner@hungry.com | *** | Hungry Keya (634) — has `final_bill` template |
+| owner@jehsnest.com | *** | Jeh's Nest (635) — no WABA credentials |
 
 ---
 

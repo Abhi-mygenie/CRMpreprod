@@ -5,7 +5,7 @@
 **Sprint:** ROI Measurement Sprint
 **Date:** 2026-05-28
 **Status:** `cr004_phase_2_qa_passed`
-**Test user:** `owner@kunafamahal.com` / `Qplazm@10` (R689 Kunafa Mahal)
+**Test user:** `owner@kunafamahal.com` / `***` (R689 Kunafa Mahal)
 
 ---
 

@@ -7,7 +7,7 @@
 
 ```python
 14| env = dotenv_values("/app/backend/.env")           # ← targets whichever DB backend/.env points at (now preprod again)
-20| PASSWORD = argv["--password"] if "--password" in argv else "Qplazm@10"   # ⚠️ shared owner password hard-coded as default
+20| PASSWORD = argv["--password"] if "--password" in argv else "***"   # ⚠️ shared owner password hard-coded as default
 25| stale = list(db.users.find({}, {...}))             # ALL users
 29| stale = [u for u in stale
 30|          if not (u.get("mygenie_token","") or "").startswith("dp_live_")    # ⚠️ BUG-035
@@ -24,7 +24,7 @@ Findings:
 |---|---|---|
 | F1 | **BUG-035 confirmed.** `dp_live_` is the CRM `api_key` prefix (`core/auth.py:46`), never a MyGenie session token format → predicate is true for **every** user → selector = all 89 prod tenants with `api_key` + `restaurant_id`. | P2 / MEDIUM-if-run |
 | F2 | Step 4 **overwrites `mygenie_token`** for each selected tenant with the `crm_token` from the login response. For the 11 tenants whose current token works, this replaces a working token with… the `crm_token` field — which is the **CRM api_key echoed back by POS**, not a MyGenie session token. Whether POS accepts that value as a Bearer for `/customer-migration` is **unverified** (CR-110 preprod run reported "OK" per handover, but no sync was executed with the new token). → **Q1**. | HIGH if assumption wrong |
-| F3 | Shared password default in source (`"Qplazm@10"`). Violates R11/secret hygiene; also means a bare `python3 scripts/push_and_refresh_tokens.py` on a prod-pointed `.env` would re-login 89 tenants with it. | security |
+| F3 | Shared password default in source (`"***"`). Violates R11/secret hygiene; also means a bare `python3 scripts/push_and_refresh_tokens.py` on a prod-pointed `.env` would re-login 89 tenants with it. | security |
 | F4 | No dry-run, no `--restaurant`, no confirmation prompt, no per-run log. Prints token prefix (`crm_token[:20]`) to stdout — partial secret leak in logs. | hygiene |
 | F5 | Reads `MONGO_URL` from `backend/.env` — a prod run requires a **write-capable** prod user (read-only user cannot `update_one`). Today the prod user in `.env` (commented) is read-only → script would fail at Step 4 after already pushing tokens to POS (Steps 2–3 succeed) → **partial side effect on POS with no CRM record**. | operational |
 | F6 | Depends on CR-115-A for the `mygenie_token_invalid` selector; the `migration_sync_logs.error ~ /401/` and `last_login` selectors work today. | dependency |

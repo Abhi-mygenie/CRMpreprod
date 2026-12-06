@@ -4,7 +4,7 @@
 > **Created**: 2026-07-01
 > **For**: Owner / QA acceptance testing
 > **App URL**: https://crm-preprod-9--7uswadfd.preview.emergentagent.com
-> **Test credentials**: owner@cafe103.com / Qplazm@10
+> **Test credentials**: owner@cafe103.com / ***
 
 ---
 
@@ -20,7 +20,7 @@
 ## How to start
 
 1. Open https://crm-preprod-9--7uswadfd.preview.emergentagent.com
-2. Login with **owner@cafe103.com** / **Qplazm@10**
+2. Login with **owner@cafe103.com** / *******
 3. Run each test below. Mark ✅ Pass or ❌ Fail.
 
 ---

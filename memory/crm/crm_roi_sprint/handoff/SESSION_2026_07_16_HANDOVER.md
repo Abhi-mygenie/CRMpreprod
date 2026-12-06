@@ -3,7 +3,7 @@
 **Pod URL**: `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`  
 **Branch**: `main` (pulled from `Abhi-mygenie/CRMpreprod.git`)  
 **DB**: Remote MongoDB `52.66.232.149:27017/mygenie`  
-**Test credentials**: `owner@jehsnest.com / Qplazm@10` (Jeh's Nest, restaurant_id 635)
+**Test credentials**: `owner@jehsnest.com / ***` (Jeh's Nest, restaurant_id 635)
 
 ---
 

@@ -122,3 +122,6 @@ No "clear" operation exists in CR-129 Phase 1 scope.
 ### IA-validation rulings — 2026-12-06 (see `../planning/CR_129_IA_VALIDATION.md` §7)
 - Links in Phase 1: YES · Lookup `(pos_id, restaurant_id)`, pos_id default `0001`, pos_id/restaurant_id not updatable: YES · ₹ fallback + fix 4 `Rs.` docs: YES · date formats = 4 incl. `YYYY-MM-DD`: OK · bulk export: YES
 - Q3 RULED HOLD: view-only `/profile` built/tested in Phase 1, released only on switch date
+
+### IA CLOSED — 2026-12-06
+All 18 IA gaps + 6 owner questions ruled (see `../planning/CR_129_IA_VALIDATION.md` §7–§8). Status `cr129_ia_closed_planning_pending`.

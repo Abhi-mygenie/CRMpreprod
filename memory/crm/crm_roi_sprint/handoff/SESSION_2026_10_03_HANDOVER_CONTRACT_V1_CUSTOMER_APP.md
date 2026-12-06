@@ -140,5 +140,5 @@ The Customer App (Scan & Order) team sent CRM three briefs (`CRM_BRIEF_ENDPOINT_
 | `CR_STATUS_DASHBOARD.md` | Rows 093–096 + header |
 
 ## 9. Environment / credentials
-- Services up; no code changed, no restart needed. Test tenant: `owner@thegoankitchen.com / Qplazm@10` (see `/app/memory/test_credentials.md`).
+- Services up; no code changed, no restart needed. Test tenant: `owner@thegoankitchen.com / ***` (see `/app/memory/test_credentials.md`).
 - Operating prompt: `control/MYGENIE_CRM_AGENT_SYSTEM_PROMPT_ALPHA_v0_1.md` — gate protocol is mandatory.

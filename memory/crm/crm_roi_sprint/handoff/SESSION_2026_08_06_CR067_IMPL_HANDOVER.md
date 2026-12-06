@@ -77,10 +77,10 @@ Zero backend changes. Zero API calls.
 
 | Account | Password | Tenant | Use for |
 |---|---|---|---|
-| owner@kunafamahal.com | Qplazm@10 | Kunafa Mahal (689) | Primary test |
-| owner@hungry.com | Qplazm@10 | Hungry Keya (634) | Has `final_bill` + WABA |
-| owner@jehsnest.com | Qplazm@10 | Jeh's Nest (635) | No WABA creds — V3/V10 |
-| owner@18march.com | Qplazm@10 | 18march (478) | Booking documents |
+| owner@kunafamahal.com | *** | Kunafa Mahal (689) | Primary test |
+| owner@hungry.com | *** | Hungry Keya (634) | Has `final_bill` + WABA |
+| owner@jehsnest.com | *** | Jeh's Nest (635) | No WABA creds — V3/V10 |
+| owner@18march.com | *** | 18march (478) | Booking documents |
 
 ---
 
