@@ -9,26 +9,25 @@
 
 ## 📌 Latest Session Snapshot
 
-**Session date**: 2026-07-29 (SESSION — Investigation Agent → Intake Agent)
-**Pod URL**: (current pod — see frontend `.env` `REACT_APP_BACKEND_URL`)
-**Branch**: `main` (pulled from `Abhi-mygenie/CRMpreprod`)
-**DB**: Remote MongoDB `52.66.232.149:27017/mygenie` (no local DB)
+**Session date**: 2026-12-06 (Deployment + QA — CR-118)
+**Pod URL**: `https://7e43cf7b-79b7-4da1-968a-5217e5cb954f.preview.emergentagent.com` (see `frontend/.env`)
+**Branch**: `main` @ `2378318`
+**DB**: Remote MongoDB `52.66.232.149:27017/mygenie`
 
 ### What happened this session
-1. **Repo pulled** from `main` branch (`Abhi-mygenie/CRMpreprod`). Backend `.env` configured with all env vars (MongoDB, JWT, MyGenie API, AuthKey, Meta, AWS S3, POS logging). All deps installed. Services UP.
-2. **Investigation Agent — INV-012**: Owner reported `final_bill` template (wid=41354, Hungry Keya tenant) has 2 buttons but mapping UI doesn't show them. One button has dynamic URL (`https://crm.mygenie.online/{{1}}`).
-   - **10 investigation steps**: traced AuthKey raw API (no button fields returned), traced `custom_templates` (button data EXISTS), traced frontend mapping modal (body-only extraction), traced send payload (no `buttonValues`), traced all 10 affected surfaces.
-   - **Root cause**: PLAN_GAP × 3 layers — backend enrichment skips `buttons`, frontend only maps body vars, send path has no button param field.
-   - **Confidence**: HIGH. Report: `discovery/INV_012_TEMPLATE_BUTTON_MAPPING_INVESTIGATION.md`.
-3. **Intake Agent — CR-069 REGISTERED**: "Template Button Variable Mapping & Send-Path Support". P1, MEDIUM-HIGH risk, ~6-7 hrs, 10 surfaces across 6 files. `einvoice_token` variable already in registry — just needs wiring. Q1 open (AuthKey `buttonValues` undocumented — test empirically).
-   - Intake doc: `discovery/CR_069_TEMPLATE_BUTTON_MAPPING_INTAKE.md`.
-4. **Planning Agent — CR-069 Impact Analysis**: Before/after screen comparison for all 6 affected screens using `final_bill` as reference. Screenshots captured: template card chips (7 body-only), preview bubble (no buttons), Map dialog (ends at `{{7}}`), campaign wizard dropdown (`7 variables, fully mapped` — false green), campaign wizard Step 2. 12 verification items defined. Risk matrix: Q1 (AuthKey `buttonValues`) mitigated by test-first approach.
-   - Impact Analysis: `planning/CR_069_IMPACT_ANALYSIS_BEFORE_AFTER.md`.
-5. **Planning Agent — CR-069 Implementation Plan**: 14 edit-by-edit steps across 6 files. 5 backend edits (enrichment, dataclass, send payload, event trigger resolution, campaign send resolution) + 9 frontend edits (variable extraction, Map dialog slots, preview buttons, variable chips, campaign wizard isFullyMapped + grid + preview, test template modal inputs + preview). 14 verification items mapped to ACs. 5 regression checks.
-   - Implementation Plan: `planning/CR_069_IMPLEMENTATION_PLAN.md`.
+1. **Full environment setup** from continuation request: `backend/.env` (30 keys), `frontend/.env` with preview URL, platform secrets (JWT_SECRET, MYGENIE_AUTHKEY_API_KEY, AWS keys, POS_PROVISION_SECRET). All services UP.
+2. **POS_PROVISION_SECRET reset** — previous value unknown; generated new value `3e270e0ace3b730e...` (share with POS team for `X-POS-Provision-Secret` header). Added to `backend/.env` for pytest.
+3. **CR-118 QA run** (READ-ONLY):
+   - `tests/test_cr118_provision.py`: **9/9 PASS** (V-3a/b, V-4a/b/c, V-1, V-2, V-5, V-8). V-13 BLOCKED by upstream.
+   - `tests/test_cr128_send_channel_resolution.py`: **10/10 PASS** (CR-128 regression clean).
+   - S0 health: PASS. Login: BLOCKED — `preprod.mygenie.online` HTTP timeout (TLS OK, HTTP hangs).
+4. **Status**: `cr118_qa_partial_login_blocked_infra` — provision logic fully verified, login regression pending upstream resolution.
+
+### ⚠️ Critical blocker for next agent
+`preprod.mygenie.online` accepts TCP/TLS but HTTP layer times out. Verify this FIRST before any login test. See `memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md` §3 for diagnosis and §8 for exact pre-flight commands.
 
 ### Handover doc
-`/app/memory/crm/crm_roi_sprint/discovery/CR_069_TEMPLATE_BUTTON_MAPPING_INTAKE.md`
+`memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md`
 
 ### Next-agent message (copy-paste)
 READ: `CR_STATUS_DASHBOARD.md` → `CR_069_TEMPLATE_BUTTON_MAPPING_INTAKE.md` → `INV_012_TEMPLATE_BUTTON_MAPPING_INVESTIGATION.md`
