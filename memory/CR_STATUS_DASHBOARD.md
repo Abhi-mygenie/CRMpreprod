@@ -34,7 +34,8 @@
 ### Handover docs
 - `memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md`
 - `memory/HANDOVER_2026-12-06_CR129_PLANNING_BUILD.md`
-- `memory/HANDOVER_2026-12-06_CR129_PLANNING_IA_V2.md` ← **start here for CR-129 planning (IA v2 + Impl Plan)**
+- `memory/HANDOVER_2026-12-06_CR129_PLANNING_APPROVAL.md` ← **start here for CR-129 (explain plan + get implementation approval)**
+- `memory/HANDOVER_2026-12-06_CR129_PLANNING_IA_V2.md` (done — superseded)
 - `memory/HANDOVER_2026-12-06_CR129_IMPACT_PLANNING.md` (superseded)
 - `memory/HANDOVER_2026-12-06_SESSION_REGRESSION_AUDIT.md`
 

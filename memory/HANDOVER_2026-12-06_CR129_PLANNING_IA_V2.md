@@ -1,5 +1,7 @@
 # HANDOVER — CR-129 PLANNING (IA v2 + Implementation Plan)
 
+> **DONE / SUPERSEDED 2026-12-06** — IA v2 + Implementation Plan written. Next: `HANDOVER_2026-12-06_CR129_PLANNING_APPROVAL.md`.
+
 **Date**: 2026-12-06 · **From**: PLANNING agent (IA validation, session closed) · **To**: PLANNING agent (next session)
 **Governance**: `memory/control/MYGENIE_CRM_AGENT_SYSTEM_PROMPT_v0_2.md` — run PRE-FLIGHT first
 **Status**: `cr129_ia_closed_planning_pending` · **Branch**: `main` (verify sha in pre-flight)
