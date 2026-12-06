@@ -9,25 +9,24 @@
 
 ## 📌 Latest Session Snapshot
 
-**Session date**: 2026-12-06 (Deployment + QA — CR-118)
+**Session date**: 2026-12-06 (Deployment + QA CR-118 + CR-129 Intake review)
 **Pod URL**: `https://7e43cf7b-79b7-4da1-968a-5217e5cb954f.preview.emergentagent.com` (see `frontend/.env`)
-**Branch**: `main` @ `2378318`
+**Branch**: `main` @ `c499511`
 **DB**: Remote MongoDB `52.66.232.149:27017/mygenie`
 
 ### What happened this session
-1. **Full environment setup** from continuation request: `backend/.env` (30 keys), `frontend/.env` with preview URL, platform secrets (JWT_SECRET, MYGENIE_AUTHKEY_API_KEY, AWS keys, POS_PROVISION_SECRET). All services UP.
-2. **POS_PROVISION_SECRET reset** — previous value unknown; generated new value `3e270e0ace3b730e...` (share with POS team for `X-POS-Provision-Secret` header). Added to `backend/.env` for pytest.
-3. **CR-118 QA run** (READ-ONLY):
-   - `tests/test_cr118_provision.py`: **9/9 PASS** (V-3a/b, V-4a/b/c, V-1, V-2, V-5, V-8). V-13 BLOCKED by upstream.
-   - `tests/test_cr128_send_channel_resolution.py`: **10/10 PASS** (CR-128 regression clean).
-   - S0 health: PASS. Login: BLOCKED — `preprod.mygenie.online` HTTP timeout (TLS OK, HTTP hangs).
-4. **Status**: `cr118_qa_partial_login_blocked_infra` — provision logic fully verified, login regression pending upstream resolution.
+1. **Full environment setup**: `backend/.env` (30 keys), `frontend/.env`, platform secrets (JWT_SECRET, MYGENIE_AUTHKEY_API_KEY, AWS keys, POS_PROVISION_SECRET). All services UP.
+2. **POS_PROVISION_SECRET reset** — new value generated and saved. Share `3e270e0ace3b730e...` with POS team as `X-POS-Provision-Secret` header value.
+3. **CR-118 QA** (READ-ONLY): provision 9/9 PASS · CR-128 regression 10/10 PASS · login BLOCKED (`preprod.mygenie.online` HTTP timeout — TLS OK, HTTP hangs). Status: `cr118_qa_partial_login_blocked_infra`.
+4. **CR-129 intake reviewed** — read all docs, analysed build vs wait, owner confirmed: build CRM side now, don't wait for POS. Status unchanged: `cr129_intake_closed_planning_pending`.
 
-### ⚠️ Critical blocker for next agent
-`preprod.mygenie.online` accepts TCP/TLS but HTTP layer times out. Verify this FIRST before any login test. See `memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md` §3 for diagnosis and §8 for exact pre-flight commands.
+### ⚠️ Two open blockers
+- `preprod.mygenie.online` HTTP timeout — check before any login test (see `HANDOVER_2026-12-06_CR118_QA_SESSION.md` §3)
+- CR-129 regression suites missing for all 3 CRITICAL hotspots — E-0 must be first step of planning
 
-### Handover doc
-`memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md`
+### Handover docs
+- CR-118 QA: `memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md`
+- CR-129 Planning + Build: `memory/HANDOVER_2026-12-06_CR129_PLANNING_BUILD.md`
 
 ### Next-agent message (copy-paste)
 READ: `CR_STATUS_DASHBOARD.md` → `CR_069_TEMPLATE_BUTTON_MAPPING_INTAKE.md` → `INV_012_TEMPLATE_BUTTON_MAPPING_INVESTIGATION.md`
