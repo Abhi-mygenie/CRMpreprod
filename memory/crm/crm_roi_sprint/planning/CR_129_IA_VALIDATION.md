@@ -4,7 +4,7 @@
 **Reviewed doc:** `planning/CR_129_IMPACT_ANALYSIS.md` (owner-uploaded, written by another planning agent)
 **Checked against:** intake doc, `HANDOVER_2026-12-06_CR129_IMPACT_PLANNING.md`, DECISIONS_LOG, live code, UAT DB (read-only)
 **Code edits:** NONE · **Mongo writes:** NONE
-**Status:** `cr129_ia_gaps_ruled_q3_open`
+**Status:** `cr129_ia_gaps_ruled_ia_v2_pending`
 
 ---
 
@@ -97,7 +97,7 @@ Prereqs for IMPLEMENTATION: owner answers Q1–Q6 · IA v2 + Implementation Plan
 |---|---|---|---|
 | Q1 | G-2 | **YES** — links in Phase 1 | Add `einvoice_link, instagram_link, google_review_link, feedback_link` (top-level) to E-1 allowlist + export. D-8 REVERSED. |
 | Q2 | G-3/G-4 | **YES** | Lookup `{"pos_id", "restaurant_id"}`, `pos_id` defaults `"0001"`. `pos_id`/`restaurant_id` NOT updatable via PUT (identity). D-7 narrowed: POS may update `email` (EmailStr) and `pos_name`, not `pos_id`. |
-| Q3 | G-5 | **OPEN** — owner asked "why hold" | Explanation given (below); awaiting owner ruling. |
+| Q3 | G-5 | **HOLD** (owner: "ok as recommdated") | Build + test view-only ProfilePage now; RELEASE it only on switch date (separate release). Receiver/export endpoints ship in Phase 1. |
 | Q4 | G-6 | **YES** | Invoice fallback `"Rs."` → `"₹"` (invoice_generator.py:214, 455 — hotspot, gate `test_cr129_invoice_regression.py`); ProfilePage default/options → `₹`; one-time data fix for 4 `"Rs."` docs (DB write → script, owner approval at run time). |
 | Q5 | G-7 | **OK** | Allowed date_format = `DD MMM YYYY`, `DD/MM/YYYY`, `MM/DD/YYYY`, `YYYY-MM-DD`. Share with POS. |
 | Q6 | G-9 | **YES** | Add bulk export (all restaurants, explicit field allowlist, no secrets) for POS import. |
@@ -109,4 +109,4 @@ Prereqs for IMPLEMENTATION: owner answers Q1–Q6 · IA v2 + Implementation Plan
 - **Hold = build + test now, release the ProfilePage change on switch date.** Receiver + export endpoints still ship in Phase 1 (harmless, additive).
 - Alternative (ship now): acceptable only if owner accepts the edit gap or support edits on request.
 
-Remaining before IA v2: Q3 ruling. Planning NOT started (owner: "do not start planning yet").
+Q3 ruled HOLD 2026-12-06. All 6 questions ruled — IA v2 + Implementation Plan can start on owner go-ahead (owner: "do not start planning yet").

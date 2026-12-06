@@ -2339,3 +2339,8 @@ Implementation: `if value is None or value == "": skip`. Use `if value is not No
 - Q6/G-9: bulk export (all restaurants, explicit allowlist, no secrets) added.
 **Open**: Q3/G-5 view-only `/profile` release timing — explanation sent, awaiting owner ruling.
 **Locks**: Status `cr129_ia_gaps_ruled_q3_open`. Planning (IA v2 / Implementation Plan) NOT started per owner. Code edits: NONE. Mongo writes: NONE.
+
+### 2026-12-06 [CR-129] §planning-validation — Q3 ruled HOLD
+**Source (verbatim)**: "ok as recommdated update docs and decsions"
+**Decision**: Q3/G-5 = HOLD. View-only `/profile` (ProfilePage.jsx) is built + tested in Phase 1 but RELEASED only on switch date (separate release, after POS edit screen + pushes live). Receiver (`PUT /api/pos/restaurants/{id}`) + export (single + bulk) endpoints ship in Phase 1. CRM `/profile` editing stays live until switch date.
+**Locks**: All 6 IA-gap questions ruled. Status `cr129_ia_gaps_ruled_ia_v2_pending`. Next: IA v2 + Implementation Plan on owner go-ahead. Code edits: NONE. Mongo writes: NONE.
