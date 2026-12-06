@@ -24,12 +24,12 @@
 |----|--------|
 | CR-118 | ✅ `cr118_qa_pass_deploy_pending` — ready to deploy |
 | CR-128 | ✅ `cr128_qa_pass_deploy_pending` — ready to deploy |
-| CR-129 | `cr129_ia_validated_gaps_open` — IA validated 2026-12-06: 4 BLOCKER / 8 MAJOR / 6 MINOR gaps, 6 owner Qs → `crm/crm_roi_sprint/planning/CR_129_IA_VALIDATION.md` |
+| CR-129 | `cr129_ia_gaps_ruled_q3_open` — owner ruled Q1/2/4/5/6 YES; Q3 (view-only release timing) open; planning on hold per owner → `crm/crm_roi_sprint/planning/CR_129_IA_VALIDATION.md` |
 
 ### Next steps
 1. **Deploy CR-128 + CR-118 together** (both QA-passed)
 2. Post-deploy: run CR-128 E-9 seed on production DB
-3. CR-129: owner answers Q1–Q6 in `planning/CR_129_IA_VALIDATION.md` §6 → IA v2 + Implementation Plan → owner approval
+3. CR-129: owner rules Q3 (Q1/2/4/5/6 done); then on owner go-ahead in `planning/CR_129_IA_VALIDATION.md` §6 → IA v2 + Implementation Plan → owner approval
 
 ### Handover docs
 - `memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md`

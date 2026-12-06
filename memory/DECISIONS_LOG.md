@@ -2328,3 +2328,14 @@ Implementation: `if value is None or value == "": skip`. Use `if value is not No
 **Decision**: Uploaded `planning/CR_129_IMPACT_ANALYSIS.md` validated against code + UAT DB (read-only). Verdict: not ready for approval — 4 BLOCKER (plaintext password G-1 redacted; D-7/D-8 unlogged and D-8 contradicts intake links ruling; lookup must be `(pos_id, restaurant_id)`; POS changing `pos_id` breaks identity), 8 MAJOR (view-only release timing, ₹ not reached for existing `Rs.` tenants, date_format list mismatch, type/normalisation, export allowlist + bulk, logging/audit + secret header not masked, logo handling, smart-default semantics), 6 MINOR. Implementation Plan doc still missing.
 **Inconsistency D-xx (A2)**: test owner password plaintext in ~70 older memory docs + this log; redacted only in 3 CR-129 docs. Owner to approve sweep.
 **Locks**: Status `cr129_ia_validated_gaps_open`. D-7/D-8 NOT treated as locked until owner confirms. Code edits: NONE. Mongo writes: NONE. Report: `planning/CR_129_IA_VALIDATION.md`.
+
+### 2026-12-06 [CR-129] §planning-validation — owner rulings on IA gaps
+**Source (verbatim)**: "1 yes 2 yes 3 why hold u suggets 4 yes 5 ok 6 yes … do not start planning yet"
+**Decisions**:
+- Q1/G-2: links fields (`einvoice_link`, `instagram_link`, `google_review_link`, `feedback_link`) IN Phase 1 E-1 + export. **D-8 reversed.**
+- Q2/G-3/G-4: lookup by `(pos_id, restaurant_id)`, `pos_id` default `"0001"`; `pos_id` + `restaurant_id` NOT updatable via PUT. **D-7 narrowed** to `email` (validated) + `pos_name`.
+- Q4/G-6: currency fallback → `₹` in invoice_generator (hotspot) + ProfilePage; one-time fix of 4 `"Rs."` docs (script; DB-write approval at run time).
+- Q5/G-7: date_format allowed = DD MMM YYYY · DD/MM/YYYY · MM/DD/YYYY · YYYY-MM-DD.
+- Q6/G-9: bulk export (all restaurants, explicit allowlist, no secrets) added.
+**Open**: Q3/G-5 view-only `/profile` release timing — explanation sent, awaiting owner ruling.
+**Locks**: Status `cr129_ia_gaps_ruled_q3_open`. Planning (IA v2 / Implementation Plan) NOT started per owner. Code edits: NONE. Mongo writes: NONE.
