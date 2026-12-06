@@ -1,5 +1,7 @@
 # HANDOVER — CR-129 Impact Analysis + Line-by-Line Planning
 
+> **SUPERSEDED 2026-12-06** by `HANDOVER_2026-12-06_CR129_PLANNING_IA_V2.md` (D-7/D-8 and line refs outdated).
+
 **Date**: 2026-12-06
 **From**: QA + INTAKE agent (session close)
 **To**: PLANNING agent (next session)
