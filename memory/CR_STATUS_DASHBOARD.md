@@ -34,6 +34,7 @@
 ### Handover docs
 - `memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md`
 - `memory/HANDOVER_2026-12-06_CR129_PLANNING_BUILD.md`
+- `memory/HANDOVER_2026-12-06_CR129_IMPACT_PLANNING.md` ← **start here for CR-129 planning**
 - `memory/HANDOVER_2026-12-06_SESSION_REGRESSION_AUDIT.md`
 
 ### Next-agent message (copy-paste)
