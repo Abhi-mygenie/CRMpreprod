@@ -2311,3 +2311,14 @@ CR-129 Phase 1 (receiver endpoint + export + view-only /profile) is 100% indepen
 S0 PASS (health + login + /api/customers). test_cr118_provision.py 10/10. test_synthetic_tenant_qa.py 14/14+1skip (V-CR118-2 intentional — needs POS account without CRM row). test_cr128 10/10 (regression clean). No code defects found. Status → `cr118_qa_pass_deploy_pending`.
 **Source**: Testing agent QA run 2026-12-06 (second attempt after preprod infra resolved).
 **Locks**: CR-118 ready to deploy. Deploy with CR-128. Run E-9 on prod DB post-deploy.
+
+
+### 2026-12-06 [CR-129] §intake-clarification — AC-3 FINAL: null also preserves
+**Decision**: `null` sent by POS behaves the same as blank `""` or omitted — CRM preserves the existing DB value. Rule is fully non-destructive: POS can only SET values (non-empty string/bool/int), never erase them. No "clear" operation exists in Phase 1. Summary of complete AC-3 rule:
+  - Non-empty value → overwrite ✅
+  - `""` (blank string) → preserve ✅
+  - field not sent → preserve ✅
+  - `null` → preserve ✅
+Implementation: `if value is None or value == "": skip`. Use `if value is not None and value != "":` guard.
+**Source**: Owner: "No retain previous" (in response to question about null semantics).
+**Locks**: AC-3 fully closed. E-1 implementation: skip None and "". No clear path needed in Phase 1.

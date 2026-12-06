@@ -59,7 +59,7 @@ ls /app/backend/tests/test_cr129_invoice_regression.py \
 | POS is sole writer of profile + bill_settings | Yes | Intake 2026-12-05 |
 | CRM keeps read-only MongoDB copy | Yes — required for invoices/campaigns/schedulers | 2026-12-06 |
 | POS can overwrite any field | Yes | 2026-12-06 |
-| AC-3: blank/missing → preserve; non-empty → overwrite; null → clear | Locked | 2026-12-06 |
+| AC-3: blank/missing/null → preserve; non-empty → overwrite (fully non-destructive) | Locked | 2026-12-06 |
 | `/profile` page → view-only, "Managed in POS" banner | Yes | Intake 2026-12-05 |
 | ₹ font in WeasyPrint | Verified — not a blocker | 2026-12-06 |
 | Auth secret: same `POS_PROVISION_SECRET` as CR-118 | Yes | intake doc |
@@ -69,9 +69,7 @@ ls /app/backend/tests/test_cr129_invoice_regression.py \
 | Phase 3 (remove CRM edit paths) needs switch date | Yes — blocked on POS | Intake |
 | Do NOT remove `_sync_mygenie_profile_fields` or `PUT /auth/profile` in Phase 1 | Correct — Phase 3 only | 2026-12-06 |
 
-**One open question to ask owner at start of planning session:**
-> If POS sends `null` for a field (not blank, but explicit null) should CRM clear the value?
-> Suggested default: null → clear. Confirm before coding.
+**All decisions are locked. No open questions remain for the owner before planning starts.**
 
 ---
 
@@ -98,7 +96,8 @@ Logic:
   4. Apply smart defaults for fields NOT already set in DB and NOT in payload:
      See defaults table in §5 below
   5. Build $set dict: iterate payload, skip None and "", include non-empty values
-     For bill_settings fields — prefix with "bill_settings."
+     Rule: `if value is not None and value != "":` → include in $set
+     (null = preserve, blank = preserve, non-empty = overwrite — fully non-destructive)
   6. db.users.update_one({"restaurant_id": restaurant_id}, {"$set": set_dict})
   7. Return 200 {"updated": true, "user_id": user["id"]}
 
@@ -242,8 +241,8 @@ header_color  → ^#[0-9A-Fa-f]{6}$
 accent_color  → ^#[0-9A-Fa-f]{6}$
 date_format   → must be in {"DD MMM YYYY", "DD/MM/YYYY", "MM/DD/YYYY"}
 
-# Rule for all: blank ("") and None are ALWAYS accepted (skip validation)
-# Only validate when value is non-empty
+# Rule for all: blank (""), None, and null are ALWAYS accepted (skip validation AND skip $set)
+# Only validate AND write when value is non-empty string / non-None bool or int
 ```
 
 ---
@@ -255,8 +254,8 @@ date_format   → must be in {"DD MMM YYYY", "DD/MM/YYYY", "MM/DD/YYYY"}
 | V-1 | PUT /pos/restaurants/{id} valid fields → 200, DB updated | AC-1 |
 | V-2 | Invalid GSTIN → 400 with field name | AC-2 |
 | V-3 | Invalid color (#GGG) → 400 | AC-2 |
-| V-4 | Blank field → 200, existing DB value preserved | AC-3 |
-| V-5 | Null field → 200, DB field cleared | AC-3 |
+| V-4 | Blank `""` field → 200, existing DB value preserved | AC-3 |
+| V-5 | `null` field → 200, existing DB value preserved (null = retain) | AC-3 |
 | V-6 | Missing field in payload → 200, DB untouched | AC-3 |
 | V-7 | Wrong secret → 401 | AC-8 |
 | V-8 | Unknown restaurant_id → 404 | AC-9 |
@@ -352,7 +351,7 @@ S0 after every backend edit:
    - `memory/control/MYGENIE_CRM_AGENT_SYSTEM_PROMPT_v0_2.md` (governance)
    - `memory/crm/crm_roi_sprint/discovery/CR_129_POS_AS_SOURCE_OF_PROFILE_AND_BILL_SETTINGS_INTAKE.md`
    - This file
-3. Confirm one open question with owner: **null field semantics** (see §3)
+3. All decisions are locked — no open questions (see §3)
 4. Produce `CR_129_IMPACT_ANALYSIS.md` — before/after for each of the 4 surfaces (pos_profile.py NEW, server.py +1 line, ProfilePage.jsx editable→readonly, auth.py Phase 3)
 5. Produce `CR_129_IMPLEMENTATION_PLAN.md` — E-1 through E-8, edit-by-edit, verification matrix V-1–V-15
 6. Present to owner for approval

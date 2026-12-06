@@ -108,3 +108,13 @@ Status: cr129_intake_closed_planning_pending (unchanged)
 Updated: 2026-12-06
 All Phase 1 planning prereqs MET → PLANNING can start immediately
 ```
+
+### AC-3 FINAL UPDATE — 2026-12-06 (null also preserves)
+Previous entry said "null → clear". Owner ruled: **null also retains previous value**.
+Complete rule (non-destructive update):
+- Non-empty value → overwrite
+- `""` → preserve
+- field not sent → preserve  
+- `null` → preserve
+Implementation guard: `if value is not None and value != "": include in $set`
+No "clear" operation exists in CR-129 Phase 1 scope.
