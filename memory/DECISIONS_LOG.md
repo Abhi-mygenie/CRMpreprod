@@ -2356,3 +2356,9 @@ Implementation: `if value is None or value == "": skip`. Use `if value is not No
 - G-13…G-18: resolved in IA v2 / Implementation Plan.
 **New finding F-1**: test password hard-coded in 10 `backend/tests/*.py` (code) — not touched (READ-ONLY); to register + fix via REGRESSION role (`os.environ["CRM_TEST_OWNER_PASSWORD"]`).
 **Locks**: IA GATE CLOSED. Status `cr129_ia_closed_planning_pending`. PLANNING not started per owner. Code edits: NONE. Mongo writes: NONE.
+
+### 2026-12-06 [CR-129] §planning — IA v2 + Implementation Plan written
+**Source (verbatim)**: "choose planning role for line by line planning of CR 129"
+**Output**: `planning/CR_129_IMPACT_ANALYSIS_v2.md` (rules R-1…R-13) · `planning/CR_129_IMPLEMENTATION_PLAN.md` (E-0…E-11, V-1…V-35, regression gate).
+**Planner choices pending owner confirmation**: P-1 `pos_id` via query param default `0001` · P-2 identity fields in body ignored (not 400) · P-3 Q3 HOLD via FE build flag `REACT_APP_PROFILE_MANAGED_IN_POS` (false until switch date) · P-4 links not displayed on /profile in Phase 1 (avoids auth.py/schemas hotspot) · P-5 E-0 tests use synthetic tenant rid 99929, never Ruby.
+**Locks**: Status `cr129_planning_plan_owner_approval_pending`. Code edits: NONE. Mongo writes: NONE.

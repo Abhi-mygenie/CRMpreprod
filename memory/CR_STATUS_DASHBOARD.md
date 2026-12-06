@@ -24,17 +24,18 @@
 |----|--------|
 | CR-118 | ✅ `cr118_qa_pass_deploy_pending` — ready to deploy |
 | CR-128 | ✅ `cr128_qa_pass_deploy_pending` — ready to deploy |
-| CR-129 | `cr129_ia_closed_planning_pending` — IA CLOSED 2026-12-06 (all gaps ruled); IA v2 + Impl Plan on owner go-ahead → `crm/crm_roi_sprint/planning/CR_129_IA_VALIDATION.md` |
+| CR-129 | `cr129_planning_plan_owner_approval_pending` — IA v2 + Implementation Plan written 2026-12-06 (`planning/CR_129_IMPACT_ANALYSIS_v2.md`, `planning/CR_129_IMPLEMENTATION_PLAN.md`); awaiting owner "approved" → `crm/crm_roi_sprint/planning/CR_129_IA_VALIDATION.md` |
 
 ### Next steps
 1. **Deploy CR-128 + CR-118 together** (both QA-passed)
 2. Post-deploy: run CR-128 E-9 seed on production DB
-3. CR-129: IA closed → PLANNING (IA v2 + Impl Plan) on owner go-ahead in `planning/CR_129_IA_VALIDATION.md` §6 → IA v2 + Implementation Plan → owner approval
+3. CR-129: owner approves plan (+ P-1…P-5) → IMPLEMENTATION Phase 1 (E-0…E-7) in `planning/CR_129_IA_VALIDATION.md` §6 → IA v2 + Implementation Plan → owner approval
 
 ### Handover docs
 - `memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md`
 - `memory/HANDOVER_2026-12-06_CR129_PLANNING_BUILD.md`
-- `memory/HANDOVER_2026-12-06_CR129_PLANNING_IA_V2.md` ← **start here for CR-129 planning (IA v2 + Impl Plan)**
+- `memory/HANDOVER_2026-12-06_CR129_PLANNING_APPROVAL.md` ← **start here for CR-129 (explain plan + get implementation approval)**
+- `memory/HANDOVER_2026-12-06_CR129_PLANNING_IA_V2.md` (done — superseded)
 - `memory/HANDOVER_2026-12-06_CR129_IMPACT_PLANNING.md` (superseded)
 - `memory/HANDOVER_2026-12-06_SESSION_REGRESSION_AUDIT.md`
 
