@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "QA role for CR-118 (Zero-Touch Restaurant Provisioning) — run pytest test_cr118_provision.py + S0 regression. Report only, do not modify code."
+user_problem_statement: "QA role CR-118 — RERUN. preprod.mygenie.online NOW UP (HTTP:200). Run full test_cr118_provision.py (10 tests) + test_synthetic_tenant_qa.py + S0. Report only, do not modify code."
 
 backend:
   - task: "CR-118 provision endpoint — V1/V2/V3/V4/V5/V8 (auth guard, provision, idempotency, defaults, POS auth)"
@@ -122,33 +122,42 @@ backend:
 
   - task: "CR-118 login regression — V10/V13 (existing login still works after email-fallback removal)"
     implemented: true
-    working: "NA"
+    working: true
     file: "routers/auth.py"
-    stuck_count: 1
+    stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
-          comment: "CR-118 E-6 removed email-only login fallback. V13 test in suite uses owner@ruby.com/Qplazm@10 to verify regression. V10 owner approved Ruby as proxy (exists in both POS and CRM). REPORT ONLY — do not modify code."
+          comment: "CR-118 E-6 removed email-only login fallback. V13 test in suite uses owner@ruby.com/Qplazm@10 to verify regression. V10 owner approved Ruby as proxy."
         - working: "NA"
           agent: "testing"
-          comment: "BLOCKED — preprod.mygenie.online HTTP layer unresponsive. DNS+TLS OK, HTTP times out (HTTP:000 TIME:10s). NOT a code defect — backend correctly returns 504. Must re-run when upstream is reachable. Last known-good login: previous QA session (owner@ruby.com returned valid access_token)."
+          comment: "BLOCKED — preprod.mygenie.online HTTP layer unresponsive (prior run)."
+        - working: "NA"
+          agent: "main"
+          comment: "RERUN TRIGGERED — preprod confirmed UP (HTTP:200). All blockers cleared."
+        - working: true
+          agent: "testing"
+          comment: "QA PASS 2026-12-06. Login owner@ruby.com → 200 + access_token. V13 PASS. 10/10 test_cr118_provision.py PASS. 504 timeout gone — preprod reachable."
 
   - task: "S0 regression — health, login, authenticated endpoint"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py, routers/auth.py"
-    stuck_count: 1
+    stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
-          comment: "S0 smoke set: GET /api/health, POST /api/auth/login owner@ruby.com, GET /api/customers (authenticated)."
+          comment: "S0 smoke set: GET /api/health, POST /api/auth/login owner@ruby.com, GET /api/customers."
         - working: "NA"
           agent: "testing"
-          comment: "S0-1 health PASS. S0-2 login BLOCKED (preprod.mygenie.online unresponsive). S0-3 customers skipped (no token). Re-run S0-2/S0-3 when upstream resolves."
+          comment: "S0-1 health PASS. S0-2/S0-3 BLOCKED (preprod unresponsive) — prior run."
+        - working: true
+          agent: "testing"
+          comment: "QA PASS 2026-12-06. S0-1 health ✅ S0-2 login ✅ 200+token S0-3 /api/customers ✅ 200."
 
   - task: "Auth login endpoint"
     implemented: true
@@ -255,8 +264,55 @@ metadata:
 
 test_plan:
   current_focus:
-    - "CR-118 provision endpoint — V1/V2/V3/V4/V5/V8"
     - "CR-118 login regression — V10/V13"
+    - "S0 regression — health, login, authenticated endpoint"
+  stuck_tasks:
+    - "CR-118 login regression — V10/V13"
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+      message: |
+        QA ROLE — CR-118 RERUN. READ-ONLY. REPORT ONLY. DO NOT MODIFY CODE OR FILES.
+
+        CRITICAL CHANGE since last run: preprod.mygenie.online is NOW UP (HTTP:200, 1.2s).
+        All previous blockers are cleared. Run the FULL suite this time.
+
+        SETUP (run these before pytest):
+          cd /app/backend
+          # Source .env so SECRET is available
+          set -a; source .env; set +a
+
+        STEP 1 — S0 SMOKE (manual curl):
+          curl -s http://localhost:8001/api/health
+          curl -s -X POST http://localhost:8001/api/auth/login \
+            -H "Content-Type: application/json" \
+            -d '{"email":"owner@ruby.com","password":"Qplazm@10"}'
+          # Save token, then:
+          curl -s http://localhost:8001/api/customers \
+            -H "Authorization: Bearer <token>"
+          curl -s http://localhost:8001/api/me \
+            -H "Authorization: Bearer <token>"
+
+        STEP 2 — FULL pytest suite (10 tests, expect 10/10 PASS):
+          cd /app/backend
+          bash -c 'set -a; source .env; set +a; \
+            REACT_APP_BACKEND_URL=http://localhost:8001/api \
+            python -m pytest tests/test_cr118_provision.py -v -n 0 --tb=short'
+
+        STEP 3 — test_synthetic_tenant_qa.py (auth hotspot regression):
+          bash -c 'set -a; source .env; set +a; \
+            REACT_APP_BACKEND_URL=http://localhost:8001/api \
+            python -m pytest tests/test_synthetic_tenant_qa.py -v -n 0 --tb=short'
+
+        STEP 4 — CR-128 regression (keep clean):
+          bash -c 'set -a; source .env; set +a; \
+            python -m pytest tests/test_cr128_send_channel_resolution.py -v -n 0'
+
+        CLASSIFY findings: BLOCKER / MAJOR / MINOR / NOTE
+        DO NOT fix code. Record ALL results in test_result.md.
+        Test credentials: /app/memory/test_credentials.md
     - "S0 regression — health, login, authenticated endpoint"
   stuck_tasks: []
   test_all: false
@@ -311,3 +367,12 @@ agent_communication:
 # CR-128 regression (source .env): 10/10 PASSED.
 # NOTE: provisioning tests leave 2 docs in `users` collection for restaurant_id 99901/99902 (no cleanup in test). Left untouched (read-only mode).
 # Classification: MAJOR (env) - login (V-10/V-13, S0 step 2/3) cannot be verified because POS upstream is unreachable; MINOR - pytest BASE missing /api when frontend/.env used; NOTE - leftover TEST users 99901/99902.
+
+## Testing agent — CR-118 FULL RERUN (preprod UP; report only, no code modified)
+# S0: GET /api/health 200 healthy. POST /api/auth/login owner@ruby.com -> 200 + access_token (user pos_0001_restaurant_672). GET /api/customers (Bearer) -> 200.
+#   NOTE: GET /api/me -> 404 (route does not exist; actual route is /api/auth/me — review-request path typo, not a defect).
+# STEP 2 test_cr118_provision.py (REACT_APP_BACKEND_URL=http://localhost:8001/api): 10/10 PASSED (V-3a/b, V-4a/b/c, V-1, V-2, V-5, V-8, V-13 login regression).
+# STEP 3 test_synthetic_tenant_qa.py: 14 PASSED + 1 SKIPPED (V-CR118-2, requires preprod acct w/o CRM row; by design). NOTE: this test appends /api itself, so REACT_APP_BACKEND_URL must be http://localhost:8001 (no /api). With /api suffix, all fail with 404 (/api/api/...) — harness env issue only, not a code defect.
+# STEP 4 test_cr128_send_channel_resolution.py: 10/10 PASSED.
+# Classification: no BLOCKER/MAJOR. NOTE: base-URL convention differs between test files (cr118 needs /api; synthetic needs none). NOTE: cr118 provisioning tests leave users docs for restaurant 99901/99902 (no cleanup; from prior run too).
+# CR-118 provisioning + login (pos_id+restaurant_id match) working. Prior 504 blocker resolved (preprod reachable).

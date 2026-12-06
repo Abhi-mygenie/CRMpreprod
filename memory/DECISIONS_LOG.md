@@ -2304,3 +2304,10 @@ WeasyPrint renders `₹` correctly in PDF output. Tested locally: `HTML(string="
 CR-129 Phase 1 (receiver endpoint + export + view-only /profile) is 100% independent of POS. Build and test against our own backend. POS plugs in when ready. Only Phase 2 (validation diff job) and Phase 3 (switch date + remove CRM edit paths) depend on POS.
 **Source**: Owner: (confirmed build-now approach this session).
 **Locks**: Next role = PLANNING → produce impact analysis + implementation plan → owner approval → IMPLEMENTATION Phase 1.
+
+
+### 2026-12-06 [CR-118] §qa — QA PASS, status → cr118_qa_pass_deploy_pending
+**Decision**: CR-118 QA complete. All tests pass on second run once preprod.mygenie.online came back up.
+S0 PASS (health + login + /api/customers). test_cr118_provision.py 10/10. test_synthetic_tenant_qa.py 14/14+1skip (V-CR118-2 intentional — needs POS account without CRM row). test_cr128 10/10 (regression clean). No code defects found. Status → `cr118_qa_pass_deploy_pending`.
+**Source**: Testing agent QA run 2026-12-06 (second attempt after preprod infra resolved).
+**Locks**: CR-118 ready to deploy. Deploy with CR-128. Run E-9 on prod DB post-deploy.

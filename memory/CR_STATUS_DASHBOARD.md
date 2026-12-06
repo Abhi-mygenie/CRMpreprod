@@ -9,31 +9,32 @@
 
 ## 📌 Latest Session Snapshot
 
-**Session date**: 2026-12-06 (Deployment + QA CR-118 + CR-129 Intake clarification)
-**Pod URL**: `https://7e43cf7b-79b7-4da1-968a-5217e5cb954f.preview.emergentagent.com` (see `frontend/.env`)
-**Branch**: `main` @ `f4f45d4`
+**Session date**: 2026-12-06 (QA — CR-118 PASS + CR-129 intake docs updated)
+**Pod URL**: `https://7e43cf7b-79b7-4da1-968a-5217e5cb954f.preview.emergentagent.com`
+**Branch**: `main` @ `36717d2`
 **DB**: Remote MongoDB `52.66.232.149:27017/mygenie`
 
 ### What happened this session
-1. **Full environment setup + re-pull from remote** (`f4f45d4`): 4 new commits merged — `test_synthetic_tenant_qa.py` restored, `test_cr129_invoice_regression.py` added, `conftest.py` added. Test suites: 24 → 27.
-2. **CR-118 QA** (READ-ONLY): provision 9/9 PASS · CR-128 regression 10/10 PASS · login BLOCKED (`preprod.mygenie.online` HTTP timeout). Status: `cr118_qa_partial_login_blocked_infra`.
-3. **CR-129 intake clarifications locked** (INTAKE READ-ONLY):
-   - AC-3: partial update / preserve-on-blank → MongoDB `$set` non-empty fields only ✅
-   - Storage: CRM keeps read-only MongoDB copy (required for invoices/campaigns/schedulers) ✅
-   - POS can overwrite any field ✅
-   - ₹ font: WeasyPrint renders correctly, not a blocker ✅
-   - Test creds: owner@ruby.com / Qplazm@10 added to backend/.env ✅
-   - All Phase 1 planning prereqs MET
+1. **Re-pull from remote** (`f4f45d4`): 4 new commits — test suites restored/added (27 total).
+2. **CR-129 intake clarifications locked**: AC-3 (preserve-on-blank), storage confirmed, ₹ font verified, test creds set, build-now decision.
+3. **CR-118 QA PASS** ✅: S0 PASS · test_cr118_provision.py 10/10 · test_synthetic_tenant_qa.py 14/14+1skip · test_cr128 10/10. Status: `cr118_qa_pass_deploy_pending`.
 
 ### Status
-- CR-118: `cr118_qa_partial_login_blocked_infra`
-- CR-128: `cr128_qa_pass_deploy_pending`
-- CR-129: `cr129_intake_closed_planning_pending` — **ready for PLANNING**
+| CR | Status |
+|----|--------|
+| CR-118 | ✅ `cr118_qa_pass_deploy_pending` — ready to deploy |
+| CR-128 | ✅ `cr128_qa_pass_deploy_pending` — ready to deploy |
+| CR-129 | `cr129_intake_closed_planning_pending` — planning ready to start |
+
+### Next steps
+1. **Deploy CR-128 + CR-118 together** (both QA-passed)
+2. Post-deploy: run CR-128 E-9 seed on production DB
+3. Start CR-129 PLANNING
 
 ### Handover docs
-- CR-118 QA: `memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md`
-- CR-129 Planning + Build: `memory/HANDOVER_2026-12-06_CR129_PLANNING_BUILD.md`
-- Regression Audit: `memory/HANDOVER_2026-12-06_SESSION_REGRESSION_AUDIT.md`
+- `memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md`
+- `memory/HANDOVER_2026-12-06_CR129_PLANNING_BUILD.md`
+- `memory/HANDOVER_2026-12-06_SESSION_REGRESSION_AUDIT.md`
 
 ### Next-agent message (copy-paste)
 READ: `CR_STATUS_DASHBOARD.md` → `CR_069_TEMPLATE_BUTTON_MAPPING_INTAKE.md` → `INV_012_TEMPLATE_BUTTON_MAPPING_INVESTIGATION.md`
