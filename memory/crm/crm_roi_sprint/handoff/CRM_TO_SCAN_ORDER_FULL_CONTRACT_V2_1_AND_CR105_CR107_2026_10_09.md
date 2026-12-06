@@ -11,7 +11,7 @@ This is the complete picture of the CRM `/scan/*` API as it stands today. All pr
 
 This is the refreshed contract we owe you from §6 step 5 of the rollout sequence. Full list of every live `/scan/*` route today:
 
-**Base URL:** `https://build-preview-388--1qgsu7o9.preview.emergentagent.com/api`
+**Base URL:** `https://crm-preprod-9--7uswadfd.preview.emergentagent.com/api`
 **Full OpenAPI:** `GET /api/openapi.json` (186 paths total — filter to `/api/scan/`)
 
 ### Complete `/scan/*` route table (19 routes)
@@ -125,7 +125,7 @@ Content-Type: application/json
 **No rate limit** — token-gated, read-only.
 
 ```bash
-BASE=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+BASE=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 curl -s -X POST $BASE/api/scan/max-redeemable \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer <token>" \
@@ -201,7 +201,7 @@ Content-Type: application/json
 **Rate limit:** 10 calls/min per IP. Returns `429` + `Retry-After`.
 
 ```bash
-BASE=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+BASE=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 curl -s -X POST $BASE/api/scan/coupons/validate \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer <token>" \

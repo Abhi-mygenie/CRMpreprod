@@ -8,7 +8,7 @@
 `routers/scan.py` — 3 edits: (E1) import `list_available_coupons`; (E2) `order_total: Optional[float]=None` param; (E3) engine path when `order_total` present → `my_usage_count` aggregation + `recommended_code`/`recommended_discount`, legacy path otherwise. Code markers `# CR-122` present at all 3 locations (`scan.py:23, 472, 501-541`). `core/coupon.py` untouched (engine used as-is). Implementation includes a refinement beyond plan: recommendation also requires `time_window.within_window_now` (line 533) — correct, prevents recommending an outside-hours coupon.
 
 ## 2. Test environment
-Preview backend `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`. Tenant r689 (`pos_0001_restaurant_689`). Diner token via `skip-otp` phone `9830291686`. Live r689 coupon set (STO-GENERIC-10 min0 pct10, STO-GENERIC-MIN min300 flat50, STO-STANDARD/STO-ONCE requires_customer=true, SEED_V3B_*/V3C_* BXGY, SEED_V3A_* time-window).
+Preview backend `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`. Tenant r689 (`pos_0001_restaurant_689`). Diner token via `skip-otp` phone `9830291686`. Live r689 coupon set (STO-GENERIC-10 min0 pct10, STO-GENERIC-MIN min300 flat50, STO-STANDARD/STO-ONCE requires_customer=true, SEED_V3B_*/V3C_* BXGY, SEED_V3A_* time-window).
 
 ## 3. Verification matrix — V1–V11 (+ cross-check)
 

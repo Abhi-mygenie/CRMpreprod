@@ -2,7 +2,7 @@
 
 **Date**: 2026-08-06
 **Branch**: main (Abhi-mygenie/CRMpreprod)
-**Pod URL**: https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+**Pod URL**: https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 **DB**: Remote MongoDB 52.66.232.149:27017/mygenie (live preprod data)
 **Role this session**: Investigation / Validation Agent
 

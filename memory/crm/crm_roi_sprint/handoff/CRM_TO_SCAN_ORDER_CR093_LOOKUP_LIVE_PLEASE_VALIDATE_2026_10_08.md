@@ -2,7 +2,7 @@
 **Owner sends; agents never send.**
 
 ## What's new
-`POST https://build-preview-388--1qgsu7o9.preview.emergentagent.com/api/scan/auth/lookup` — read-only "do you know this diner?" check. **Never creates a customer, never returns a token.** Use it before `skip-otp` to greet a known diner or show "new here?".
+`POST https://crm-preprod-9--7uswadfd.preview.emergentagent.com/api/scan/auth/lookup` — read-only "do you know this diner?" check. **Never creates a customer, never returns a token.** Use it before `skip-otp` to greet a known diner or show "new here?".
 
 ## Contract
 ```http
@@ -30,7 +30,7 @@ Content-Type: application/json
 
 ## Try it
 ```bash
-BASE=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+BASE=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 curl -s -X POST $BASE/api/scan/auth/lookup -H 'Content-Type: application/json' -d '{"phone":"7505242126","restaurant_id":"689"}'      # Found, Abhishek Jain
 curl -s -X POST $BASE/api/scan/auth/lookup -H 'Content-Type: application/json' -d '{"phone":"9000000999","restaurant_id":"689"}'      # Not found
 curl -s -X POST $BASE/api/scan/auth/lookup -H 'Content-Type: application/json' -d '{"phone":"abc","restaurant_id":"689"}'             # 400

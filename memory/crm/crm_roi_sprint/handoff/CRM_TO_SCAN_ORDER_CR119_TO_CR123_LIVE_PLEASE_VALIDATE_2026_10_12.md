@@ -1,7 +1,7 @@
 # CRM → Scan & Order (Customer App) — CR-119 / CR-120 / CR-121 / CR-122 / CR-123 live on preprod, please validate
 **Date:** 2026-10-12
 **Owner sends; agents never send.**
-**Base URL (preprod preview):** `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
+**Base URL (preprod preview):** `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`
 All routes under `/api`. Test restaurant: **r689** (Kunafa Mahal, preprod). Test coupons already seeded (see §6).
 
 This closes out both of your briefs (INV-023 name/phone; INV-024 anonymous coupons) **and** the three coupon-list UX issues from `OUTBOUND_TO_CRM_COUPON_LIST_UX_THREE_ISSUES_2026-10-12.md`.

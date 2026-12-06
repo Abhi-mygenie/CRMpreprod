@@ -1,7 +1,7 @@
 # CRM → Scan & Order (Customer App) — CR-094 + CR-096 live, please validate
 **Date:** 2026-10-09
 **Owner sends; agents never send.**
-**Base URL (preview):** `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
+**Base URL (preview):** `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`
 All routes are under `/api`. These are the two items you were waiting on from our last exchange.
 
 ---
@@ -71,7 +71,7 @@ Origin sets `Cache-Control: public, max-age=60`. (Preview edge currently rewrite
 
 ### Try it
 ```bash
-BASE=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+BASE=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 
 # 200 — 33 keys, per-tier redemption
 curl -s "$BASE/api/scan/loyalty-rules/689" | python3 -m json.tool
@@ -159,7 +159,7 @@ curl -s "$BASE/api/scan/loyalty-rules/689" -H "Authorization: Bearer junk"
 
 ### Try it
 ```bash
-BASE=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+BASE=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 
 # Case E — anonymous, no phone → 200 linked:false
 curl -s -X POST $BASE/api/scan/feedback \

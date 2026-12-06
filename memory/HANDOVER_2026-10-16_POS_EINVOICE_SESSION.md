@@ -62,7 +62,7 @@ Report: `crm/crm_roi_sprint/qa/CR_2026_10_14_002_QA_REPORT.md`.
 - **Code changed:** `backend/routers/pos.py` (R1/R3/R6 + `_invoice_urls` helper), `backend/server.py` (invoices index), `backend/requirements.txt` (weasyprint==70.0).
 - **NOT changed (deliberately):** `services/invoice_generator.py`, `routers/invoices.py` (B2 lives here, unfixed), `models/schemas.py`, loyalty/coupon/whatsapp, frontend.
 - **Docs this session:** intake `discovery/CR_2026_10_14_002_*`, `discovery/CR_2026_10_14_003_*`; planning `planning/CR_2026_10_14_002_IMPACT_ANALYSIS.md`, `..._IMPLEMENTATION_PLAN.md`; QA `qa/CR_2026_10_14_002_QA_HANDOVER.md`, `qa/CR_2026_10_14_002_QA_REPORT.md`; investigation `investigations/INV_2026_10_14_001_POS_ORDER_RESPONSE_EINVOICE.md`. All decisions in `DECISIONS_LOG.md`; status in `CR_STATUS_DASHBOARD.md`.
-- **Test env:** preview `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`, tenant r689 (`pos_0001_restaurant_689`), POS X-API-Key from `users` collection. S3 bucket `mygenie-prod` (ap-south-1). Owner credentials & pytest env notes in `memory/test_credentials.md`.
+- **Test env:** preview `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`, tenant r689 (`pos_0001_restaurant_689`), POS X-API-Key from `users` collection. S3 bucket `mygenie-prod` (ap-south-1). Owner credentials & pytest env notes in `memory/test_credentials.md`.
 - **Response shape POS gets** (both order response `data.einvoice` and R3): `{ available, token, invoice_number, html_url, pdf_url }`.
 
 ---

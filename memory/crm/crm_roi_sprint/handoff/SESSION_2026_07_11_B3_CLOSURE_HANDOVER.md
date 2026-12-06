@@ -1,6 +1,6 @@
 # Session Handover — 2026-07-11 — Env Go-Live · BUG-010 · CR-036 Batch B.3 (Session close)
 
-> **Pod**: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
+> **Pod**: `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`
 > **Branch source**: `main` (`Abhi-mygenie/CRMpreprod`)
 > **DB**: Remote LIVE preprod MongoDB `52.66.232.149:27017/mygenie`
 > **Test tenant**: `owner@jehsnest.com / Qplazm@10` (Jeh's Nest, `user_id=pos_0001_restaurant_635`) — see `/app/memory/test_credentials.md`

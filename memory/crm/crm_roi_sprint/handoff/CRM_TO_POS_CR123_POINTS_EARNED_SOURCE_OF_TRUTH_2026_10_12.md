@@ -2,7 +2,7 @@
 **Date:** 2026-10-12
 **Owner sends; agents never send.**
 **Re:** POS bill screen shows a different "points earned" than CRM credits (52 vs 54 · 22 vs 19) · earn-base rule now fixed on CRM · asks **P-18, P-19, P-20**
-**Base URL (preprod preview):** `https://build-preview-388--1qgsu7o9.preview.emergentagent.com` · all routes under `/api`
+**Base URL (preprod preview):** `https://crm-preprod-9--7uswadfd.preview.emergentagent.com` · all routes under `/api`
 
 ---
 

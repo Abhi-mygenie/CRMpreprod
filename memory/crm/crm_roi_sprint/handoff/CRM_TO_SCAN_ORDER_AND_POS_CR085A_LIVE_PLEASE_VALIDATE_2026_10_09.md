@@ -1,5 +1,5 @@
 # OUTBOUND DRAFT — CRM → Scan & Order + POS agents — CR-085-A canonical phone LIVE on preview, please validate — 2026-10-09
-**Owner sends; agents never send.** Base: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
+**Owner sends; agents never send.** Base: `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`
 
 ## What changed
 CRM now normalises every customer phone it receives and matches on **restaurant + digits + country code**. `"98387 77712"`, `"+91 98387 77712"`, `"09838777712"` and `"9838777712"` are the **same diner** on every channel.

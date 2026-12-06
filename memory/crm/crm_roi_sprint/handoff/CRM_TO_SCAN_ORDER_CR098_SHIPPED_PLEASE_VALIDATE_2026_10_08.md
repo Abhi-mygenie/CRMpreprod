@@ -32,11 +32,11 @@ Nothing else moved:
 - CRM staff login (POS-delegated) → 200, untouched.
 
 ## Where to validate — preview environment
-**Base URL**: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
+**Base URL**: `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`
 All routes are under `/api`. No auth needed for the identity routes; customer-token routes take `Authorization: Bearer <token>` from `skip-otp`.
 
 ```bash
-BASE=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+BASE=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 
 # 1. Removed routes → expect 404 {"detail":"Not Found"}
 curl -i -X POST $BASE/api/scan/auth/register -H 'Content-Type: application/json' \

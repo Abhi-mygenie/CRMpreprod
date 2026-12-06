@@ -302,7 +302,7 @@ No blocker. Proceed with defaults unless owner overrides.
 
 ## 8. QA Plan (post-implementation)
 
-15 manual checks against `https://build-preview-388--1qgsu7o9.preview.emergentagent.com/coupons` using the existing R689 JWT.
+15 manual checks against `https://crm-preprod-9--7uswadfd.preview.emergentagent.com/coupons` using the existing R689 JWT.
 
 **Backend already at 49/49 V3-B QA** — these are **UI-only** smoke tests; no need to re-prove backend semantics.
 

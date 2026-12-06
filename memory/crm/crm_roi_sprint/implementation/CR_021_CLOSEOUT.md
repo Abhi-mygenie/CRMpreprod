@@ -82,7 +82,7 @@ Zero legacy assertion edits needed — distribute-first is fully back-compat for
 
 ## 7. Production deployment readiness
 
-✅ All code in place on preview pod `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`.
+✅ All code in place on preview pod `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`.
 ✅ Backend hot-reload + manual restart applied (because schema change).
 ✅ Frontend hot-reload picked up changes automatically.
 ✅ No DB migration required (existing coupons untouched).

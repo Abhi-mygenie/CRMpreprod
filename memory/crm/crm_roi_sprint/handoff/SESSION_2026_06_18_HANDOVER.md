@@ -1,7 +1,7 @@
 # Session 6 Handover — 2026-06-18
 
 ## Pod URL
-`https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
+`https://crm-preprod-9--7uswadfd.preview.emergentagent.com`
 
 ## What Was Done
 

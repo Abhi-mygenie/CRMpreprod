@@ -175,7 +175,7 @@ Edit A: routers/whatsapp.py
 ## Self-test
 
 ```bash
-API_URL=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+API_URL=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 
 TOKEN=$(curl -s -X POST "$API_URL/api/auth/login" \
   -H "Content-Type: application/json" \

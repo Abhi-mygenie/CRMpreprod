@@ -458,7 +458,7 @@ tail -5 /var/log/supervisor/backend.err.log
 ## Full Verification Matrix (11 checks)
 
 ```bash
-API_URL="https://build-preview-388--1qgsu7o9.preview.emergentagent.com"
+API_URL="https://crm-preprod-9--7uswadfd.preview.emergentagent.com"
 KEY="dp_live_HdEvMSha7Y67iSBMtN5nskuYzFc4HGe7zQgpWGBvxEY"
 CUST_ID="1779d4fc-7161-4407-ac8c-cce30beb3e53"
 

@@ -90,11 +90,11 @@ Nothing else moved:
 - CRM staff login (POS-delegated) → 200, untouched.
 
 ## Where to validate — preview environment
-**Base URL**: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
+**Base URL**: `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`
 All routes are under `/api`. No auth needed for the identity routes; customer-token routes take `Authorization: Bearer <token>` from `skip-otp`.
 
 ```bash
-BASE=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+BASE=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 
 # 1. Removed routes → expect 404 {"detail":"Not Found"}
 curl -i -X POST $BASE/api/scan/auth/register -H 'Content-Type: application/json' \
@@ -136,7 +136,7 @@ Note: `skip-otp` creates the customer if the phone is unknown to that restaurant
 **Owner sends; agents never send.**
 
 ## What's new
-`POST https://build-preview-388--1qgsu7o9.preview.emergentagent.com/api/scan/auth/lookup` — read-only "do you know this diner?" check. **Never creates a customer, never returns a token.** Use it before `skip-otp` to greet a known diner or show "new here?".
+`POST https://crm-preprod-9--7uswadfd.preview.emergentagent.com/api/scan/auth/lookup` — read-only "do you know this diner?" check. **Never creates a customer, never returns a token.** Use it before `skip-otp` to greet a known diner or show "new here?".
 
 ## Contract
 ```http
@@ -164,7 +164,7 @@ Content-Type: application/json
 
 ## Try it
 ```bash
-BASE=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+BASE=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 curl -s -X POST $BASE/api/scan/auth/lookup -H 'Content-Type: application/json' -d '{"phone":"7505242126","restaurant_id":"689"}'      # Found, Abhishek Jain
 curl -s -X POST $BASE/api/scan/auth/lookup -H 'Content-Type: application/json' -d '{"phone":"9000000999","restaurant_id":"689"}'      # Not found
 curl -s -X POST $BASE/api/scan/auth/lookup -H 'Content-Type: application/json' -d '{"phone":"abc","restaurant_id":"689"}'             # 400
@@ -186,7 +186,7 @@ Our Closure gate for CR-093 waits for your confirmation.
 **Owner sends; agents never send.**
 
 ## What changed
-`POST https://build-preview-388--1qgsu7o9.preview.emergentagent.com/api/scan/auth/skip-otp` now has a speed limit. **Request, response and behaviour on success are unchanged** (find-or-create, 24 h token). One new outcome:
+`POST https://crm-preprod-9--7uswadfd.preview.emergentagent.com/api/scan/auth/skip-otp` now has a speed limit. **Request, response and behaviour on success are unchanged** (find-or-create, 24 h token). One new outcome:
 
 | Response | When |
 |---|---|
@@ -204,14 +204,14 @@ Limits are **separate** from `lookup`'s — your normal `lookup → skip-otp` se
 4. Reply with evidence so we can close CR-089. Also still pending from you: evidence for CR-098 (register/login → 404) and CR-093 (`lookup` live).
 
 ```bash
-BASE=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+BASE=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 for i in 1 2 3 4 5 6; do curl -s -o /dev/null -w '%{http_code}\n' -X POST $BASE/api/scan/auth/skip-otp -H 'Content-Type: application/json' -d '{"phone":"<an existing phone>","restaurant_id":"689"}'; done   # 200 ×5 then 429
 ```
 
 
 ---
 ## §5 — CR-085-A: canonical phone on skip-otp + lookup (shipped 2026-10-09) — PLEASE VALIDATE
-**Owner sends; agents never send.** Base: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
+**Owner sends; agents never send.** Base: `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`
 
 ## What changed
 CRM now normalises every customer phone it receives and matches on **restaurant + digits + country code**. `"98387 77712"`, `"+91 98387 77712"`, `"09838777712"` and `"9838777712"` are the **same diner** on every channel.

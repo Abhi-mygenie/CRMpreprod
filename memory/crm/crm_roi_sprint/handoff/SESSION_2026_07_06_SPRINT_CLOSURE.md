@@ -4,7 +4,7 @@
 > **Role**: CLOSURE (per `MYGENIE_CRM_AGENT_SYSTEM_PROMPT_ALPHA_v0_1.md`)
 > **Owner directive**: Option A for CR-033/034/037 (QA now) · Option B (close-with-exception) for CR-026/029 (cosmetic/navigation)
 > **DB**: Preprod live — `mongodb://mygenie_admin:****@52.66.232.149:27017/mygenie` · 29 collections · 5,971 customers · 24 campaigns · 28 users
-> **Preview URL**: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`
+> **Preview URL**: `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`
 > **Test report**: `/app/test_reports/iteration_5.json`
 > **Test file**: `/app/backend/tests/test_cr033_034_037_sprint_closure.py`
 

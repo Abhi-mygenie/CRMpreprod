@@ -42,9 +42,9 @@ META_GRAPH_API_URL=https://graph.facebook.com/v21.0
 JWT_SECRET=dinepoints-secret-key-2024
 
 # --- External URLs ---
-FRONTEND_URL=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
-CRM_EXTERNAL_URL=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
-REACT_APP_BACKEND_URL=https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+FRONTEND_URL=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
+CRM_EXTERNAL_URL=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
+REACT_APP_BACKEND_URL=https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 
 # --- Campaign Scheduler ---
 CAMPAIGN_SCHEDULER_ENABLED=false
@@ -92,7 +92,7 @@ POS_REQUEST_LOGGING_SAMPLE_RATE=1.0
 | 4 | `MYGENIE_API_URL` | 49 | `os.getenv("MYGENIE_API_URL", "https://preprod.mygenie.online")` | `os.environ['MYGENIE_API_URL']` |
 | 4 | `MYGENIE_API_URL` | 530 | `os.getenv("MYGENIE_API_URL", "https://preprod.mygenie.online")` | `os.environ['MYGENIE_API_URL']` |
 | 4 | `MYGENIE_API_URL` | 1098 | `os.getenv("MYGENIE_API_URL", "https://preprod.mygenie.online")` | `os.environ['MYGENIE_API_URL']` |
-| 14 | `FRONTEND_URL` | 1164 | `os.environ.get('FRONTEND_URL', 'https://build-preview-388--1qgsu7o9.preview.emergentagent.com')` | `os.environ['FRONTEND_URL']` |
+| 14 | `FRONTEND_URL` | 1164 | `os.environ.get('FRONTEND_URL', 'https://crm-preprod-9--7uswadfd.preview.emergentagent.com')` | `os.environ['FRONTEND_URL']` |
 
 ---
 

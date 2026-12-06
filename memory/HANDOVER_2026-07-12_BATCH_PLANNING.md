@@ -1,7 +1,7 @@
 # Handover — 2026-07-12 — Batch Intake + Planning session (CLOSED)
 
 ## Session outcome (this pod, fresh bootstrap)
-1. Repo `Abhi-mygenie/CRMpreprod` (main) pulled into `/app`; deps installed; services UP. `backend/.env` has `__PLACEHOLDER_*` for secrets — **owner has NOT yet supplied real env values on this pod** (login via MyGenie SSO will fail until then). Preview: `https://build-preview-388--1qgsu7o9.preview.emergentagent.com`.
+1. Repo `Abhi-mygenie/CRMpreprod` (main) pulled into `/app`; deps installed; services UP. `backend/.env` has `__PLACEHOLDER_*` for secrets — **owner has NOT yet supplied real env values on this pod** (login via MyGenie SSO will fail until then). Preview: `https://crm-preprod-9--7uswadfd.preview.emergentagent.com`.
 2. **INTAKE** (5 owner items): CR-060, CR-061, CR-062, BUG-011, BUG-012 registered. Doc: `discovery/SESSION_2026_07_12_BATCH_INTAKE.md`.
 3. **PLANNING — Impact Analysis**: `planning/BATCH_2026_07_12_IMPACT.md`. Both bug root causes CONFIRMED in code (BUG-011: run counters never updated anywhere; BUG-012: mount double-fetch race).
 4. **Mockups approved**: `planning/BATCH_2026_07_12_MOCKUPS.html` (also served at `/mockups_2026_07_12.html` in frontend/public). CR-060 incl. CSV download button; CR-062 toolbar.

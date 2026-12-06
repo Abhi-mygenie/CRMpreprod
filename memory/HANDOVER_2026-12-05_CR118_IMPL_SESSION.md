@@ -100,7 +100,7 @@ CRM → 200 { user_id, api_key, created: true/false }
    - POS brief: `memory/crm/crm_roi_sprint/handoff/CRM_TO_POS_BRIEF_CR118_CR129_2026_12_05.md`
    - Endpoint: `POST /api/pos/restaurants/provision`
    - Secret: share the `POS_PROVISION_SECRET` value with POS team (they put it in `X-POS-Provision-Secret` header)
-   - Preview URL for testing: `https://72b791c9-6505-4da1-bf94-947e16d9f9c8.preview.emergentagent.com/api/pos/restaurants/provision`
+   - Preview URL for testing: `https://crm-preprod-9--7uswadfd.preview.emergentagent.com/api/pos/restaurants/provision`
 
 3. **Create E-8 one-time-fill script** when POS shares their restaurant list (CSV). Each run needs owner approval (DB write).
 

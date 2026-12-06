@@ -3,7 +3,7 @@
 > **Document**: CR_033_CR_034_SMOKE_TEST_GUIDE.md
 > **Created**: 2026-07-01
 > **For**: Owner / QA acceptance testing
-> **App URL**: https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+> **App URL**: https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 > **Test credentials**: owner@cafe103.com / Qplazm@10
 
 ---
@@ -19,7 +19,7 @@
 
 ## How to start
 
-1. Open https://build-preview-388--1qgsu7o9.preview.emergentagent.com
+1. Open https://crm-preprod-9--7uswadfd.preview.emergentagent.com
 2. Login with **owner@cafe103.com** / **Qplazm@10**
 3. Run each test below. Mark ✅ Pass or ❌ Fail.
 
