@@ -102,20 +102,44 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Deploy MyGenie CRM (CRMpreprod repo) - set up environment with real credentials, validate backend health and API endpoints"
+user_problem_statement: "QA role for CR-118 (Zero-Touch Restaurant Provisioning) — run pytest test_cr118_provision.py + S0 regression. Report only, do not modify code."
 
 backend:
-  - task: "Backend health check endpoint"
+  - task: "CR-118 provision endpoint — V1/V2/V3/V4/V5/V8 (auth guard, provision, idempotency, defaults, POS auth)"
     implemented: true
-    working: true
-    file: "server.py"
+    working: "NA"
+    file: "routers/pos_provision.py, core/provisioning.py"
     stuck_count: 0
     priority: "high"
     needs_retesting: true
     status_history:
-        - working: true
+        - working: "NA"
           agent: "main"
-          comment: "Backend .env populated with real credentials from frontend .env. Backend starts cleanly, MongoDB connected, health endpoint returns healthy, scheduler running."
+          comment: "CR-118 QA role initiated. pytest test_cr118_provision.py has 10 tests covering V1-V5, V8, V13. POS_PROVISION_SECRET added to backend/.env for pytest. Test credentials: owner@ruby.com/Qplazm@10. REPORT ONLY — do not modify code."
+
+  - task: "CR-118 login regression — V10/V13 (existing login still works after email-fallback removal)"
+    implemented: true
+    working: "NA"
+    file: "routers/auth.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "CR-118 E-6 removed email-only login fallback. V13 test in suite uses owner@ruby.com/Qplazm@10 to verify regression. V10 owner approved Ruby as proxy (exists in both POS and CRM). REPORT ONLY — do not modify code."
+
+  - task: "S0 regression — health, login, authenticated endpoint"
+    implemented: true
+    working: "NA"
+    file: "server.py, routers/auth.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "S0 smoke set: GET /api/health, POST /api/auth/login owner@ruby.com, GET /api/customers (authenticated). REPORT ONLY — do not modify code."
 
   - task: "Auth login endpoint"
     implemented: true
@@ -222,17 +246,39 @@ metadata:
 
 test_plan:
   current_focus:
-    - "CR-128 resolve_send_channel function"
-    - "CR-128 trigger_whatsapp_event MyGenie fallback"
-    - "CR-128 GET/PUT /api/whatsapp/api-key toggle"
-    - "CR-128 Settings page invoice toggle"
+    - "CR-118 provision endpoint — V1/V2/V3/V4/V5/V8"
+    - "CR-118 login regression — V10/V13"
+    - "S0 regression — health, login, authenticated endpoint"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
 
 agent_communication:
     - agent: "main"
-      message: "CR-128 E-0 through E-9 implemented. All 10 pytest tests pass. Live send verified. Please test: (1) health check, (2) login with owner@ruby.com/Qplazm@10, (3) GET /api/whatsapp/api-key returns invoice_whatsapp_enabled + invoice_channel, (4) PUT toggle flip, (5) pytest tests/test_cr128_send_channel_resolution.py -n 0. Test credentials in /app/memory/test_credentials.md."
+      message: |
+        QA ROLE — CR-118. READ-ONLY. REPORT ONLY. DO NOT MODIFY CODE.
+
+        Run the following in order:
+
+        1. S0 SMOKE:
+           - GET /api/health → expect 200 {"status":"healthy"}
+           - POST /api/auth/login {"email":"owner@ruby.com","password":"Qplazm@10"} → expect 200 + access_token
+           - GET /api/customers (Bearer token) → expect 200
+           - Screenshot frontend login page renders without JS console errors
+
+        2. PYTEST SUITE (run from /app/backend):
+           cd /app/backend && source /dev/shm/emergent/app.env 2>/dev/null; pytest tests/test_cr118_provision.py -v -n 0 2>&1
+
+        3. VERIFY INDIVIDUALLY (manual curl if pytest skips any):
+           - V-10: POST /api/auth/login owner@ruby.com/Qplazm@10 → 200 + token (Ruby exists in both POS and CRM)
+           - V-13: same as V-10 (login regression after email-fallback removal)
+
+        4. CLASSIFY any failures as BLOCKER / MAJOR / MINOR / NOTE.
+           DO NOT fix code. Record findings in test_result.md only.
+
+        Test credentials file: /app/memory/test_credentials.md
+        Backend URL: http://localhost:8001/api (internal)
+        POS_PROVISION_SECRET is in /app/backend/.env
 ## Testing agent (backend smoke test, via localhost:8001 per review request)
 # - GET /api/health 200 healthy; GET /api/ 200 DinePoints message; GET /api/openapi.json 200 (187 paths)
 # - POST /api/auth/login bad creds -> 401 "Invalid credentials" (upstream preprod.mygenie.online returned 403); empty body -> 422. No 500s. Backend log clean.
@@ -245,3 +291,14 @@ agent_communication:
 # - pytest tests/test_cr128_send_channel_resolution.py -n 0 -> 10 passed
 # - MyGenie AuthKey env value (16 chars) not present in GET /api/whatsapp/api-key response (0 matches)
 # - Tasks verified working: CR-128 resolve_send_channel, GET/PUT api-key toggle (needs_retesting -> false). Frontend not tested.
+
+## Testing agent — CR-118 QA (report only, no code modified)
+# S0: GET /api/health 200 healthy. POST /api/auth/login owner@ruby.com -> 504 {"detail":"MyGenie API timeout"} (x3, ~10s). GET /api/customers w/o token -> 403 (could not get token).
+#   RCA: backend login calls https://preprod.mygenie.online (MYGENIE_API_URL); from this container the host is unreachable (curl connect timeout 15-20s, 0 bytes). Env/network issue, NOT a code defect in auth.py. (Last run said 'MyGenie API timeout' handler works as designed.)
+# PYTEST test_cr118_provision.py, as-is (-n 0): 10/10 FAIL. Cause: test _base() reads REACT_APP_BACKEND_URL from /app/frontend/.env = https://crm-preprod-9--7uswadfd.preview.emergentagent.com (no /api suffix) -> requests hit /pos/restaurants/provision, /auth/login -> 404 "Cannot POST" (and JSONDecodeError). [MINOR/test-harness: BASE lacks /api]. SECRET was loaded (not skipped).
+# PYTEST rerun with env override REACT_APP_BACKEND_URL=http://localhost:8001/api: 9 PASSED, 1 FAILED.
+#   PASS: v3_no_secret_401, v3_wrong_secret_401, v4_missing_fields_422, v4_bad_email_422, v4_empty_rid_422, v1_provision_new, v2_idempotent, v5_defaults_pos_id_pos_name, v8_provision_then_pos_auth. No skips.
+#   FAIL: test_v13_existing_login_still_works -> AssertionError: Login failed: 504 {"detail":"MyGenie API timeout"} (upstream preprod.mygenie.online unreachable, see above). BLOCKED/unverified, not a confirmed code bug.
+# CR-128 regression (source .env): 10/10 PASSED.
+# NOTE: provisioning tests leave 2 docs in `users` collection for restaurant_id 99901/99902 (no cleanup in test). Left untouched (read-only mode).
+# Classification: MAJOR (env) - login (V-10/V-13, S0 step 2/3) cannot be verified because POS upstream is unreachable; MINOR - pytest BASE missing /api when frontend/.env used; NOTE - leftover TEST users 99901/99902.
