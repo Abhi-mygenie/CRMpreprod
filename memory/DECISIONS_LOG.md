@@ -2322,3 +2322,9 @@ S0 PASS (health + login + /api/customers). test_cr118_provision.py 10/10. test_s
 Implementation: `if value is None or value == "": skip`. Use `if value is not None and value != "":` guard.
 **Source**: Owner: "No retain previous" (in response to question about null semantics).
 **Locks**: AC-3 fully closed. E-1 implementation: skip None and "". No clear path needed in Phase 1.
+
+
+### 2026-12-06 [CR-129] §planning-validation — IA reviewed, gaps open
+**Decision**: Uploaded `planning/CR_129_IMPACT_ANALYSIS.md` validated against code + UAT DB (read-only). Verdict: not ready for approval — 4 BLOCKER (plaintext password G-1 redacted; D-7/D-8 unlogged and D-8 contradicts intake links ruling; lookup must be `(pos_id, restaurant_id)`; POS changing `pos_id` breaks identity), 8 MAJOR (view-only release timing, ₹ not reached for existing `Rs.` tenants, date_format list mismatch, type/normalisation, export allowlist + bulk, logging/audit + secret header not masked, logo handling, smart-default semantics), 6 MINOR. Implementation Plan doc still missing.
+**Inconsistency D-xx (A2)**: test owner password plaintext in ~70 older memory docs + this log; redacted only in 3 CR-129 docs. Owner to approve sweep.
+**Locks**: Status `cr129_ia_validated_gaps_open`. D-7/D-8 NOT treated as locked until owner confirms. Code edits: NONE. Mongo writes: NONE. Report: `planning/CR_129_IA_VALIDATION.md`.

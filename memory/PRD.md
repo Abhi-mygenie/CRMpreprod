@@ -51,3 +51,7 @@
 When deploying to production:
 - Set MONGO_URL to remote MongoDB connection string via Secrets tab
 - DB_NAME stays: mygenie
+
+
+## 2026-12-06 — CR-129 IA validated (PLANNING, read-only)
+- Status `cr129_ia_validated_gaps_open`; report `crm/crm_roi_sprint/planning/CR_129_IA_VALIDATION.md` (4 BLOCKER / 8 MAJOR / 6 MINOR, 6 owner Qs). Next: owner answers → IA v2 + Implementation Plan → approval.

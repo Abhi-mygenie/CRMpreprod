@@ -97,7 +97,7 @@ WeasyPrint renders `₹` correctly. Tested 2026-12-06. AC-7 closed. No font work
 E-0 prerequisite fulfilled. CRITICAL hotspot regression net now exists.
 
 ### Test credentials ✅ LOCKED
-`CRM_TEST_OWNER_EMAIL=owner@ruby.com` / `CRM_TEST_OWNER_PASSWORD=Qplazm@10` (Ruby, r672).
+`CRM_TEST_OWNER_EMAIL=owner@ruby.com` / `CRM_TEST_OWNER_PASSWORD=***` (Ruby, r672).
 
 ### Updated prereqs for Planning
 ~~E-0 regression suites~~ ✅ Done · ~~₹ font check~~ ✅ Done · AC-3 ✅ Locked

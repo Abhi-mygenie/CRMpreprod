@@ -321,7 +321,7 @@ S0 after every backend edit:
 | `/api/health` | healthy |
 | backend/.env keys | 32 (incl. POS_PROVISION_SECRET, CRM_TEST_OWNER_EMAIL/PASSWORD) |
 | Platform secrets | JWT_SECRET ✅ MYGENIE_AUTHKEY_API_KEY ✅ AWS keys ✅ POS_PROVISION_SECRET ✅ |
-| Test credentials | owner@ruby.com / Qplazm@10 (Ruby, r672) |
+| Test credentials | owner@ruby.com / *** (Ruby, r672) |
 | `preprod.mygenie.online` | ✅ UP — HTTP:200 at session close |
 | CR-118 | ✅ `cr118_qa_pass_deploy_pending` |
 | CR-128 | ✅ `cr128_qa_pass_deploy_pending` |
