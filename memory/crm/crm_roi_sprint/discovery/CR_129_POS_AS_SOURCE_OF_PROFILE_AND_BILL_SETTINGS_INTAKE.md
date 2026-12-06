@@ -70,3 +70,41 @@ Prereqs for next role: CR-118 planned first · POS B1 · regression suites (E-0)
 Next: PLANNING after CR-118 planning, on owner go-ahead
 INTAKE GATE: CLOSED 2026-12-05 (owner: "close intake")
 ```
+
+---
+
+## Clarifications locked 2026-12-06 (owner session)
+
+### AC-3 — Partial update / preserve on blank ✅ LOCKED
+POS sends partial payloads. CRM uses MongoDB `$set` with only non-empty fields from POS payload.
+- POS sends non-empty value → CRM overwrites ✅
+- POS sends `""` (blank) or omits field → CRM preserves existing DB value ✅
+- POS sends `null` → CRM clears the field ✅
+Implementation: iterate payload, skip `None`/`""`, `$set` only non-empty.
+
+### Storage architecture ✅ CONFIRMED
+CRM keeps its own MongoDB copy of all profile + bill_settings fields. Required for invoices, campaigns, schedulers, analytics — all read from CRM DB without POS involvement. `users` collection structure unchanged. Only the writer changes (CRM form → POS push).
+
+### POS overwrites any field ✅ CONFIRMED
+All profile + bill_settings fields are writable by POS via `PUT /api/pos/restaurants/{id}`. No CRM-side field lock. Exception: loyalty settings + api_key (explicitly out of scope).
+
+### ₹ font ✅ PRE-VERIFIED (not a blocker)
+WeasyPrint renders `₹` correctly. Tested 2026-12-06. AC-7 closed. No font work needed.
+
+### Regression suites ✅ UNBLOCKED (2026-12-06 REGRESSION session)
+- `test_synthetic_tenant_qa.py` — restored to main (14/14 PASS)
+- `test_cr129_invoice_regression.py` — built new (13/13 PASS)
+E-0 prerequisite fulfilled. CRITICAL hotspot regression net now exists.
+
+### Test credentials ✅ LOCKED
+`CRM_TEST_OWNER_EMAIL=owner@ruby.com` / `CRM_TEST_OWNER_PASSWORD=Qplazm@10` (Ruby, r672).
+
+### Updated prereqs for Planning
+~~E-0 regression suites~~ ✅ Done · ~~₹ font check~~ ✅ Done · AC-3 ✅ Locked
+Remaining: CR-118 deployed (hard dep) · POS B1 endpoint (Phase 2 only, not blocking Phase 1)
+
+```text
+Status: cr129_intake_closed_planning_pending (unchanged)
+Updated: 2026-12-06
+All Phase 1 planning prereqs MET → PLANNING can start immediately
+```

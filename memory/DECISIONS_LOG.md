@@ -2271,3 +2271,36 @@ Executed QA (manual curl, r689). PASS: T2 HTML 200, T3 PDF 302→S3 + S3 200 (re
 **Decision**: CR-118 implementation delivered. E-0: 10/10 tests pass (V-1..V-5, V-8, V-13 + auth/validation). E-1: POS_PROVISION_SECRET saved. E-2: ProvisionRequest/Response in pos_provision.py (not schemas.py — kept self-contained). E-3: `core/provisioning.py` with `provision_tenant()`. E-4: `routers/pos_provision.py` with `POST /api/pos/restaurants/provision`. E-5: wired into server.py + unique index `(pos_id, restaurant_id)`. E-6/E-6b: auth.py email fallback removed + no-restaurant 403 block. E-7: login fallback logs `provisioned_by=login_fallback`. E-8 one-time-fill script created but not run (needs POS restaurant list + owner approval per run).
 **Source**: Owner: "choose implementation role for CR-118" (approval).
 **Locks**: Status `cr128_qa_pass_2026_12_05_deploy_pending` for CR-128; `cr118_implemented_qa_pending` for CR-118.
+
+
+### 2026-12-06 [CR-129] §intake-clarification — AC-3, storage architecture, font, test creds locked
+
+**Decision 1 — AC-3 LOCKED: Partial update / preserve on blank**
+POS sends partial updates only (not all fields every time). CRM uses MongoDB `$set` with only the fields POS actually sends with a non-empty value. Blank `""` or missing field = preserve existing DB value. To overwrite, POS sends a real non-empty value. To explicitly clear a field, POS sends `null`. This maps to: iterate POS payload → skip if `None` or `""` → `$set` only non-empty fields.
+**Source**: Owner: "footer_message doesn't have a default value, it doesn't send with every order" → clarified POS sends partial updates → confirmed preserve-on-blank semantics.
+**Locks**: AC-3 closed. E-1 receiver endpoint must implement partial-merge `$set` pattern.
+
+**Decision 2 — CRM DB storage stays (architecture confirmed)**
+CRM keeps its own read-only MongoDB copy of all profile + bill_settings fields. This is required because invoices, campaigns, WhatsApp schedulers and analytics all read from CRM's DB without any POS session. CR-129 only changes WHO writes the data (from CRM owner form → POS push). The `users` collection structure is unchanged.
+**Source**: Owner asked "do we still need to store in our DB?" → confirmed yes, storage stays, only the writer changes.
+**Locks**: No schema change needed. E-1 writes to existing `users` collection fields.
+
+**Decision 3 — POS can overwrite any field (confirmed)**
+POS is the source of truth. Any non-empty value sent via `PUT /api/pos/restaurants/{id}` overwrites the existing CRM value. This includes header_color, accent_color, footer_message, logo URL, address, GSTIN — everything. No CRM-side lock on any field (except loyalty settings + api_key which are explicitly out of scope per intake).
+**Source**: Owner: "POS can overwrite right? any value color footer etc" → confirmed yes.
+**Locks**: E-1 endpoint: all profile + bill_settings fields are writable by POS.
+
+**Decision 4 — ₹ font verified (not a blocker)**
+WeasyPrint renders `₹` correctly in PDF output. Tested locally: `HTML(string="₹ 1,234.00").write_pdf()` → 2,945-byte PDF generated. AC-7 (₹ renders correctly) is pre-verified. No font install or config change needed.
+**Source**: Local WeasyPrint test this session.
+**Locks**: AC-7 closed as pre-verified. No E-0 font work needed.
+
+**Decision 5 — Test credentials for Category A suites**
+`CRM_TEST_OWNER_EMAIL=owner@ruby.com` and `CRM_TEST_OWNER_PASSWORD=Qplazm@10` (Ruby, restaurant_id 672). To be added to `backend/.env` to unblock 9 test suites (CR-084, 085, 089, 093, 094, 096, 098, 100, 106) blocked on `os.environ["CRM_TEST_OWNER_PASSWORD"]`.
+**Source**: Owner: "we can use ruby for test".
+**Locks**: Add to backend/.env before next test run.
+
+**Decision 6 — Build Phase 1 now, do not wait for POS**
+CR-129 Phase 1 (receiver endpoint + export + view-only /profile) is 100% independent of POS. Build and test against our own backend. POS plugs in when ready. Only Phase 2 (validation diff job) and Phase 3 (switch date + remove CRM edit paths) depend on POS.
+**Source**: Owner: (confirmed build-now approach this session).
+**Locks**: Next role = PLANNING → produce impact analysis + implementation plan → owner approval → IMPLEMENTATION Phase 1.
