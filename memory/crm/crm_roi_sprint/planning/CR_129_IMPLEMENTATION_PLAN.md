@@ -2,7 +2,7 @@
 
 **CR:** CR-129 · **Role:** PLANNING (READ-ONLY) · **Date:** 2026-12-06 · **Branch:** main @ 98fe83e
 **Inputs:** `CR_129_IMPACT_ANALYSIS_v2.md` (rules R-1…R-13, choices P-1…P-5) · `CR_129_IA_VALIDATION.md` §7–§8
-**Status:** `cr129_planning_plan_owner_approval_pending` · **Code edits:** NONE · **Mongo writes:** NONE
+**Status:** `cr129_phase1_impl_complete_qa_pending` (Phase 1 implemented 2026-12-07) · **Code edits:** NONE · **Mongo writes:** NONE
 **Code marker:** every edit carries `# CR-129:` / `// CR-129:`
 
 > Line refs were checked against live code on 2026-12-06. IMPLEMENTATION must re-check them before each edit (A8 R3).
@@ -21,7 +21,7 @@
 | E-5 | `frontend/src/pages/ProfilePage.jsx` — ₹ | 1 | Phase 1 release |
 | E-6 | `backend/migrations/cr129_fix_currency_symbol.py` NEW | 1 | run right after the Phase 1 deploy (owner OK per run) |
 | E-7 | ProfilePage.jsx — view-only behind flag + `frontend/.env` key | 1 build | flag `false` at Phase 1; flip to `true` on switch date |
-| E-8 | `backend/migrations/cr129_validate_pos_crm_diff.py` NEW | 2 | **BLOCKED** on POS B1 contract |
+| E-8 | `backend/migrations/cr129_validate_pos_crm_diff.py` NEW | 2 | unblocked — POS B1 contract received 2026-12-07 |
 | E-9 | `backend/routers/auth.py` — remove login sync; flip flag | 3a switch date | switch-date release |
 | E-10 | auth.py — remove edit endpoints; ProfilePage cleanup | 3b after clean diff | final release |
 | E-11 | retire E-8 script | 3b | — |

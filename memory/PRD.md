@@ -55,3 +55,6 @@ When deploying to production:
 
 ## 2026-12-06 — CR-129 IA validated (PLANNING, read-only)
 - Status `cr129_ia_validated_gaps_open`; report `crm/crm_roi_sprint/planning/CR_129_IA_VALIDATION.md` (4 BLOCKER / 8 MAJOR / 6 MINOR, 6 owner Qs). Next: owner answers → IA v2 + Implementation Plan → approval.
+
+## 2026-12-07 — CR-129 Phase 1 implemented (IMPLEMENTATION)
+- POS→CRM profile receiver `PUT /api/pos/restaurants/{rid}` + single/bulk export (`routers/pos_profile.py`), invoice ₹ fallback, ProfilePage ₹ + dormant view-only flag, currency-fix ops script, 27-test suite. Regression Gate PASS. Handover: `HANDOVER_2026-12-07_CR129_PHASE1_IMPL.md`.

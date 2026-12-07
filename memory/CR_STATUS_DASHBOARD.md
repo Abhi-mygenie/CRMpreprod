@@ -9,29 +9,28 @@
 
 ## 📌 Latest Session Snapshot
 
-**Session date**: 2026-12-06 (QA — CR-118 PASS + CR-129 intake docs updated)
-**Pod URL**: `https://7e43cf7b-79b7-4da1-968a-5217e5cb954f.preview.emergentagent.com`
-**Branch**: `main` @ `36717d2`
-**DB**: Remote MongoDB `52.66.232.149:27017/mygenie`
+**Session date**: 2026-12-07 (IMPLEMENTATION — CR-129 Phase 1 E-0…E-7 code complete)
+**Branch**: `main` (base `8e084b1`)
 
 ### What happened this session
-1. **Re-pull from remote** (`f4f45d4`): 4 new commits — test suites restored/added (27 total).
-2. **CR-129 intake clarifications locked**: AC-3 (preserve-on-blank), storage confirmed, ₹ font verified, test creds set, build-now decision.
-3. **CR-118 QA PASS** ✅: S0 PASS · test_cr118_provision.py 10/10 · test_synthetic_tenant_qa.py 14/14+1skip · test_cr128 10/10. Status: `cr118_qa_pass_deploy_pending`.
+1. Owner approved CR-129 Phase 1 ("approved -phase 1"). Mode: INVESTIGATION → IMPLEMENTATION.
+2. E-0…E-7 implemented: `routers/pos_profile.py` (PUT + single/bulk export), `server.py` wiring, invoice ₹ fallback, ProfilePage ₹ + view-only flag (`REACT_APP_PROFILE_MANAGED_IN_POS=false`), `migrations/cr129_fix_currency_symbol.py`, `tests/test_cr129_pos_profile.py`.
+3. Regression Gate PASS: cr129_pos_profile 27/27 · cr129_invoice_regression 14+3 skip (pre-existing) · cr118 10/10 · cr128 10/10 · synthetic_tenant_qa 14+1 skip · FE testing agent iteration_4 PASS.
 
 ### Status
 | CR | Status |
 |----|--------|
 | CR-118 | ✅ `cr118_qa_pass_deploy_pending` — ready to deploy |
 | CR-128 | ✅ `cr128_qa_pass_deploy_pending` — ready to deploy |
-| CR-129 | `cr129_planning_plan_owner_approval_pending` — IA v2 + Implementation Plan written 2026-12-06 (`planning/CR_129_IMPACT_ANALYSIS_v2.md`, `planning/CR_129_IMPLEMENTATION_PLAN.md`); awaiting owner "approved" → `crm/crm_roi_sprint/planning/CR_129_IA_VALIDATION.md` |
+| CR-129 | `cr129_phase1_impl_complete_qa_pending` — Phase 1 code + regression PASS; E-6 apply pending (owner OK, after deploy); Phase 2 E-8 next; Phase 3 locked |
 
 ### Next steps
-1. **Deploy CR-128 + CR-118 together** (both QA-passed)
-2. Post-deploy: run CR-128 E-9 seed on production DB
-3. CR-129: owner approves plan (+ P-1…P-5) → IMPLEMENTATION Phase 1 (E-0…E-7) in `planning/CR_129_IA_VALIDATION.md` §6 → IA v2 + Implementation Plan → owner approval
+1. Deploy CR-118 + CR-128 (+ CR-129 Phase 1 once QA'd) — Phase 1 release requires CR-118 live in production
+2. After Phase 1 deploy: E-6 dry-run → owner OK → `--apply` on production
+3. CR-129 Phase 2 (E-8) planning detail using POS B1 export contract
 
 ### Handover docs
+- `memory/HANDOVER_2026-12-07_CR129_PHASE1_IMPL.md` ← **start here for CR-129**
 - `memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md`
 - `memory/HANDOVER_2026-12-06_CR129_PLANNING_BUILD.md`
 - `memory/HANDOVER_2026-12-06_CR129_PLANNING_APPROVAL.md` ← **start here for CR-129 (explain plan + get implementation approval)**

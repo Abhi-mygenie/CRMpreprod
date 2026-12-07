@@ -1,0 +1,28 @@
+{
+  "summary": "CR-129 Phase 1 frontend QA on ProfilePage, REPORT ONLY, using the Ruby account (owner@ruby.com), with REACT_APP_PROFILE_MANAGED_IN_POS=false. Login and /profile work with 0 console errors. Flag-false regression (V-29) passes: there is no pos-managed-banner, neither fieldset has the disabled attribute, the phone/gstin/tagline/footer/vat inputs are editable, all 7 bill-toggle-* switches work (each was flipped and flipped back), and bill-currency, bill-date-format (4 options) and profile-state-select (38 options) all open. save-profile-btn, save-bill-settings-btn and bill-logo-upload-btn are visible and enabled. bill-currency shows ₹ by default and lists only [₹, INR], no 'Rs.'. Save Bill Settings works: tagline set to TEST_CR129_tagline, 'Bill settings saved!' toast shown, the value persisted after reload, then it was set back to '' and saved again, and the restore was verified after reload. Save Profile with no changes is blocked by the existing client-side validation: Ruby's stored data has GSTIN='GSTIN1234' and FSSAI='FSSAI1234', so the page shows the toast 'Fix validation errors' and no API call is made. The validation code is not part of the CR-129 changes, so this is not a regression. The Save Profile success toast could not be checked on Ruby without changing Ruby's GSTIN/FSSAI, which this briefing does not allow.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Save Profile (Ruby)", "issue": "Cannot save as-is because Ruby's existing data is invalid (gstin 'GSTIN1234', fssai_license 'FSSAI1234'). Client validation correctly shows 'Fix validation errors' plus inline errors. This is a data issue, not a code regression. The save-profile success path was NOT verified on Ruby.", "affected_selectors": ["[data-testid=save-profile-btn]", "[data-testid=profile-gstin-error]", "[data-testid=profile-fssai-error]"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: verify the save-profile success toast on a synthetic tenant (99929/99930) with valid GSTIN/FSSAI, or fix Ruby's GSTIN/FSSAI test values if the owner agrees.",
+    "Note on data side effect: before my test, Ruby bill_settings was only {footer_message:'CR129-test-dc0210'}. Saving bill settings from the UI sends the full merged object, so it now holds every default key (invoice_prefix '', header_color #2B2B2B, accent_color #F26B33, show_* true, currency_symbol '₹', date_format 'DD MMM YYYY', tagline '' ...). The rendered values are the same as before, but the stored shape changed. If POS-sync logic tells 'unset' apart from 'default', restore the old shape. Also, footer_message 'CR129-test-dc0210' looks like leftover main-agent test data on Ruby. Restore it if that is the case."
+  ],
+  "critical_code_review_comments": [
+    "ProfilePage.jsx: MANAGED_IN_POS is checked with strict === 'true' at build time. Correct. When false, both fieldsets get disabled={false} and the Save/Upload buttons render. Verified.",
+    "handleSaveBillSettings sends the whole bs state merged with DEFAULT_BILL_SETTINGS, so any save writes all defaults into the DB. This existed before, but it matters for CR-129 if POS becomes the source of truth (the CRM may overwrite POS-owned fields with defaults). Consider sending only changed keys in later phases.",
+    "Existing records with currency_symbol 'Rs.' would now show an empty select trigger because the option was removed. Not seen on Ruby (Ruby had no stored value, so it shows the ₹ default). Consider mapping 'Rs.' to '₹' on load."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "skipped (frontend only)", "frontend": "5/6 checks fully passed. Save Profile is blocked by pre-existing invalid Ruby data, not by a code defect."},
+  "test_credentials": "owner@ruby.com / Qplazm@10 from /app/memory/test_credentials.md. Login worked.",
+  "seed_data_creation": "None. The tagline was changed to TEST_CR129_tagline and restored to ''. The bill_settings shape side effect is noted above.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Login takes a few seconds. After login, go to /profile. Toasts are sonner ([data-sonner-toast]). Ruby's GSTIN/FSSAI values are invalid, so save-profile always fails client validation unless those values are fixed. Flag=true was not tested, as instructed. No code or .env was modified. No WhatsApp sends."
+}
