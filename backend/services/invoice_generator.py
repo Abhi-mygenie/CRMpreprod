@@ -211,7 +211,7 @@ def generate_invoice_html(order: dict, user: dict, customer: dict = None, event_
     invoice_number = f"{prefix}/{bill_number}" if bill_number else f"{prefix}/{token[:8]}"
 
     # Currency symbol
-    cs = bs.get("currency_symbol", "Rs.")
+    cs = bs.get("currency_symbol") or "₹"  # CR-129: Q4
 
     # Colors
     header_color = bs.get("header_color", "#2B2B2B")
@@ -452,7 +452,7 @@ def generate_invoice_html(order: dict, user: dict, customer: dict = None, event_
 def _build_common_ctx(order, user, customer=None, event_data=None):
     """Build template context shared across all invoice modes."""
     bs = user.get("bill_settings") or {}
-    cs = bs.get("currency_symbol", "Rs.")
+    cs = bs.get("currency_symbol") or "₹"  # CR-129: Q4
     header_color = bs.get("header_color", "#2B2B2B")
     accent_color = bs.get("accent_color", "#F26B33")
     restaurant_name = user.get("restaurant_name", "")

@@ -2,7 +2,7 @@
 
 **CR:** CR-129 · **Role:** PLANNING (READ-ONLY) · **Date:** 2026-12-06 · **Branch:** main @ 98fe83e
 **Inputs:** `CR_129_IMPACT_ANALYSIS_v2.md` (rules R-1…R-13, choices P-1…P-5) · `CR_129_IA_VALIDATION.md` §7–§8
-**Status:** `cr129_planning_plan_owner_approval_pending` · **Code edits:** NONE · **Mongo writes:** NONE
+**Status:** `cr129_phase1_impl_complete_qa_pending` (Phase 1 implemented 2026-12-07 — see DECISIONS_LOG) · ~~Status: cr129_planning_plan_owner_approval_pending~~
 **Code marker:** every edit carries `# CR-129:` / `// CR-129:`
 
 > Line refs were checked against live code on 2026-12-06. IMPLEMENTATION must re-check them before each edit (A8 R3).

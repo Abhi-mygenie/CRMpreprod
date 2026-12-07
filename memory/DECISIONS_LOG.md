@@ -2362,3 +2362,12 @@ Implementation: `if value is None or value == "": skip`. Use `if value is not No
 **Output**: `planning/CR_129_IMPACT_ANALYSIS_v2.md` (rules R-1…R-13) · `planning/CR_129_IMPLEMENTATION_PLAN.md` (E-0…E-11, V-1…V-35, regression gate).
 **Planner choices pending owner confirmation**: P-1 `pos_id` via query param default `0001` · P-2 identity fields in body ignored (not 400) · P-3 Q3 HOLD via FE build flag `REACT_APP_PROFILE_MANAGED_IN_POS` (false until switch date) · P-4 links not displayed on /profile in Phase 1 (avoids auth.py/schemas hotspot) · P-5 E-0 tests use synthetic tenant rid 99929, never Ruby.
 **Locks**: Status `cr129_planning_plan_owner_approval_pending`. Code edits: NONE. Mongo writes: NONE.
+
+### 2026-12-07 [CR-129] §implementation — Phase 1 (E-0…E-7) built
+**Source (verbatim)**: "choose implementation role - approved for phase 1 , ok ask for POS_PROVISION_SECRET will give"
+**Role**: IMPLEMENTATION (WRITE), Phase 1 only. `POS_PROVISION_SECRET` added by owner via secrets card (value never printed).
+**Edits**: E-0 `backend/tests/test_cr129_pos_profile.py` (27 tests) · E-1/E-2 `backend/routers/pos_profile.py` (PUT `/api/pos/restaurants/{rid}`, GET `/{rid}/export`, GET `/export`) · E-3 `server.py` include · E-4 `invoice_generator.py` :214/:455 fallback ₹ · E-5 ProfilePage currency ₹ (Rs. removed) · E-6 `migrations/cr129_fix_currency_symbol.py` (dry-run default) · E-7 ProfilePage view-only behind `REACT_APP_PROFILE_MANAGED_IN_POS` (preview `.env` = false).
+**Deviations from plan**: (1) E-0 fixture email `cr129@test.local` → `cr129@example.com` (EmailStr rejects reserved `.local`). (2) T-22 audit check reads Mongo directly (export allowlist does not expose audit fields). (3) T-27 verified via export read-back (campaigns.py brand_data reads users doc per send).
+**Regression**: S0 PASS · test_cr129_pos_profile 27/27 · test_cr118_provision 10/10 (run with `REACT_APP_BACKEND_URL=http://localhost:8001/api` — suite's `_base()` lacks `/api` suffix, pre-existing harness issue, not fixed) · test_cr129_invoice_regression 13/13 (+4 skip) · test_cr128 10/10 · test_synthetic_tenant_qa 14+1 skip · V-27/V-29/V-30 screenshots PASS.
+**E-6**: dry-run in preview → 0 docs with "Rs." (preview DB ≠ UAT; plan expected 4 on UAT). `--apply` NOT run — needs owner OK per run after deploy.
+**Locks**: Status `cr129_phase1_impl_complete_qa_pending`. Mongo writes: synthetic tenant 99929 only (via API tests). Phase 2/3 not started.

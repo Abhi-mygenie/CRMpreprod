@@ -9,35 +9,31 @@
 
 ## 📌 Latest Session Snapshot
 
-**Session date**: 2026-12-06 (QA — CR-118 PASS + CR-129 intake docs updated)
-**Pod URL**: `https://7e43cf7b-79b7-4da1-968a-5217e5cb954f.preview.emergentagent.com`
-**Branch**: `main` @ `36717d2`
-**DB**: Remote MongoDB `52.66.232.149:27017/mygenie`
+**Session date**: 2026-12-07 (IMPLEMENTATION — CR-129 Phase 1 built)
+**Pod URL**: see `frontend/.env` `REACT_APP_BACKEND_URL`
+**Branch**: `20261207173057` (session branch) — local, not yet pushed
 
 ### What happened this session
-1. **Re-pull from remote** (`f4f45d4`): 4 new commits — test suites restored/added (27 total).
-2. **CR-129 intake clarifications locked**: AC-3 (preserve-on-blank), storage confirmed, ₹ font verified, test creds set, build-now decision.
-3. **CR-118 QA PASS** ✅: S0 PASS · test_cr118_provision.py 10/10 · test_synthetic_tenant_qa.py 14/14+1skip · test_cr128 10/10. Status: `cr118_qa_pass_deploy_pending`.
+1. Owner approved CR-129 Phase 1; `POS_PROVISION_SECRET` added via secrets card.
+2. E-0…E-7 implemented (A2 PUT receiver, single+bulk export, ₹ default, currency fix script, view-only flag).
+3. Regression: S0 PASS · cr129_pos_profile 27/27 · cr118 10/10 · invoice 13/13 · cr128 10/10 · synthetic 14+1skip · FE V-27/29/30 PASS.
 
 ### Status
 | CR | Status |
 |----|--------|
 | CR-118 | ✅ `cr118_qa_pass_deploy_pending` — ready to deploy |
 | CR-128 | ✅ `cr128_qa_pass_deploy_pending` — ready to deploy |
-| CR-129 | `cr129_planning_plan_owner_approval_pending` — IA v2 + Implementation Plan written 2026-12-06 (`planning/CR_129_IMPACT_ANALYSIS_v2.md`, `planning/CR_129_IMPLEMENTATION_PLAN.md`); awaiting owner "approved" → `crm/crm_roi_sprint/planning/CR_129_IA_VALIDATION.md` |
+| CR-129 | `cr129_phase1_impl_complete_qa_pending` — Phase 1 built; QA next; Phase 2 (E-8) unblocked; Phase 3 locked |
 
 ### Next steps
-1. **Deploy CR-128 + CR-118 together** (both QA-passed)
-2. Post-deploy: run CR-128 E-9 seed on production DB
-3. CR-129: owner approves plan (+ P-1…P-5) → IMPLEMENTATION Phase 1 (E-0…E-7) in `planning/CR_129_IA_VALIDATION.md` §6 → IA v2 + Implementation Plan → owner approval
+1. QA role on CR-129 Phase 1 (plan §V V-1…V-30)
+2. Deploy CR-118 + CR-128 + CR-129 Phase 1; set `POS_PROVISION_SECRET` + `REACT_APP_PROFILE_MANAGED_IN_POS=false` in production
+3. After deploy: owner-approved `cr129_fix_currency_symbol.py --apply` on production; POS retries rid 897
+4. Phase 2 E-8 (single-restaurant B1 loop)
 
 ### Handover docs
-- `memory/HANDOVER_2026-12-06_CR118_QA_SESSION.md`
-- `memory/HANDOVER_2026-12-06_CR129_PLANNING_BUILD.md`
-- `memory/HANDOVER_2026-12-06_CR129_PLANNING_APPROVAL.md` ← **start here for CR-129 (explain plan + get implementation approval)**
-- `memory/HANDOVER_2026-12-06_CR129_PLANNING_IA_V2.md` (done — superseded)
-- `memory/HANDOVER_2026-12-06_CR129_IMPACT_PLANNING.md` (superseded)
-- `memory/HANDOVER_2026-12-06_SESSION_REGRESSION_AUDIT.md`
+- `memory/HANDOVER_2026-12-07_CR129_PHASE1_IMPL_SESSION.md` ← **start here**
+- `memory/HANDOVER_2026-12-07_CR129_INVESTIGATION_SESSION.md`
 
 ### Next-agent message (copy-paste)
 READ: `CR_STATUS_DASHBOARD.md` → `CR_069_TEMPLATE_BUTTON_MAPPING_INTAKE.md` → `INV_012_TEMPLATE_BUTTON_MAPPING_INVESTIGATION.md`

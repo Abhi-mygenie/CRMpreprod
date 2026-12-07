@@ -48,3 +48,8 @@
 - P1: Verify login flow with production mygenie credentials
 - P2: Test WhatsApp webhook with AUTHKEY_WEBHOOK_SECRET
 - P2: Confirm S3 upload/download works with provided AWS keys
+
+## 2026-12-07 — CR-129 Phase 1 implemented
+- POS → CRM profile/bill-settings receiver `PUT /api/pos/restaurants/{rid}` + single/bulk export (secret-protected, allowlist only).
+- Invoice currency default ₹; /profile ₹ default; view-only mode behind `REACT_APP_PROFILE_MANAGED_IN_POS` (false).
+- Status `cr129_phase1_impl_complete_qa_pending`; next: QA → deploy with CR-118/CR-128 → Phase 2 E-8.

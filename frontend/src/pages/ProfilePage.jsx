@@ -33,17 +33,18 @@ const GSTIN_STATE_MAP = {
 };
 const INDIAN_STATES = [...new Set(Object.values(GSTIN_STATE_MAP))].sort();
 
-const CURRENCY_OPTIONS = ["Rs.", "\u20B9", "INR"];
+const CURRENCY_OPTIONS = ["\u20B9", "INR"]; // CR-129: Q4
 const DATE_FORMAT_OPTIONS = ["DD MMM YYYY", "DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"];
 
 const DEFAULT_BILL_SETTINGS = {
     invoice_prefix: "", header_color: "#2B2B2B", accent_color: "#F26B33",
     bill_logo_url: "", show_gstin: true, show_fssai: true, show_sac_code: true,
     sac_code: "", show_loyalty_section: true, show_veg_dots: true,
-    show_amount_in_words: true, currency_symbol: "Rs.", footer_message: "Thank you for dining with us!",
+    show_amount_in_words: true, currency_symbol: "\u20B9", footer_message: "Thank you for dining with us!", // CR-129: Q4
     footer_contact: "", tagline: "", terms_and_conditions: "", date_format: "DD MMM YYYY",
     show_customer_gstin: true, social_instagram: "", social_google_review: "",
 };
+const MANAGED_IN_POS = process.env.REACT_APP_PROFILE_MANAGED_IN_POS === "true"; // CR-129: Q3 hold
 
 function SectionHeader({ icon: Icon, title, testId }) {
     return (
@@ -180,10 +181,14 @@ export default function ProfilePage() {
         <ResponsiveLayout>
             <div className="p-4 lg:p-6 xl:p-8 max-w-3xl mx-auto space-y-6">
                 <h1 className="text-2xl font-bold text-[#2B2B2B]" data-testid="profile-title">Profile</h1>
+                {/* CR-129: view-only banner when POS owns profile */}
+                {MANAGED_IN_POS && (<div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-amber-50 border border-amber-200" data-testid="pos-managed-banner"><span className="text-sm text-amber-800 font-medium">Your profile and bill settings are managed in POS. Contact support to update.</span></div>)}
 
                 {/* ===== Card 1: Business Profile ===== */}
                 <Card className="rounded-xl border-0 shadow-sm" data-testid="profile-card">
                     <CardContent className="p-4 space-y-3">
+                        {/* CR-129: fieldset disables every control when MANAGED_IN_POS */}
+                        <fieldset disabled={MANAGED_IN_POS} className="m-0 p-0 border-0 min-w-0 space-y-3" data-testid="profile-fieldset">
                         <div className="flex items-start gap-3 pb-2">
                             <div className="w-10 h-10 rounded-full bg-[#F26B33]/10 flex items-center justify-center shrink-0"><User className="w-5 h-5 text-[#F26B33]" /></div>
                             <div><p className="font-medium text-[#2B2B2B]">Business Profile</p><p className="text-xs text-[#52525B] mt-0.5">Manage your business details</p></div>
@@ -222,15 +227,20 @@ export default function ProfilePage() {
                         </div>
                         <div><Label className="form-label">VAT Registration Number</Label><Input value={profile.vat_number} onChange={(e) => set("vat_number", e.target.value)} placeholder="VAT registration number" className="h-11 rounded-xl" data-testid="profile-vat-input" /></div>
 
+                        {!MANAGED_IN_POS && ( // CR-129
                         <Button onClick={handleSaveProfile} disabled={savingProfile} className="w-full h-12 rounded-xl bg-[#F26B33] hover:bg-[#D85A2A] text-white mt-4" data-testid="save-profile-btn">
                             {savingProfile ? "Saving..." : "Save Profile"}
                         </Button>
+                        )}
+                        </fieldset>
                     </CardContent>
                 </Card>
 
                 {/* ===== Card 2: Bill / Invoice Settings ===== */}
                 <Card className="rounded-xl border-0 shadow-sm" data-testid="bill-settings-card">
                     <CardContent className="p-4 space-y-3">
+                        {/* CR-129: fieldset disables every control when MANAGED_IN_POS */}
+                        <fieldset disabled={MANAGED_IN_POS} className="m-0 p-0 border-0 min-w-0 space-y-3" data-testid="bill-settings-fieldset">
                         <div className="flex items-start gap-3 pb-2">
                             <div className="w-10 h-10 rounded-full bg-[#F26B33]/10 flex items-center justify-center shrink-0"><Receipt className="w-5 h-5 text-[#F26B33]" /></div>
                             <div><p className="font-medium text-[#2B2B2B]">Bill / Invoice Settings</p><p className="text-xs text-[#52525B] mt-0.5">Customize how your invoices look to customers</p></div>
@@ -247,10 +257,12 @@ export default function ProfilePage() {
                                     <div className="w-14 h-14 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center bg-gray-50"><Image className="w-5 h-5 text-gray-400" /></div>
                                 )}
                                 <div className="flex-1 space-y-1.5">
+                                    {!MANAGED_IN_POS && (<> {/* CR-129 */}
                                     <input ref={logoInputRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={handleLogoUpload} data-testid="bill-logo-file-input" />
                                     <Button variant="outline" size="sm" className="text-xs h-8" onClick={() => logoInputRef.current?.click()} disabled={uploadingLogo} data-testid="bill-logo-upload-btn">
                                         <Upload className="w-3 h-3 mr-1" /> {uploadingLogo ? "Uploading..." : "Upload Image"}
                                     </Button>
+                                    </>)}
                                     <Input value={bs.bill_logo_url} onChange={(e) => setB("bill_logo_url", e.target.value)} placeholder="Or paste logo URL..." className="h-8 rounded-lg text-xs" data-testid="bill-logo-url-input" />
                                 </div>
                             </div>
@@ -315,9 +327,12 @@ export default function ProfilePage() {
                             <div><Label className="form-label">Google Review Link</Label><Input value={bs.social_google_review} onChange={(e) => setB("social_google_review", e.target.value)} placeholder="https://g.page/..." className="h-11 rounded-xl" data-testid="bill-google-review" /></div>
                         </div>
 
+                        {!MANAGED_IN_POS && ( // CR-129
                         <Button onClick={handleSaveBillSettings} disabled={savingBill} className="w-full h-12 rounded-xl bg-[#F26B33] hover:bg-[#D85A2A] text-white mt-4" data-testid="save-bill-settings-btn">
                             {savingBill ? "Saving..." : "Save Bill Settings"}
                         </Button>
+                        )}
+                        </fieldset>
                     </CardContent>
                 </Card>
             </div>
