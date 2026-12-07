@@ -15,6 +15,7 @@ from core.pos_request_logger import (
 from core.coupon import ensure_coupon_indexes  # CR-001C-C V1
 from routers import auth, customers, points, wallet, coupons, pos_coupons, pos_loyalty, feedback, whatsapp, pos, pos_reports, migration, analytics, scan, menu, suggestions, invoices, campaigns
 from routers import pos_provision  # CR-118
+from routers import pos_profile  # CR-129
 
 # Load CR-002 POS request logging config once at module load (env-driven).
 POS_LOG_CONFIG = _load_pos_log_config()
@@ -209,6 +210,7 @@ api_router.include_router(suggestions.router)
 api_router.include_router(invoices.router)
 api_router.include_router(campaigns.router)
 api_router.include_router(pos_provision.router)  # CR-118
+api_router.include_router(pos_profile.router)  # CR-129
 
 # Root routes
 @api_router.get("/")

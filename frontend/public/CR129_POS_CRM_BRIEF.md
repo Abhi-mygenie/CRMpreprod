@@ -168,7 +168,7 @@ Any key not in the allowlist above is silently dropped and returned in `ignored_
 | **`null`** | CRM keeps the existing value. No change. |
 | **Non-empty string** | CRM overwrites with the new value. |
 | **Boolean `true` / `false`** | Saved as-is. Must be real JSON boolean. |
-| **Boolean `null`** | Rejected → `400`. Do not send `null` for a boolean field. |
+| **Boolean `null`** | Treated like any other `null`: CRM keeps the existing value. Send real `true`/`false` to change it. |
 | **Empty body / all-blank body** | `200` with `"updated": false`. No DB write. |
 | **First-push smart defaults** | On the very first push to a tenant, CRM fills any fields still empty: `currency_symbol=₹`, `date_format=DD MMM YYYY`, all `show_*=true`, `header_color=#2B2B2B`, `accent_color=#F26B33`, `footer_contact=phone` (if phone is present). `invoice_prefix` is NOT auto-filled. |
 
@@ -201,10 +201,10 @@ If nothing changed (empty / all-blank body):
 
 | HTTP | Trigger | Body |
 |---|---|---|
-| `401` | Missing or wrong `X-POS-Provision-Secret` | `{"detail": "Unauthorized"}` |
+| `401` | Missing or wrong `X-POS-Provision-Secret` | `{"detail": "Invalid provision secret"}` |
 | `404` | `(pos_id, restaurant_id)` not found in CRM | `{"detail": "Restaurant not found"}` |
 | `400` | Validation failure on a field | `{"detail": {"message": "Invalid GSTIN format (expected 15-char, e.g. 29ABCDE1234F1Z5)", "field": "gstin"}}` |
-| `500` | Secret not configured on CRM server | `{"detail": "Server configuration error"}` |
+| `500` | Secret not configured on CRM server | `{"detail": "Provision secret not configured"}` |
 
 **Validation error examples:**
 
