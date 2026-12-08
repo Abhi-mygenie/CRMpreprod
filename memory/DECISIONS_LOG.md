@@ -2371,3 +2371,15 @@ Implementation: `if value is None or value == "": skip`. Use `if value is not No
 **Regression**: S0 PASS · test_cr129_pos_profile 27/27 · test_cr118_provision 10/10 (run with `REACT_APP_BACKEND_URL=http://localhost:8001/api` — suite's `_base()` lacks `/api` suffix, pre-existing harness issue, not fixed) · test_cr129_invoice_regression 13/13 (+4 skip) · test_cr128 10/10 · test_synthetic_tenant_qa 14+1 skip · V-27/V-29/V-30 screenshots PASS.
 **E-6**: dry-run in preview → 0 docs with "Rs." (preview DB ≠ UAT; plan expected 4 on UAT). `--apply` NOT run — needs owner OK per run after deploy.
 **Locks**: Status `cr129_phase1_impl_complete_qa_pending`. Mongo writes: synthetic tenant 99929 only (via API tests). Phase 2/3 not started.
+
+### 2026-12-07/08 [CR-129] §env — Preview wired to UAT Mongo
+**Source (verbatim)**: "can you open the secret pannel for my local mongo db … try way to connect uat mongo , i am unable to open env from preview"
+MONGO_URL is platform-locked for the secrets card → owner added `UAT_MONGO_URL` via card; agent copied it into backend/.env `MONGO_URL` (value never printed). UAT ping OK, 50 POS tenants. Campaign scheduler stays false. Currency dry-run on UAT: 4 docs (689, 523, 634, 665) — not applied.
+
+### 2026-12-08 [CR-129] §safety — WhatsApp no-send verification
+**Source (verbatim)**: "it should not send whats app message to any user - do the test and tell how can it resolve"
+Result: 0 sends since UAT wiring (whatsapp_message_logs 1101 before/after full suite). Risk: nightly loyalty cron also runs in preview (duplicate run 2026-12-08). Proposed `WHATSAPP_SEND_ENABLED` + `LOYALTY_CRON_ENABLED` gates — **awaiting owner approval, not implemented**.
+
+### 2026-12-08 [CR-129] §flow — Initial sync procedure confirmed
+**Source (verbatim)**: "confirm the flow - 1.we all have the data in crm 2. so we send it to pos and finalize it 3. from now on when new login or any exixting chnages comes from pos"
+Agreed: POS pulls once via CRM bulk export → imports/finalises → afterwards POS pushes via CR-118 provision + A2 PUT. Until Phase 3, login sync and /profile Save can still overwrite. POS may test against preview (UAT-wired) without deploy.

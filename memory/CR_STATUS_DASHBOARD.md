@@ -11,7 +11,8 @@
 
 **Session date**: 2026-12-07 (IMPLEMENTATION — CR-129 Phase 1 built)
 **Pod URL**: see `frontend/.env` `REACT_APP_BACKEND_URL`
-**Branch**: `20261207173057` (session branch) — local, not yet pushed
+**Branch**: `main` + `trial2` (pushed 2026-12-08)
+**Preview DB**: ⚠️ wired to **UAT Mongo** (see handover §4)
 
 ### What happened this session
 1. Owner approved CR-129 Phase 1; `POS_PROVISION_SECRET` added via secrets card.
@@ -26,10 +27,14 @@
 | CR-129 | `cr129_phase1_impl_complete_qa_pending` — Phase 1 built; QA next; Phase 2 (E-8) unblocked; Phase 3 locked |
 
 ### Next steps
+0. Owner decision: WhatsApp kill switch for preview (handover §5) — proposed, not built
 1. QA role on CR-129 Phase 1 (plan §V V-1…V-30)
 2. Deploy CR-118 + CR-128 + CR-129 Phase 1; set `POS_PROVISION_SECRET` + `REACT_APP_PROFILE_MANAGED_IN_POS=false` in production
 3. After deploy: owner-approved `cr129_fix_currency_symbol.py --apply` on production; POS retries rid 897
-4. Phase 2 E-8 (single-restaurant B1 loop)
+4. Phase 2 E-8 — gaps in handover §6 (POS initial pull, comparison rules, plan update)
+5. Security: rotate UAT Mongo password, POS_PROVISION_SECRET, JWT_SECRET, GitHub PAT (handover §8)
+
+**Evidence index**: `memory/crm/crm_roi_sprint/handoff/CR129_EVIDENCE_INDEX_2026_12_08.md`
 
 ### Handover docs
 - `memory/HANDOVER_2026-12-07_CR129_PHASE1_IMPL_SESSION.md` ← **start here**
